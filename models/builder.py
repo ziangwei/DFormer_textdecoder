@@ -1,0 +1,527 @@
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from utils.init_func import init_weight
+from utils.load_utils import load_pretrain
+from functools import partial
+
+from utils.engine.logger import get_logger
+import warnings
+
+# from mmcv.cnn import MODELS as MMCV_MODELS
+# from mmcv.cnn.bricks.registry import ATTENTION as MMCV_ATTENTION
+# from mmcv.utils import Registry
+
+# MODELS = Registry('models', parent=MMCV_MODELS)
+# ATTENTION = Registry('attention', parent=MMCV_ATTENTION)
+
+# BACKBONES = MODELS
+# NECKS = MODELS
+# HEADS = MODELS
+# LOSSES = MODELS
+# SEGMENTORS = MODELS
+
+
+def build_backbone(cfg):
+    """Build backbone."""
+    return BACKBONES.build(cfg)
+
+
+def build_neck(cfg):
+    """Build neck."""
+    return NECKS.build(cfg)
+
+
+def build_head(cfg):
+    """Build head."""
+    return HEADS.build(cfg)
+
+
+def build_loss(cfg):
+    """Build loss."""
+    return LOSSES.build(cfg)
+
+
+def build_segmentor(cfg, train_cfg=None, test_cfg=None):
+    """Build segmentor."""
+    if train_cfg is not None or test_cfg is not None:
+        warnings.warn("train_cfg and test_cfg is deprecated, please specify them in model", UserWarning)
+    assert cfg.get("train_cfg") is None or train_cfg is None, (
+        "train_cfg specified in both outer field and model field "
+    )
+    assert cfg.get("test_cfg") is None or test_cfg is None, "test_cfg specified in both outer field and model field "
+    return SEGMENTORS.build(cfg, default_args=dict(train_cfg=train_cfg, test_cfg=test_cfg))
+
+
+logger = get_logger()
+
+
+class EncoderDecoder(nn.Module):
+    def __init__(
+        self,
+        cfg=None,
+        criterion=nn.CrossEntropyLoss(reduction="none", ignore_index=255),
+        norm_layer=nn.BatchNorm2d,
+        syncbn=False,
+    ):
+        super(EncoderDecoder, self).__init__()
+        self.norm_layer = norm_layer
+        self.cfg = cfg
+
+        if cfg.backbone == "DFormer-Large":
+            from .encoders.DFormer import DFormer_Large as backbone
+
+            self.channels = [96, 192, 288, 576]
+        elif cfg.backbone == "DFormer-Base":
+            from .encoders.DFormer import DFormer_Base as backbone
+
+            self.channels = [64, 128, 256, 512]
+        elif cfg.backbone == "DFormer-Small":
+            from .encoders.DFormer import DFormer_Small as backbone
+
+            self.channels = [64, 128, 256, 512]
+        elif cfg.backbone == "DFormer-Tiny":
+            from .encoders.DFormer import DFormer_Tiny as backbone
+
+            self.channels = [32, 64, 128, 256]
+
+        elif cfg.backbone == "DFormerv2_L":
+            from .encoders.DFormerv2 import DFormerv2_L as backbone
+
+            self.channels = [112, 224, 448, 640]
+        elif cfg.backbone == "DFormerv2_B":
+            from .encoders.DFormerv2 import DFormerv2_B as backbone
+
+            self.channels = [80, 160, 320, 512]
+        elif cfg.backbone == "DFormerv2_S":
+            from .encoders.DFormerv2 import DFormerv2_S as backbone
+
+            self.channels = [64, 128, 256, 512]
+        else:
+            raise NotImplementedError
+
+        if syncbn:
+            norm_cfg = dict(type="SyncBN", requires_grad=True)
+        else:
+            norm_cfg = dict(type="BN", requires_grad=True)
+
+        if cfg.drop_path_rate is not None:
+            self.backbone = backbone(drop_path_rate=cfg.drop_path_rate, norm_cfg=norm_cfg)
+        else:
+            self.backbone = backbone(drop_path_rate=0.1, norm_cfg=norm_cfg)
+
+        self.aux_head = None
+
+        # START: MODULAR TEXT ENCODER SELECTION
+        self.text_encoder = None  # Initialize as None
+        if hasattr(cfg, "text_encoder") and cfg.text_encoder is not None:
+            if cfg.text_encoder == "CLIP":
+                logger.info("Using CLIP Text Encoder")
+                # Import the class from text encoder module file
+                from .text_encoders.clip_encoder import ClipTextEncoder
+                self.text_encoder = ClipTextEncoder()
+            
+            elif cfg.text_encoder == "LongCLIP":
+                logger.info("Using LongCLIP Text Encoder")
+                # Import the class from text encoder module file
+                from .text_encoders.longclip_encoder import LongClipTextEncoder
+                self.text_encoder = LongClipTextEncoder()
+
+            elif cfg.text_encoder == "JinaCLIPv2":
+                logger.info("Using JinaCLIPv2 Text Encoder")
+                # Import the class from text encoder module file
+                from .text_encoders.jinaclipv2_encoder import JinaClipv2TextEncoder
+                self.text_encoder = JinaClipv2TextEncoder()
+
+            # Add another text encoder
+            # elif cfg.text_encoder == "BERT":
+            #     logger.info("Using BERT Text Encoder")
+            #     from .text_encoders.bert_encoder import BertSemanticEncoder
+            #     self.text_encoder = BertSemanticEncoder(output_dim=cfg.decoder_embed_dim)
+
+            # Get the embedding dimension dynamically from the text encoder
+            logger.info("Dynamically determining text embedding dimension...")
+            try:
+                # Determine the device the model was loaded onto (probably'cuda:0')
+                device = next(self.text_encoder.model.parameters()).device
+                
+                # Ensure the entire encoder module is on that device
+                self.text_encoder.to(device)
+                self.text_encoder.eval()
+
+                with torch.no_grad():
+                    # The encoder's forward pass handles tokenizing and moving to its own device
+                    dummy_embedding = self.text_encoder(["this is a test"])
+                    
+                    # The embedding dimension is the last dimension of the output tensor
+                    text_dim = dummy_embedding.shape[-1]
+                    
+                logger.info(f"Detected text embedding dimension: {text_dim}")
+            except Exception as e:
+                logger.error(f"Could not determine text embedding dimension automatically. Error: {e}")
+                text_dim = 512 # Fallback
+            
+        else:
+            raise NotImplementedError(f"Text Encoder {cfg.text_encoder} not implemented.")
+        # END: MODULAR TEXT ENCODER SELECTION
+
+        if cfg.decoder == "MLPDecoder":
+            logger.info("Using MLP Decoder")
+            from .decoders.MLPDecoder import DecoderHead
+
+            self.decode_head = DecoderHead(
+                in_channels=self.channels,
+                num_classes=cfg.num_classes,
+                norm_layer=norm_layer,
+                embed_dim=cfg.decoder_embed_dim,
+            )
+
+        elif cfg.decoder == "ham":
+            logger.info("Using Ham Decoder")
+            print(cfg.num_classes)
+            from .decoders.ham_head import LightHamHead as DecoderHead
+
+            # from mmseg.models.decode_heads.ham_head import LightHamHead as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+            )
+            from .decoders.fcnhead import FCNHead
+
+            if cfg.aux_rate != 0:
+                self.aux_index = 2
+                self.aux_rate = cfg.aux_rate
+                print("aux rate is set to", str(self.aux_rate))
+                self.aux_head = FCNHead(self.channels[2], cfg.num_classes, norm_layer=norm_layer)
+
+        ### ADDING TEXT GUIDED DECODERS ###
+        elif cfg.decoder == "TextGuidedHam":
+            logger.info("Using Text-Guided Ham Decoder")
+            from .decoders.text_guided_ham_head import TextGuidedHamHead as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "TextGuidedHamv2":
+            logger.info("Using Text-Guided Ham Decoder with modulation gate")
+            from .decoders.text_guided_ham_headv2 import TextGuidedHamHeadV2 as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder":
+            logger.info("Using Hierarchical Text Decoder")
+            from .decoders.hierarchical_text_decoder import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_correct":
+            logger.info("Using Hierarchical Text Decoder")
+            from .decoders.hierarchical_text_decoder_correct import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_correct_sa":
+            logger.info("Using Hierarchical Text Decoder")
+            from .decoders.hierarchical_text_decoder_correct_sa import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoderv2":
+            logger.info("Using Hierarchical Text Decoder v2")
+            from .decoders.hierarchical_text_decoderv2 import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoderv3":
+            logger.info("Using Hierarchical Text Decoder v3")
+            from .decoders.hierarchical_text_decoderv3 import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_efficient":
+            logger.info("Using Hierarchical Text Decoder with Efficient Attention")
+            from .decoders.hierarchical_text_decoder_efficient_attention import HierarchicalTextDecoderWithEfficientAttention as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_linformer":
+            logger.info("Using Hierarchical Text Decoder with Linformer")
+            from .decoders.hierarchical_text_decoder_linformer import HierarchicalTextDecoderWithLinformer as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_linformerv2":
+            logger.info("Using Hierarchical Text Decoder with Linformer v2")
+            from .decoders.hierarchical_text_decoder_linformerv2 import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim,
+                seq_lens=cfg.seq_lens
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_FLatten":
+            logger.info("Using Hierarchical Text Decoder with Focused Linear Attention")
+            from .decoders.hierarchical_text_decoder_flatten import HierarchicalTextDecoderFLatten as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_cosformer":
+            logger.info("Using Hierarchical Text Decoder with Cosformer")
+            from .decoders.hierarchical_text_decoder_cosformer import HierarchicalTextDecoderWithCosformer as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_performer":
+            logger.info("Using Hierarchical Text Decoder with Performer (ReLU kernel)")
+            from .decoders.hierarchical_text_decoder_performer import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_performerv2":
+            logger.info("Using Hierarchical Text Decoder with Performer v2 (FAVOR+ Softmax kernel)")
+            from .decoders.hierarchical_text_decoder_performerv2 import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_SOFT":
+            logger.info("Using Hierarchical Text Decoder with SOFT")
+            from .decoders.hierarchical_text_decoder_soft import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoder_differential":
+            logger.info("Using Hierarchical Text Decoder with Differential Transformer Attention")
+            from .decoders.hierarchical_text_decoder_differential import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+
+        elif cfg.decoder == "HierarchicalTextDecoderv4":
+            logger.info("Using Hierarchical Text Decoder v4")
+            from .decoders.hierarchical_text_decoderv4 import HierarchicalTextDecoder as DecoderHead
+            self.decode_head = DecoderHead(
+                in_channels=self.channels[1:],
+                num_classes=cfg.num_classes,
+                in_index=[1, 2, 3],
+                norm_cfg=norm_cfg,
+                channels=cfg.decoder_embed_dim,
+                text_embed_dim=text_dim
+            )
+        ############################################
+
+        elif cfg.decoder == "UPernet":
+            logger.info("Using Upernet Decoder")
+            from .decoders.UPernet import UPerHead
+
+            self.decode_head = UPerHead(
+                in_channels=self.channels, num_classes=cfg.num_classes, norm_layer=norm_layer, channels=512
+            )
+            from .decoders.fcnhead import FCNHead
+
+            self.aux_index = 2
+            self.aux_rate = 0.4
+            self.aux_head = FCNHead(self.channels[2], cfg.num_classes, norm_layer=norm_layer)
+
+        elif cfg.decoder == "deeplabv3+":
+            logger.info("Using Decoder: DeepLabV3+")
+            from .decoders.deeplabv3plus import DeepLabV3Plus as Head
+
+            self.decode_head = Head(in_channels=self.channels, num_classes=cfg.num_classes, norm_layer=norm_layer)
+            from .decoders.fcnhead import FCNHead
+
+            self.aux_index = 2
+            self.aux_rate = 0.4
+            self.aux_head = FCNHead(self.channels[2], cfg.num_classes, norm_layer=norm_layer)
+        elif cfg.decoder == "nl":
+            logger.info("Using Decoder: nl+")
+            from .decoders.nl_head import NLHead as Head
+
+            self.decode_head = Head(
+                in_channels=self.channels[1:],
+                in_index=[1, 2, 3],
+                num_classes=cfg.num_classes,
+                norm_cfg=norm_cfg,
+                channels=512,
+            )
+            from .decoders.fcnhead import FCNHead
+
+            self.aux_index = 2
+            self.aux_rate = 0.4
+            self.aux_head = FCNHead(self.channels[2], cfg.num_classes, norm_layer=norm_layer)
+
+        else:
+            logger.info("No decoder(FCN-32s)")
+            from .decoders.fcnhead import FCNHead
+
+            self.decode_head = FCNHead(
+                in_channels=self.channels[-1], kernel_size=3, num_classes=cfg.num_classes, norm_layer=norm_layer
+            )
+
+        self.criterion = criterion
+        if self.criterion:
+            self.init_weights(cfg, pretrained=cfg.pretrained_model)
+
+    def init_weights(self, cfg, pretrained=None):
+        if pretrained:
+            logger.info("Loading pretrained model: {}".format(pretrained))
+            self.backbone.init_weights(pretrained=pretrained)
+        logger.info("Initing weights ...")
+        init_weight(
+            self.decode_head,
+            nn.init.kaiming_normal_,
+            self.norm_layer,
+            cfg.bn_eps,
+            cfg.bn_momentum,
+            mode="fan_in",
+            nonlinearity="relu",
+        )
+        if self.aux_head:
+            init_weight(
+                self.aux_head,
+                nn.init.kaiming_normal_,
+                self.norm_layer,
+                cfg.bn_eps,
+                cfg.bn_momentum,
+                mode="fan_in",
+                nonlinearity="relu",
+            )
+
+    def encode_decode(self, rgb, modal_x, text_descriptions=None): # Added text_descriptions
+        """Encode images with backbone and decode into a semantic segmentation
+        map of the same size as input."""
+        orisize = rgb.shape
+        # print('builder',rgb.shape,modal_x.shape)
+        x = self.backbone(rgb, modal_x)
+        if len(x) == 2:  # if output is (rgb,depth) only use rgb
+            x = x[0]
+
+        # Check if we are using a text-guided model
+        if self.text_encoder is not None and "Text" in self.cfg.decoder:
+            # Get the raw text embedding from the text encoder
+            text_embedding = self.text_encoder(text_descriptions)
+            # Pass the visual features and the text embedding to the decoder
+            out = self.decode_head.forward(x, text_embedding)
+        else:
+            # Original path for non-text models
+            out = self.decode_head.forward(x)
+
+        out = F.interpolate(out, size=orisize[-2:], mode="bilinear", align_corners=False)
+
+        if self.aux_head:
+            # Note: aux_head doesn't get text guidance in this setup
+            aux_fm = self.aux_head(x[self.aux_index]) 
+            aux_fm = F.interpolate(aux_fm, size=orisize[2:], mode="bilinear", align_corners=False)
+            return out, aux_fm
+        return out
+
+    def forward(self, rgb, modal_x=None, label=None, text_descriptions=None): # Added text_descriptions
+        # print('builder',rgb.shape,modal_x.shape)
+        if self.aux_head:
+            out, aux_fm = self.encode_decode(rgb, modal_x, text_descriptions=text_descriptions)
+        else:
+            out = self.encode_decode(rgb, modal_x, text_descriptions=text_descriptions)
+
+        if label is not None:
+            loss = self.criterion(out, label.long())[label.long() != self.cfg.background].mean()
+            if self.aux_head:
+                loss += (
+                    self.aux_rate * self.criterion(aux_fm, label.long())[label.long() != self.cfg.background].mean()
+                )
+            return loss
+        return out

@@ -1,0 +1,100 @@
+DFormer_text
+├── dataset_extension
+│   ├── generated_rgb_descriptions.json
+│   ├── nonsensical_captions.json
+│   ├── replace_captions.py
+│   ├── vlm_test_data.py
+│   └── vlm.py
+├── datasets
+│   ├── NYUDepthv2
+│   │   ├── generated_rgb_descriptions.json
+│   │   ├── train.txt
+│   │   ├── test.txt
+│   │   ├── Depth (depth images folder)
+│   │   ├── Label (labels folder)
+│   │   └── RGB (RGB images folder)
+├── local_configs
+│   ├── _base_
+│   │   ├── datasets
+│   │   └── __init__.py
+│   ├── NYUDepthv2
+│   │   ├── DFormer_Base.py
+│   │   ├── DFormer_Large.py
+│   │   ├── DFormer_Small.py
+│   │   ├── DFormer_Tiny.py
+│   │   ├── DFormerv2_B.py
+│   │   ├── DFormerv2_L.py
+│   │   ├── DFormerv2_S_text.py
+│   │   └── DFormerv2_S.py
+│   ├── SUNRGBD
+│   │   ├── DFormer_Base.py
+│   │   ├── DFormer_Large.py
+│   │   ├── DFormer_Small.py
+│   │   ├── DFormer_Tiny.py
+│   │   ├── DFormerv2_B.py
+│   │   ├── DFormerv2_L.py
+│   │   └── DFormerv2_S.py
+├── mmseg (folder with various implementations, not sure if we need it)
+├── models
+│   ├── decoders
+│   │   ├── decode_head.py
+│   │   ├── deeplabv3plus.py
+│   │   ├── fcnhead.py
+│   │   ├── ham_head.py
+│   │   ├── LMLPDecoder.py
+│   │   ├── MLPDecoder.py
+│   │   ├── nl_head.py
+│   │   ├── test.py
+│   │   ├── text_guided_ham_head.py
+│   │   └── UPernet.py
+│   ├── encoders
+│   │   ├── DFormer.py
+│   │   └── DFormerv2.py
+│   ├── losses
+│   │   ├── __init__.py
+│   │   ├── accuracy.py
+│   │   ├── cross_entropy_loss.py
+│   │   ├── dice_loss.py
+│   │   ├── focal_loss.py
+│   │   ├── lovasz_loss.py
+│   │   ├── tversky_loss.py
+│   │   └── utils.py
+│   ├── text_encoders
+│   │   └── clip_encoder.py
+│   ├── __init__.py
+│   └── net_utils.py
+├── utils
+│   ├── dataloader
+│   │   ├── dataloader.py
+│   │   └── RGBXDataset.py
+│   ├── engine
+│   │   ├── __init__.py
+│   │   ├── engine.py
+│   │   ├── evaluator.py
+│   │   └── logger.py
+│   ├── __init__.py
+│   ├── benchmark.py
+│   ├── demo_geometry_prior.py
+│   ├── eval.py
+│   ├── infer.py
+│   ├── init_func.py
+│   ├── latency.py
+│   ├── load_utils.py
+│   ├── loss_opr.py
+│   ├── lr_policy.py
+│   ├── metric.py
+│   ├── metrics_new.py
+│   ├── nyucmap.npy
+│   ├── pyt_utils.py
+│   ├── train.py
+│   ├── transforms.py
+│   ├── val_mm.py
+│   └── visualize.py
+├── eval_custom.sh
+├── eval.sh
+├── infer_custom.sh
+├── infer.sh
+├── LICENSE
+├── README.md
+├── train_custom.sh
+└── train.sh

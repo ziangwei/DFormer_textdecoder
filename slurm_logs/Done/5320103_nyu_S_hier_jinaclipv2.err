@@ -1,0 +1,1542 @@
+2025-09-18 15:05:54,461 - engine.py[line:38] - INFO: PyTorch Version 2.3.1+cu118
+2025-09-18 15:05:54,508 - train.py[line:118] - WARNING: pad_SUNRGBD is only used for SUNRGBD dataset
+2025-09-18 15:05:54,519 - train.py[line:126] - INFO: set seed 54321
+2025-09-18 15:05:54,586 - train.py[line:166] - INFO: val dataset len:41
+2025-09-18 15:05:57,625 - train.py[line:174] - INFO: config: 
+{   'abs_dir': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text',
+    'aux_rate': 0.0,
+    'backbone': 'DFormerv2_S',
+    'background': 255,
+    'batch_size': 16,
+    'bn_eps': 0.001,
+    'bn_momentum': 0.1,
+    'checkpoint_dir': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/checkpoint',
+    'checkpoint_start_epoch': 200,
+    'checkpoint_step': 25,
+    'class_names': [   'wall',
+                       'floor',
+                       'cabinet',
+                       'bed',
+                       'chair',
+                       'sofa',
+                       'table',
+                       'door',
+                       'window',
+                       'bookshelf',
+                       'picture',
+                       'counter',
+                       'blinds',
+                       'desk',
+                       'shelves',
+                       'curtain',
+                       'dresser',
+                       'pillow',
+                       'mirror',
+                       'floor mat',
+                       'clothes',
+                       'ceiling',
+                       'books',
+                       'refridgerator',
+                       'television',
+                       'paper',
+                       'towel',
+                       'shower curtain',
+                       'box',
+                       'whiteboard',
+                       'person',
+                       'night stand',
+                       'toilet',
+                       'sink',
+                       'lamp',
+                       'bathtub',
+                       'bag',
+                       'otherstructure',
+                       'otherfurniture',
+                       'otherprop'],
+    'dataset_name': 'NYUDepthv2',
+    'dataset_path': 'datasets/NYUDepthv2',
+    'decoder': 'HierarchicalTextDecoder',
+    'decoder_embed_dim': 512,
+    'drop_path_rate': 0.25,
+    'eval_crop_size': [480, 640],
+    'eval_flip': True,
+    'eval_iter': 25,
+    'eval_scale_array': [1],
+    'eval_source': 'datasets/NYUDepthv2/test.txt',
+    'eval_stride_rate': 0.6666666666666666,
+    'fix_bias': True,
+    'gt_format': '.png',
+    'gt_root_folder': 'datasets/NYUDepthv2/Label',
+    'gt_transform': True,
+    'image_height': 480,
+    'image_width': 640,
+    'is_test': True,
+    'link_log_file': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/log_2025_09_18_15_05_54.log/log_last.log',
+    'link_val_log_file': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/val_last.log',
+    'log_dir': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554',
+    'log_dir_link': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554',
+    'log_file': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/log_2025_09_18_15_05_54.log',
+    'lr': 6e-05,
+    'lr_power': 0.9,
+    'momentum': 0.9,
+    'nepochs': 500,
+    'niters_per_epoch': 50,
+    'norm_mean': array([0.485, 0.456, 0.406]),
+    'norm_std': array([0.229, 0.224, 0.225]),
+    'num_classes': 40,
+    'num_eval_imgs': 654,
+    'num_train_imgs': 795,
+    'num_workers': 32,
+    'optimizer': 'AdamW',
+    'pad': False,
+    'pretrained_model': 'checkpoints/pretrained/DFormerv2_Small_pretrained.pth',
+    'rgb_format': '.jpg',
+    'rgb_root_folder': 'datasets/NYUDepthv2/RGB',
+    'root_dir': 'datasets',
+    'seed': 54321,
+    'tb_dir': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/tb',
+    'text_annotation_file': 'datasets/NYUDepthv2/generated_rgb_descriptions_llava-next.json',
+    'text_encoder': 'JinaCLIPv2',
+    'train_scale_array': [0.5, 0.75, 1, 1.25, 1.5, 1.75],
+    'train_source': 'datasets/NYUDepthv2/train.txt',
+    'val_log_file': '/dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/val_2025_09_18_15_05_54.log',
+    'warm_up_epoch': 10,
+    'weight_decay': 0.01,
+    'x_format': '.png',
+    'x_is_single_channel': True,
+    'x_root_folder': 'datasets/NYUDepthv2/Depth'}
+2025-09-18 15:05:57,628 - train.py[line:176] - INFO: args parsed:
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: config: local_configs.NYUDepthv2.DFormerv2_S_text
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: gpus: 1
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: verbose: False
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: epochs: 0
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: show_image: False
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: save_path: None
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: checkpoint_dir: None
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: continue_fpath: None
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: sliding: False
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: compile: False
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: compile_mode: default
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: syncbn: True
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: mst: True
+2025-09-18 15:05:57,629 - train.py[line:178] - INFO: amp: False
+2025-09-18 15:05:57,630 - train.py[line:178] - INFO: val_amp: True
+2025-09-18 15:05:57,630 - train.py[line:178] - INFO: pad_SUNRGBD: False
+2025-09-18 15:05:57,630 - train.py[line:178] - INFO: use_seed: True
+2025-09-18 15:05:57,630 - train.py[line:178] - INFO: local_rank: 0
+2025-09-18 15:05:57,630 - train.py[line:178] - INFO: devices: 
+2025-09-18 15:05:57,630 - train.py[line:178] - INFO: port: 16005
+2025-09-18 15:05:57,630 - train.py[line:184] - INFO: using syncbn
+/dss/dssmcmlfs01/pn39qo/pn39qo-dss-0000/di97fer/miniconda3/envs/test_emk/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+2025-09-18 15:06:03,681 - builder.py[line:132] - INFO: Using JinaCLIPv2 Text Encoder
+/dss/dsshome1/04/di97fer/.cache/huggingface/modules/transformers_modules/jinaai/jina-clip-implementation/39e6a55ae971b59bea6e44675d237c99762e7ee2/modeling_clip.py:140: UserWarning: Flash attention is not installed. Check https://github.com/Dao-AILab/flash-attention?tab=readme-ov-file#installation-and-features for installation instructions, disabling
+  warnings.warn(
+/dss/dsshome1/04/di97fer/.cache/huggingface/modules/transformers_modules/jinaai/jina-clip-implementation/39e6a55ae971b59bea6e44675d237c99762e7ee2/modeling_clip.py:175: UserWarning: xFormers is not installed. Check https://github.com/facebookresearch/xformers?tab=readme-ov-file#installing-xformers for installation instructions, disabling
+  warnings.warn(
+2025-09-18 15:06:40,762 - builder.py[line:144] - INFO: Dynamically determining text embedding dimension...
+2025-09-18 15:06:54,886 - builder.py[line:160] - INFO: Detected text embedding dimension: 1024
+2025-09-18 15:06:54,887 - builder.py[line:227] - INFO: Using Hierarchical Text Decoder
+2025-09-18 15:06:55,250 - builder.py[line:413] - INFO: Loading pretrained model: checkpoints/pretrained/DFormerv2_Small_pretrained.pth
+2025-09-18 15:06:55,911 - builder.py[line:415] - INFO: Initing weights ...
+2025-09-18 15:06:57,795 - train.py[line:254] - INFO: begin trainning:
+/dss/dssmcmlfs01/pn39qo/pn39qo-dss-0000/di97fer/miniconda3/envs/test_emk/lib/python3.10/site-packages/torch/nn/modules/conv.py:456: UserWarning: Applied workaround for CuDNN issue, install nvrtc.so (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:84.)
+  return F.conv2d(input, weight, bias, self.stride,
+/dss/dssmcmlfs01/pn39qo/pn39qo-dss-0000/di97fer/miniconda3/envs/test_emk/lib/python3.10/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+2025-09-18 15:07:52,010 - train.py[line:390] - INFO: Epoch 1/500 Iter 50/50: lr=5.8800e-06 loss=3.5700 total_loss=3.6240
+2025-09-18 15:10:34,081 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-1_miou_1.24.pth
+2025-09-18 15:10:36,029 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-1_miou_1.24.pth, Time usage:
+	prepare checkpoint: 0.015476465225219727, IO: 1.9287736415863037
+2025-09-18 15:10:36,030 - train.py[line:535] - INFO: Epoch 1 validation result: mIoU 1.24, best mIoU 1.24
+2025-09-18 15:10:36,031 - train.py[line:548] - INFO: Avg train time: 52.51s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 13:02:03
+2025-09-18 15:11:21,683 - train.py[line:390] - INFO: Epoch 2/500 Iter 50/50: lr=1.1880e-05 loss=2.9401 total_loss=3.2958
+2025-09-18 15:11:21,684 - train.py[line:548] - INFO: Avg train time: 48.75s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 12:30:43
+2025-09-18 15:12:06,088 - train.py[line:390] - INFO: Epoch 3/500 Iter 50/50: lr=1.7880e-05 loss=2.5513 total_loss=2.8953
+2025-09-18 15:12:06,089 - train.py[line:548] - INFO: Avg train time: 45.97s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 12:07:38
+2025-09-18 15:12:49,989 - train.py[line:390] - INFO: Epoch 4/500 Iter 50/50: lr=2.3880e-05 loss=2.2941 total_loss=2.5260
+2025-09-18 15:12:49,990 - train.py[line:548] - INFO: Avg train time: 44.06s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 11:51:51
+2025-09-18 15:13:34,104 - train.py[line:390] - INFO: Epoch 5/500 Iter 50/50: lr=2.9880e-05 loss=2.1302 total_loss=2.2697
+2025-09-18 15:13:34,106 - train.py[line:548] - INFO: Avg train time: 42.84s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 11:41:44
+2025-09-18 15:14:17,335 - train.py[line:390] - INFO: Epoch 6/500 Iter 50/50: lr=3.5880e-05 loss=2.0984 total_loss=2.0269
+2025-09-18 15:14:17,336 - train.py[line:548] - INFO: Avg train time: 41.95s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 11:34:24
+2025-09-18 15:15:02,199 - train.py[line:390] - INFO: Epoch 7/500 Iter 50/50: lr=4.1880e-05 loss=1.6487 total_loss=1.8191
+2025-09-18 15:15:02,201 - train.py[line:548] - INFO: Avg train time: 42.05s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 11:35:18
+2025-09-18 15:15:46,884 - train.py[line:390] - INFO: Epoch 8/500 Iter 50/50: lr=4.7880e-05 loss=1.6478 total_loss=1.6171
+2025-09-18 15:15:46,885 - train.py[line:548] - INFO: Avg train time: 42.05s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 11:35:19
+2025-09-18 15:16:31,164 - train.py[line:390] - INFO: Epoch 9/500 Iter 50/50: lr=5.3880e-05 loss=1.4992 total_loss=1.4906
+2025-09-18 15:16:31,166 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 164.02s, left eval count: 320, ETA: 2025-09-19 11:33:42
+2025-09-18 15:17:15,633 - train.py[line:390] - INFO: Epoch 10/500 Iter 50/50: lr=5.9880e-05 loss=1.3503 total_loss=1.3639
+2025-09-18 15:19:55,733 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-10_miou_24.18.pth
+2025-09-18 15:19:57,697 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-10_miou_24.18.pth, Time usage:
+	prepare checkpoint: 0.016021013259887695, IO: 1.947054147720337
+2025-09-18 15:19:57,698 - train.py[line:535] - INFO: Epoch 10 validation result: mIoU 24.18, best mIoU 24.18
+2025-09-18 15:19:57,699 - train.py[line:548] - INFO: Avg train time: 41.82s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:29:21
+2025-09-18 15:20:42,872 - train.py[line:390] - INFO: Epoch 11/500 Iter 50/50: lr=5.8813e-05 loss=0.9871 total_loss=1.2552
+2025-09-18 15:20:42,874 - train.py[line:548] - INFO: Avg train time: 42.08s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:31:30
+2025-09-18 15:21:26,808 - train.py[line:390] - INFO: Epoch 12/500 Iter 50/50: lr=5.8705e-05 loss=1.0407 total_loss=1.1546
+2025-09-18 15:21:26,810 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:28:22
+2025-09-18 15:22:10,551 - train.py[line:390] - INFO: Epoch 13/500 Iter 50/50: lr=5.8596e-05 loss=0.9716 total_loss=1.0968
+2025-09-18 15:22:10,553 - train.py[line:548] - INFO: Avg train time: 41.41s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:26:10
+2025-09-18 15:22:54,067 - train.py[line:390] - INFO: Epoch 14/500 Iter 50/50: lr=5.8488e-05 loss=0.9034 total_loss=1.0088
+2025-09-18 15:22:54,069 - train.py[line:548] - INFO: Avg train time: 41.20s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:24:31
+2025-09-18 15:23:38,678 - train.py[line:390] - INFO: Epoch 15/500 Iter 50/50: lr=5.8380e-05 loss=0.8399 total_loss=0.9449
+2025-09-18 15:23:38,679 - train.py[line:548] - INFO: Avg train time: 41.46s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:26:40
+2025-09-18 15:24:23,604 - train.py[line:390] - INFO: Epoch 16/500 Iter 50/50: lr=5.8271e-05 loss=0.8696 total_loss=0.9247
+2025-09-18 15:24:23,605 - train.py[line:548] - INFO: Avg train time: 41.75s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:29:01
+2025-09-18 15:25:07,105 - train.py[line:390] - INFO: Epoch 17/500 Iter 50/50: lr=5.8163e-05 loss=0.9638 total_loss=0.8815
+2025-09-18 15:25:07,107 - train.py[line:548] - INFO: Avg train time: 41.35s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:25:49
+2025-09-18 15:25:51,855 - train.py[line:390] - INFO: Epoch 18/500 Iter 50/50: lr=5.8055e-05 loss=0.7536 total_loss=0.8070
+2025-09-18 15:25:51,856 - train.py[line:548] - INFO: Avg train time: 41.57s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:27:40
+2025-09-18 15:26:36,816 - train.py[line:390] - INFO: Epoch 19/500 Iter 50/50: lr=5.7946e-05 loss=0.6591 total_loss=0.7920
+2025-09-18 15:26:36,817 - train.py[line:548] - INFO: Avg train time: 41.81s, avg eval time: 163.24s, left eval count: 319, ETA: 2025-09-19 11:29:40
+2025-09-18 15:27:22,586 - train.py[line:390] - INFO: Epoch 20/500 Iter 50/50: lr=5.7838e-05 loss=0.7362 total_loss=0.7540
+2025-09-18 15:30:03,751 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-20_miou_42.03.pth
+2025-09-18 15:30:05,905 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-20_miou_42.03.pth, Time usage:
+	prepare checkpoint: 0.016085386276245117, IO: 2.1375718116760254
+2025-09-18 15:30:05,906 - train.py[line:535] - INFO: Epoch 20 validation result: mIoU 42.03, best mIoU 42.03
+2025-09-18 15:30:05,907 - train.py[line:548] - INFO: Avg train time: 42.24s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:33:19
+2025-09-18 15:30:49,274 - train.py[line:390] - INFO: Epoch 21/500 Iter 50/50: lr=5.7729e-05 loss=0.7901 total_loss=0.7144
+2025-09-18 15:30:49,275 - train.py[line:548] - INFO: Avg train time: 41.59s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:28:10
+2025-09-18 15:31:34,034 - train.py[line:390] - INFO: Epoch 22/500 Iter 50/50: lr=5.7621e-05 loss=0.7663 total_loss=0.6658
+2025-09-18 15:31:34,036 - train.py[line:548] - INFO: Avg train time: 41.63s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:28:34
+2025-09-18 15:32:17,755 - train.py[line:390] - INFO: Epoch 23/500 Iter 50/50: lr=5.7512e-05 loss=0.5536 total_loss=0.6547
+2025-09-18 15:32:17,756 - train.py[line:548] - INFO: Avg train time: 41.37s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:26:31
+2025-09-18 15:33:01,402 - train.py[line:390] - INFO: Epoch 24/500 Iter 50/50: lr=5.7404e-05 loss=0.6331 total_loss=0.6598
+2025-09-18 15:33:01,403 - train.py[line:548] - INFO: Avg train time: 41.17s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:24:57
+2025-09-18 15:33:45,125 - train.py[line:390] - INFO: Epoch 25/500 Iter 50/50: lr=5.7295e-05 loss=0.4839 total_loss=0.6279
+2025-09-18 15:33:45,126 - train.py[line:548] - INFO: Avg train time: 41.06s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:24:06
+2025-09-18 15:34:28,467 - train.py[line:390] - INFO: Epoch 26/500 Iter 50/50: lr=5.7187e-05 loss=0.6054 total_loss=0.5987
+2025-09-18 15:34:28,468 - train.py[line:548] - INFO: Avg train time: 40.83s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:22:21
+2025-09-18 15:35:11,859 - train.py[line:390] - INFO: Epoch 27/500 Iter 50/50: lr=5.7078e-05 loss=0.6429 total_loss=0.5897
+2025-09-18 15:35:11,860 - train.py[line:548] - INFO: Avg train time: 40.75s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:21:44
+2025-09-18 15:35:56,335 - train.py[line:390] - INFO: Epoch 28/500 Iter 50/50: lr=5.6970e-05 loss=0.5406 total_loss=0.5714
+2025-09-18 15:35:56,336 - train.py[line:548] - INFO: Avg train time: 41.16s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:25:02
+2025-09-18 15:36:40,400 - train.py[line:390] - INFO: Epoch 29/500 Iter 50/50: lr=5.6861e-05 loss=0.5638 total_loss=0.5361
+2025-09-18 15:36:40,402 - train.py[line:548] - INFO: Avg train time: 41.24s, avg eval time: 163.27s, left eval count: 318, ETA: 2025-09-19 11:25:44
+2025-09-18 15:37:24,053 - train.py[line:390] - INFO: Epoch 30/500 Iter 50/50: lr=5.6752e-05 loss=0.4999 total_loss=0.5262
+2025-09-18 15:40:04,896 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-30_miou_48.19.pth
+2025-09-18 15:40:06,834 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-30_miou_48.19.pth, Time usage:
+	prepare checkpoint: 0.016813039779663086, IO: 1.9193861484527588
+2025-09-18 15:40:06,835 - train.py[line:535] - INFO: Epoch 30 validation result: mIoU 48.19, best mIoU 48.19
+2025-09-18 15:40:06,836 - train.py[line:548] - INFO: Avg train time: 41.11s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:23:44
+2025-09-18 15:40:52,030 - train.py[line:390] - INFO: Epoch 31/500 Iter 50/50: lr=5.6644e-05 loss=0.4463 total_loss=0.5158
+2025-09-18 15:40:52,031 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:27:58
+2025-09-18 15:41:36,508 - train.py[line:390] - INFO: Epoch 32/500 Iter 50/50: lr=5.6535e-05 loss=0.4835 total_loss=0.5126
+2025-09-18 15:41:36,509 - train.py[line:548] - INFO: Avg train time: 41.66s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:28:06
+2025-09-18 15:42:21,268 - train.py[line:390] - INFO: Epoch 33/500 Iter 50/50: lr=5.6426e-05 loss=0.4898 total_loss=0.5004
+2025-09-18 15:42:21,269 - train.py[line:548] - INFO: Avg train time: 41.75s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:28:50
+2025-09-18 15:43:06,317 - train.py[line:390] - INFO: Epoch 34/500 Iter 50/50: lr=5.6317e-05 loss=0.5620 total_loss=0.4819
+2025-09-18 15:43:06,320 - train.py[line:548] - INFO: Avg train time: 41.91s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:30:11
+2025-09-18 15:43:51,197 - train.py[line:390] - INFO: Epoch 35/500 Iter 50/50: lr=5.6209e-05 loss=0.3888 total_loss=0.4606
+2025-09-18 15:43:51,198 - train.py[line:548] - INFO: Avg train time: 41.99s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:30:49
+2025-09-18 15:44:36,235 - train.py[line:390] - INFO: Epoch 36/500 Iter 50/50: lr=5.6100e-05 loss=0.4755 total_loss=0.4618
+2025-09-18 15:44:36,236 - train.py[line:548] - INFO: Avg train time: 42.08s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:31:36
+2025-09-18 15:45:20,871 - train.py[line:390] - INFO: Epoch 37/500 Iter 50/50: lr=5.5991e-05 loss=0.5145 total_loss=0.4444
+2025-09-18 15:45:20,872 - train.py[line:548] - INFO: Avg train time: 41.97s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:30:45
+2025-09-18 15:46:04,383 - train.py[line:390] - INFO: Epoch 38/500 Iter 50/50: lr=5.5882e-05 loss=0.4231 total_loss=0.4440
+2025-09-18 15:46:04,385 - train.py[line:548] - INFO: Avg train time: 41.39s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:26:20
+2025-09-18 15:46:49,828 - train.py[line:390] - INFO: Epoch 39/500 Iter 50/50: lr=5.5773e-05 loss=0.5203 total_loss=0.4228
+2025-09-18 15:46:49,830 - train.py[line:548] - INFO: Avg train time: 41.93s, avg eval time: 163.07s, left eval count: 317, ETA: 2025-09-19 11:30:33
+2025-09-18 15:47:34,840 - train.py[line:390] - INFO: Epoch 40/500 Iter 50/50: lr=5.5664e-05 loss=0.4218 total_loss=0.4205
+2025-09-18 15:50:15,156 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-40_miou_49.97.pth
+2025-09-18 15:50:17,102 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-40_miou_49.97.pth, Time usage:
+	prepare checkpoint: 0.01627373695373535, IO: 1.9283838272094727
+2025-09-18 15:50:17,103 - train.py[line:535] - INFO: Epoch 40 validation result: mIoU 49.97, best mIoU 49.97
+2025-09-18 15:50:17,104 - train.py[line:548] - INFO: Avg train time: 42.03s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:29:40
+2025-09-18 15:51:01,934 - train.py[line:390] - INFO: Epoch 41/500 Iter 50/50: lr=5.5555e-05 loss=0.4464 total_loss=0.4176
+2025-09-18 15:51:01,937 - train.py[line:548] - INFO: Avg train time: 42.05s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:29:53
+2025-09-18 15:51:47,343 - train.py[line:390] - INFO: Epoch 42/500 Iter 50/50: lr=5.5447e-05 loss=0.4629 total_loss=0.4105
+2025-09-18 15:51:47,344 - train.py[line:548] - INFO: Avg train time: 42.32s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:31:59
+2025-09-18 15:52:31,207 - train.py[line:390] - INFO: Epoch 43/500 Iter 50/50: lr=5.5338e-05 loss=0.4024 total_loss=0.4042
+2025-09-18 15:52:31,208 - train.py[line:548] - INFO: Avg train time: 41.77s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:27:49
+2025-09-18 15:53:14,698 - train.py[line:390] - INFO: Epoch 44/500 Iter 50/50: lr=5.5229e-05 loss=0.4708 total_loss=0.3923
+2025-09-18 15:53:14,700 - train.py[line:548] - INFO: Avg train time: 41.39s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:24:55
+2025-09-18 15:53:58,435 - train.py[line:390] - INFO: Epoch 45/500 Iter 50/50: lr=5.5120e-05 loss=0.4043 total_loss=0.3930
+2025-09-18 15:53:58,437 - train.py[line:548] - INFO: Avg train time: 41.25s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:23:53
+2025-09-18 15:54:42,778 - train.py[line:390] - INFO: Epoch 46/500 Iter 50/50: lr=5.5011e-05 loss=0.3325 total_loss=0.3663
+2025-09-18 15:54:42,779 - train.py[line:548] - INFO: Avg train time: 41.37s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:24:55
+2025-09-18 15:55:26,958 - train.py[line:390] - INFO: Epoch 47/500 Iter 50/50: lr=5.4901e-05 loss=0.4012 total_loss=0.3771
+2025-09-18 15:55:26,960 - train.py[line:548] - INFO: Avg train time: 41.35s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:24:45
+2025-09-18 15:56:11,842 - train.py[line:390] - INFO: Epoch 48/500 Iter 50/50: lr=5.4792e-05 loss=0.3677 total_loss=0.3609
+2025-09-18 15:56:11,843 - train.py[line:548] - INFO: Avg train time: 41.58s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:26:33
+2025-09-18 15:56:56,463 - train.py[line:390] - INFO: Epoch 49/500 Iter 50/50: lr=5.4683e-05 loss=0.3735 total_loss=0.3696
+2025-09-18 15:56:56,464 - train.py[line:548] - INFO: Avg train time: 41.71s, avg eval time: 162.75s, left eval count: 316, ETA: 2025-09-19 11:27:36
+2025-09-18 15:57:41,862 - train.py[line:390] - INFO: Epoch 50/500 Iter 50/50: lr=5.4574e-05 loss=0.3152 total_loss=0.3482
+2025-09-18 16:00:22,030 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 1, 'metric': 1.24}
+2025-09-18 16:00:22,030 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-50_miou_51.42.pth
+2025-09-18 16:00:23,924 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-50_miou_51.42.pth, Time usage:
+	prepare checkpoint: 0.015743255615234375, IO: 1.8775131702423096
+2025-09-18 16:00:23,924 - train.py[line:535] - INFO: Epoch 50 validation result: mIoU 51.42, best mIoU 51.42
+2025-09-18 16:00:23,925 - train.py[line:548] - INFO: Avg train time: 42.08s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:29:00
+2025-09-18 16:01:07,995 - train.py[line:390] - INFO: Epoch 51/500 Iter 50/50: lr=5.4465e-05 loss=0.3324 total_loss=0.3492
+2025-09-18 16:01:07,996 - train.py[line:548] - INFO: Avg train time: 41.77s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:26:41
+2025-09-18 16:01:51,521 - train.py[line:390] - INFO: Epoch 52/500 Iter 50/50: lr=5.4356e-05 loss=0.2674 total_loss=0.3452
+2025-09-18 16:01:51,523 - train.py[line:548] - INFO: Avg train time: 41.34s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:23:33
+2025-09-18 16:02:35,826 - train.py[line:390] - INFO: Epoch 53/500 Iter 50/50: lr=5.4247e-05 loss=0.4179 total_loss=0.3278
+2025-09-18 16:02:35,827 - train.py[line:548] - INFO: Avg train time: 41.48s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:24:36
+2025-09-18 16:03:20,225 - train.py[line:390] - INFO: Epoch 54/500 Iter 50/50: lr=5.4137e-05 loss=0.3836 total_loss=0.3327
+2025-09-18 16:03:20,227 - train.py[line:548] - INFO: Avg train time: 41.54s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:25:06
+2025-09-18 16:04:04,914 - train.py[line:390] - INFO: Epoch 55/500 Iter 50/50: lr=5.4028e-05 loss=0.3573 total_loss=0.3198
+2025-09-18 16:04:04,916 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:26:14
+2025-09-18 16:04:49,045 - train.py[line:390] - INFO: Epoch 56/500 Iter 50/50: lr=5.3919e-05 loss=0.3048 total_loss=0.3123
+2025-09-18 16:04:49,046 - train.py[line:548] - INFO: Avg train time: 41.50s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:24:52
+2025-09-18 16:05:32,851 - train.py[line:390] - INFO: Epoch 57/500 Iter 50/50: lr=5.3810e-05 loss=0.3086 total_loss=0.3106
+2025-09-18 16:05:32,853 - train.py[line:548] - INFO: Avg train time: 41.31s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:23:32
+2025-09-18 16:06:17,005 - train.py[line:390] - INFO: Epoch 58/500 Iter 50/50: lr=5.3700e-05 loss=0.3981 total_loss=0.3190
+2025-09-18 16:06:17,006 - train.py[line:548] - INFO: Avg train time: 41.30s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:23:33
+2025-09-18 16:07:01,212 - train.py[line:390] - INFO: Epoch 59/500 Iter 50/50: lr=5.3591e-05 loss=0.2870 total_loss=0.3019
+2025-09-18 16:07:01,214 - train.py[line:548] - INFO: Avg train time: 41.34s, avg eval time: 162.47s, left eval count: 315, ETA: 2025-09-19 11:23:51
+2025-09-18 16:07:46,315 - train.py[line:390] - INFO: Epoch 60/500 Iter 50/50: lr=5.3481e-05 loss=0.2136 total_loss=0.3075
+2025-09-18 16:10:26,885 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 10, 'metric': 24.18}
+2025-09-18 16:10:26,885 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-60_miou_52.38.pth
+2025-09-18 16:10:28,796 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-60_miou_52.38.pth, Time usage:
+	prepare checkpoint: 0.016022443771362305, IO: 1.8946545124053955
+2025-09-18 16:10:28,797 - train.py[line:535] - INFO: Epoch 60 validation result: mIoU 52.38, best mIoU 52.38
+2025-09-18 16:10:28,797 - train.py[line:548] - INFO: Avg train time: 41.67s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:26:22
+2025-09-18 16:11:13,235 - train.py[line:390] - INFO: Epoch 61/500 Iter 50/50: lr=5.3372e-05 loss=0.2461 total_loss=0.3066
+2025-09-18 16:11:13,236 - train.py[line:548] - INFO: Avg train time: 41.60s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:25:51
+2025-09-18 16:11:58,322 - train.py[line:390] - INFO: Epoch 62/500 Iter 50/50: lr=5.3263e-05 loss=0.2763 total_loss=0.3016
+2025-09-18 16:11:58,323 - train.py[line:548] - INFO: Avg train time: 41.87s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:27:57
+2025-09-18 16:12:42,180 - train.py[line:390] - INFO: Epoch 63/500 Iter 50/50: lr=5.3153e-05 loss=0.2605 total_loss=0.3090
+2025-09-18 16:12:42,181 - train.py[line:548] - INFO: Avg train time: 41.54s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:25:34
+2025-09-18 16:13:26,602 - train.py[line:390] - INFO: Epoch 64/500 Iter 50/50: lr=5.3044e-05 loss=0.2393 total_loss=0.2997
+2025-09-18 16:13:26,603 - train.py[line:548] - INFO: Avg train time: 41.44s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:24:52
+2025-09-18 16:14:10,896 - train.py[line:390] - INFO: Epoch 65/500 Iter 50/50: lr=5.2934e-05 loss=0.2557 total_loss=0.2901
+2025-09-18 16:14:10,898 - train.py[line:548] - INFO: Avg train time: 41.45s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:25:01
+2025-09-18 16:14:55,398 - train.py[line:390] - INFO: Epoch 66/500 Iter 50/50: lr=5.2825e-05 loss=0.2374 total_loss=0.2785
+2025-09-18 16:14:55,399 - train.py[line:548] - INFO: Avg train time: 41.57s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:25:52
+2025-09-18 16:15:39,665 - train.py[line:390] - INFO: Epoch 67/500 Iter 50/50: lr=5.2715e-05 loss=0.3018 total_loss=0.2770
+2025-09-18 16:15:39,667 - train.py[line:548] - INFO: Avg train time: 41.52s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:25:34
+2025-09-18 16:16:24,261 - train.py[line:390] - INFO: Epoch 68/500 Iter 50/50: lr=5.2606e-05 loss=0.2485 total_loss=0.2764
+2025-09-18 16:16:24,262 - train.py[line:548] - INFO: Avg train time: 41.60s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:26:12
+2025-09-18 16:17:08,938 - train.py[line:390] - INFO: Epoch 69/500 Iter 50/50: lr=5.2496e-05 loss=0.2341 total_loss=0.2793
+2025-09-18 16:17:08,939 - train.py[line:548] - INFO: Avg train time: 41.71s, avg eval time: 162.48s, left eval count: 314, ETA: 2025-09-19 11:27:04
+2025-09-18 16:17:54,403 - train.py[line:390] - INFO: Epoch 70/500 Iter 50/50: lr=5.2386e-05 loss=0.2163 total_loss=0.2666
+2025-09-18 16:20:34,757 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 20, 'metric': 42.03}
+2025-09-18 16:20:34,758 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-70_miou_53.18.pth
+2025-09-18 16:20:36,924 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-70_miou_53.18.pth, Time usage:
+	prepare checkpoint: 0.016661643981933594, IO: 2.1486659049987793
+2025-09-18 16:20:36,924 - train.py[line:535] - INFO: Epoch 70 validation result: mIoU 53.18, best mIoU 53.18
+2025-09-18 16:20:36,925 - train.py[line:548] - INFO: Avg train time: 42.09s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:29:55
+2025-09-18 16:21:22,179 - train.py[line:390] - INFO: Epoch 71/500 Iter 50/50: lr=5.2277e-05 loss=0.3081 total_loss=0.2626
+2025-09-18 16:21:22,180 - train.py[line:548] - INFO: Avg train time: 42.25s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:31:08
+2025-09-18 16:22:05,531 - train.py[line:390] - INFO: Epoch 72/500 Iter 50/50: lr=5.2167e-05 loss=0.2814 total_loss=0.2629
+2025-09-18 16:22:05,532 - train.py[line:548] - INFO: Avg train time: 41.51s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:25:54
+2025-09-18 16:22:50,910 - train.py[line:390] - INFO: Epoch 73/500 Iter 50/50: lr=5.2057e-05 loss=0.2510 total_loss=0.2677
+2025-09-18 16:22:50,911 - train.py[line:548] - INFO: Avg train time: 41.93s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:28:57
+2025-09-18 16:23:34,962 - train.py[line:390] - INFO: Epoch 74/500 Iter 50/50: lr=5.1948e-05 loss=0.2730 total_loss=0.2565
+2025-09-18 16:23:34,963 - train.py[line:548] - INFO: Avg train time: 41.66s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:27:02
+2025-09-18 16:24:19,441 - train.py[line:390] - INFO: Epoch 75/500 Iter 50/50: lr=5.1838e-05 loss=0.3023 total_loss=0.2560
+2025-09-18 16:24:19,444 - train.py[line:548] - INFO: Avg train time: 41.64s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:26:57
+2025-09-18 16:25:04,212 - train.py[line:390] - INFO: Epoch 76/500 Iter 50/50: lr=5.1728e-05 loss=0.2324 total_loss=0.2611
+2025-09-18 16:25:04,213 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:27:50
+2025-09-18 16:25:48,850 - train.py[line:390] - INFO: Epoch 77/500 Iter 50/50: lr=5.1618e-05 loss=0.2331 total_loss=0.2518
+2025-09-18 16:25:48,851 - train.py[line:548] - INFO: Avg train time: 41.75s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:27:51
+2025-09-18 16:26:34,354 - train.py[line:390] - INFO: Epoch 78/500 Iter 50/50: lr=5.1508e-05 loss=0.2332 total_loss=0.2433
+2025-09-18 16:26:34,355 - train.py[line:548] - INFO: Avg train time: 42.13s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:30:33
+2025-09-18 16:27:19,289 - train.py[line:390] - INFO: Epoch 79/500 Iter 50/50: lr=5.1399e-05 loss=0.2266 total_loss=0.2490
+2025-09-18 16:27:19,290 - train.py[line:548] - INFO: Avg train time: 42.18s, avg eval time: 162.49s, left eval count: 313, ETA: 2025-09-19 11:30:59
+2025-09-18 16:28:03,545 - train.py[line:390] - INFO: Epoch 80/500 Iter 50/50: lr=5.1289e-05 loss=0.2539 total_loss=0.2436
+2025-09-18 16:30:44,789 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 30, 'metric': 48.19}
+2025-09-18 16:30:44,790 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-80_miou_53.66.pth
+2025-09-18 16:30:46,722 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-80_miou_53.66.pth, Time usage:
+	prepare checkpoint: 0.016271352767944336, IO: 1.9154472351074219
+2025-09-18 16:30:46,722 - train.py[line:535] - INFO: Epoch 80 validation result: mIoU 53.66, best mIoU 53.66
+2025-09-18 16:30:46,723 - train.py[line:548] - INFO: Avg train time: 41.88s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:30:21
+2025-09-18 16:31:30,933 - train.py[line:390] - INFO: Epoch 81/500 Iter 50/50: lr=5.1179e-05 loss=0.3202 total_loss=0.2393
+2025-09-18 16:31:30,934 - train.py[line:548] - INFO: Avg train time: 41.70s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:29:06
+2025-09-18 16:32:16,032 - train.py[line:390] - INFO: Epoch 82/500 Iter 50/50: lr=5.1069e-05 loss=0.2457 total_loss=0.2332
+2025-09-18 16:32:16,034 - train.py[line:548] - INFO: Avg train time: 41.92s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:30:42
+2025-09-18 16:32:59,849 - train.py[line:390] - INFO: Epoch 83/500 Iter 50/50: lr=5.0959e-05 loss=0.1811 total_loss=0.2438
+2025-09-18 16:32:59,851 - train.py[line:548] - INFO: Avg train time: 41.57s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:28:18
+2025-09-18 16:33:44,978 - train.py[line:390] - INFO: Epoch 84/500 Iter 50/50: lr=5.0849e-05 loss=0.2230 total_loss=0.2380
+2025-09-18 16:33:44,980 - train.py[line:548] - INFO: Avg train time: 41.86s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:30:21
+2025-09-18 16:34:29,960 - train.py[line:390] - INFO: Epoch 85/500 Iter 50/50: lr=5.0739e-05 loss=0.2043 total_loss=0.2403
+2025-09-18 16:34:29,962 - train.py[line:548] - INFO: Avg train time: 41.94s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:30:58
+2025-09-18 16:35:13,788 - train.py[line:390] - INFO: Epoch 86/500 Iter 50/50: lr=5.0629e-05 loss=0.2050 total_loss=0.2318
+2025-09-18 16:35:13,790 - train.py[line:548] - INFO: Avg train time: 41.59s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:28:35
+2025-09-18 16:35:57,130 - train.py[line:390] - INFO: Epoch 87/500 Iter 50/50: lr=5.0519e-05 loss=0.1886 total_loss=0.2303
+2025-09-18 16:35:57,132 - train.py[line:548] - INFO: Avg train time: 41.20s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:25:55
+2025-09-18 16:36:41,144 - train.py[line:390] - INFO: Epoch 88/500 Iter 50/50: lr=5.0409e-05 loss=0.1950 total_loss=0.2322
+2025-09-18 16:36:41,145 - train.py[line:548] - INFO: Avg train time: 41.20s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:25:57
+2025-09-18 16:37:24,778 - train.py[line:390] - INFO: Epoch 89/500 Iter 50/50: lr=5.0298e-05 loss=0.2049 total_loss=0.2308
+2025-09-18 16:37:24,779 - train.py[line:548] - INFO: Avg train time: 41.07s, avg eval time: 162.77s, left eval count: 312, ETA: 2025-09-19 11:25:06
+2025-09-18 16:38:09,807 - train.py[line:390] - INFO: Epoch 90/500 Iter 50/50: lr=5.0188e-05 loss=0.2350 total_loss=0.2158
+2025-09-18 16:40:49,698 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 40, 'metric': 49.97}
+2025-09-18 16:40:49,699 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-90_miou_53.97.pth
+2025-09-18 16:40:51,668 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-90_miou_53.97.pth, Time usage:
+	prepare checkpoint: 0.016295433044433594, IO: 1.953031063079834
+2025-09-18 16:40:51,669 - train.py[line:535] - INFO: Epoch 90 validation result: mIoU 53.97, best mIoU 53.97
+2025-09-18 16:40:51,670 - train.py[line:548] - INFO: Avg train time: 41.55s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:26:35
+2025-09-18 16:41:36,287 - train.py[line:390] - INFO: Epoch 91/500 Iter 50/50: lr=5.0078e-05 loss=0.2115 total_loss=0.2182
+2025-09-18 16:41:36,288 - train.py[line:548] - INFO: Avg train time: 41.61s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:27:02
+2025-09-18 16:42:21,423 - train.py[line:390] - INFO: Epoch 92/500 Iter 50/50: lr=4.9968e-05 loss=0.2119 total_loss=0.2202
+2025-09-18 16:42:21,424 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:28:58
+2025-09-18 16:43:04,973 - train.py[line:390] - INFO: Epoch 93/500 Iter 50/50: lr=4.9858e-05 loss=0.2155 total_loss=0.2108
+2025-09-18 16:43:04,974 - train.py[line:548] - INFO: Avg train time: 41.44s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:25:57
+2025-09-18 16:43:49,453 - train.py[line:390] - INFO: Epoch 94/500 Iter 50/50: lr=4.9747e-05 loss=0.1493 total_loss=0.2140
+2025-09-18 16:43:49,454 - train.py[line:548] - INFO: Avg train time: 41.54s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:26:41
+2025-09-18 16:44:32,969 - train.py[line:390] - INFO: Epoch 95/500 Iter 50/50: lr=4.9637e-05 loss=0.2152 total_loss=0.2168
+2025-09-18 16:44:32,971 - train.py[line:548] - INFO: Avg train time: 41.23s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:24:37
+2025-09-18 16:45:16,955 - train.py[line:390] - INFO: Epoch 96/500 Iter 50/50: lr=4.9527e-05 loss=0.1818 total_loss=0.2106
+2025-09-18 16:45:16,956 - train.py[line:548] - INFO: Avg train time: 41.23s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:24:41
+2025-09-18 16:46:00,931 - train.py[line:390] - INFO: Epoch 97/500 Iter 50/50: lr=4.9417e-05 loss=0.1906 total_loss=0.2162
+2025-09-18 16:46:00,932 - train.py[line:548] - INFO: Avg train time: 41.13s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:24:04
+2025-09-18 16:46:45,231 - train.py[line:390] - INFO: Epoch 98/500 Iter 50/50: lr=4.9306e-05 loss=0.1712 total_loss=0.2095
+2025-09-18 16:46:45,233 - train.py[line:548] - INFO: Avg train time: 41.33s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:25:27
+2025-09-18 16:47:30,275 - train.py[line:390] - INFO: Epoch 99/500 Iter 50/50: lr=4.9196e-05 loss=0.2424 total_loss=0.2035
+2025-09-18 16:47:30,276 - train.py[line:548] - INFO: Avg train time: 41.72s, avg eval time: 162.41s, left eval count: 311, ETA: 2025-09-19 11:28:07
+2025-09-18 16:48:14,725 - train.py[line:390] - INFO: Epoch 100/500 Iter 50/50: lr=4.9085e-05 loss=0.2366 total_loss=0.1945
+2025-09-18 16:50:55,008 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 50, 'metric': 51.42}
+2025-09-18 16:50:55,009 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-100_miou_55.15.pth
+2025-09-18 16:50:56,928 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-100_miou_55.15.pth, Time usage:
+	prepare checkpoint: 0.015877485275268555, IO: 1.9034919738769531
+2025-09-18 16:50:56,929 - train.py[line:535] - INFO: Epoch 100 validation result: mIoU 55.15, best mIoU 55.15
+2025-09-18 16:50:56,930 - train.py[line:548] - INFO: Avg train time: 41.72s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:27:44
+2025-09-18 16:51:40,642 - train.py[line:390] - INFO: Epoch 101/500 Iter 50/50: lr=4.8975e-05 loss=0.2375 total_loss=0.2048
+2025-09-18 16:51:40,643 - train.py[line:548] - INFO: Avg train time: 41.36s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:25:23
+2025-09-18 16:52:26,077 - train.py[line:390] - INFO: Epoch 102/500 Iter 50/50: lr=4.8864e-05 loss=0.1507 total_loss=0.1923
+2025-09-18 16:52:26,078 - train.py[line:548] - INFO: Avg train time: 41.84s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:28:37
+2025-09-18 16:53:10,798 - train.py[line:390] - INFO: Epoch 103/500 Iter 50/50: lr=4.8754e-05 loss=0.1685 total_loss=0.1938
+2025-09-18 16:53:10,800 - train.py[line:548] - INFO: Avg train time: 41.82s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:28:33
+2025-09-18 16:53:55,454 - train.py[line:390] - INFO: Epoch 104/500 Iter 50/50: lr=4.8643e-05 loss=0.2648 total_loss=0.2013
+2025-09-18 16:53:55,456 - train.py[line:548] - INFO: Avg train time: 41.83s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:28:39
+2025-09-18 16:54:40,248 - train.py[line:390] - INFO: Epoch 105/500 Iter 50/50: lr=4.8533e-05 loss=0.2594 total_loss=0.1960
+2025-09-18 16:54:40,250 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:29:09
+2025-09-18 16:55:24,425 - train.py[line:390] - INFO: Epoch 106/500 Iter 50/50: lr=4.8422e-05 loss=0.1751 total_loss=0.1925
+2025-09-18 16:55:24,426 - train.py[line:548] - INFO: Avg train time: 41.66s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:27:38
+2025-09-18 16:56:09,801 - train.py[line:390] - INFO: Epoch 107/500 Iter 50/50: lr=4.8312e-05 loss=0.2515 total_loss=0.1893
+2025-09-18 16:56:09,802 - train.py[line:548] - INFO: Avg train time: 41.93s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:29:29
+2025-09-18 16:56:54,084 - train.py[line:390] - INFO: Epoch 108/500 Iter 50/50: lr=4.8201e-05 loss=0.1927 total_loss=0.1870
+2025-09-18 16:56:54,085 - train.py[line:548] - INFO: Avg train time: 41.80s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:28:41
+2025-09-18 16:57:38,982 - train.py[line:390] - INFO: Epoch 109/500 Iter 50/50: lr=4.8090e-05 loss=0.2040 total_loss=0.1878
+2025-09-18 16:57:38,983 - train.py[line:548] - INFO: Avg train time: 41.94s, avg eval time: 162.32s, left eval count: 310, ETA: 2025-09-19 11:29:37
+2025-09-18 16:58:23,735 - train.py[line:390] - INFO: Epoch 110/500 Iter 50/50: lr=4.7980e-05 loss=0.2904 total_loss=0.1900
+2025-09-18 17:01:05,794 - train.py[line:535] - INFO: Epoch 110 validation result: mIoU 53.98, best mIoU 55.15
+2025-09-18 17:01:05,795 - train.py[line:548] - INFO: Avg train time: 41.95s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:29:11
+2025-09-18 17:01:51,276 - train.py[line:390] - INFO: Epoch 111/500 Iter 50/50: lr=4.7869e-05 loss=0.1796 total_loss=0.1821
+2025-09-18 17:01:51,278 - train.py[line:548] - INFO: Avg train time: 42.22s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:31:01
+2025-09-18 17:02:35,981 - train.py[line:390] - INFO: Epoch 112/500 Iter 50/50: lr=4.7758e-05 loss=0.1932 total_loss=0.1718
+2025-09-18 17:02:35,982 - train.py[line:548] - INFO: Avg train time: 42.03s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:29:49
+2025-09-18 17:03:20,293 - train.py[line:390] - INFO: Epoch 113/500 Iter 50/50: lr=4.7647e-05 loss=0.1577 total_loss=0.1730
+2025-09-18 17:03:20,295 - train.py[line:548] - INFO: Avg train time: 41.71s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:27:46
+2025-09-18 17:04:04,500 - train.py[line:390] - INFO: Epoch 114/500 Iter 50/50: lr=4.7536e-05 loss=0.2063 total_loss=0.1778
+2025-09-18 17:04:04,501 - train.py[line:548] - INFO: Avg train time: 41.52s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:26:35
+2025-09-18 17:04:48,605 - train.py[line:390] - INFO: Epoch 115/500 Iter 50/50: lr=4.7426e-05 loss=0.1538 total_loss=0.1768
+2025-09-18 17:04:48,607 - train.py[line:548] - INFO: Avg train time: 41.40s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:25:51
+2025-09-18 17:05:32,883 - train.py[line:390] - INFO: Epoch 116/500 Iter 50/50: lr=4.7315e-05 loss=0.1896 total_loss=0.1779
+2025-09-18 17:05:32,884 - train.py[line:548] - INFO: Avg train time: 41.40s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:25:55
+2025-09-18 17:06:18,754 - train.py[line:390] - INFO: Epoch 117/500 Iter 50/50: lr=4.7204e-05 loss=0.1517 total_loss=0.1798
+2025-09-18 17:06:18,756 - train.py[line:548] - INFO: Avg train time: 41.99s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:29:44
+2025-09-18 17:07:03,876 - train.py[line:390] - INFO: Epoch 118/500 Iter 50/50: lr=4.7093e-05 loss=0.1568 total_loss=0.1792
+2025-09-18 17:07:03,878 - train.py[line:548] - INFO: Avg train time: 41.99s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:29:49
+2025-09-18 17:07:49,793 - train.py[line:390] - INFO: Epoch 119/500 Iter 50/50: lr=4.6982e-05 loss=0.1354 total_loss=0.1715
+2025-09-18 17:07:49,795 - train.py[line:548] - INFO: Avg train time: 42.32s, avg eval time: 162.22s, left eval count: 309, ETA: 2025-09-19 11:31:57
+2025-09-18 17:08:34,482 - train.py[line:390] - INFO: Epoch 120/500 Iter 50/50: lr=4.6871e-05 loss=0.1263 total_loss=0.1675
+2025-09-18 17:11:18,650 - train.py[line:535] - INFO: Epoch 120 validation result: mIoU 54.63, best mIoU 55.15
+2025-09-18 17:11:18,653 - train.py[line:548] - INFO: Avg train time: 42.13s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:34:52
+2025-09-18 17:12:04,362 - train.py[line:390] - INFO: Epoch 121/500 Iter 50/50: lr=4.6760e-05 loss=0.2074 total_loss=0.1801
+2025-09-18 17:12:04,363 - train.py[line:548] - INFO: Avg train time: 42.36s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:36:23
+2025-09-18 17:12:49,680 - train.py[line:390] - INFO: Epoch 122/500 Iter 50/50: lr=4.6649e-05 loss=0.2246 total_loss=0.1806
+2025-09-18 17:12:49,681 - train.py[line:548] - INFO: Avg train time: 42.37s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:36:28
+2025-09-18 17:13:34,371 - train.py[line:390] - INFO: Epoch 123/500 Iter 50/50: lr=4.6538e-05 loss=0.1794 total_loss=0.1673
+2025-09-18 17:13:34,373 - train.py[line:548] - INFO: Avg train time: 42.13s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:34:59
+2025-09-18 17:14:19,501 - train.py[line:390] - INFO: Epoch 124/500 Iter 50/50: lr=4.6427e-05 loss=0.1782 total_loss=0.1606
+2025-09-18 17:14:19,502 - train.py[line:548] - INFO: Avg train time: 42.13s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:35:02
+2025-09-18 17:15:03,725 - train.py[line:390] - INFO: Epoch 125/500 Iter 50/50: lr=4.6316e-05 loss=0.1838 total_loss=0.1641
+2025-09-18 17:15:03,727 - train.py[line:548] - INFO: Avg train time: 41.75s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:32:44
+2025-09-18 17:15:49,524 - train.py[line:390] - INFO: Epoch 126/500 Iter 50/50: lr=4.6204e-05 loss=0.1832 total_loss=0.1631
+2025-09-18 17:15:49,526 - train.py[line:548] - INFO: Avg train time: 42.17s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:35:25
+2025-09-18 17:16:34,759 - train.py[line:390] - INFO: Epoch 127/500 Iter 50/50: lr=4.6093e-05 loss=0.1470 total_loss=0.1623
+2025-09-18 17:16:34,760 - train.py[line:548] - INFO: Avg train time: 42.20s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:35:37
+2025-09-18 17:17:20,757 - train.py[line:390] - INFO: Epoch 128/500 Iter 50/50: lr=4.5982e-05 loss=0.1383 total_loss=0.1567
+2025-09-18 17:17:20,759 - train.py[line:548] - INFO: Avg train time: 42.54s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:37:47
+2025-09-18 17:18:05,352 - train.py[line:390] - INFO: Epoch 129/500 Iter 50/50: lr=4.5871e-05 loss=0.1919 total_loss=0.1586
+2025-09-18 17:18:05,353 - train.py[line:548] - INFO: Avg train time: 42.24s, avg eval time: 163.00s, left eval count: 308, ETA: 2025-09-19 11:36:01
+2025-09-18 17:18:49,769 - train.py[line:390] - INFO: Epoch 130/500 Iter 50/50: lr=4.5759e-05 loss=0.1363 total_loss=0.1563
+2025-09-18 17:21:33,145 - train.py[line:535] - INFO: Epoch 130 validation result: mIoU 54.86, best mIoU 55.15
+2025-09-18 17:21:33,147 - train.py[line:548] - INFO: Avg train time: 41.83s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:34:16
+2025-09-18 17:22:18,783 - train.py[line:390] - INFO: Epoch 131/500 Iter 50/50: lr=4.5648e-05 loss=0.1570 total_loss=0.1558
+2025-09-18 17:22:18,785 - train.py[line:548] - INFO: Avg train time: 42.14s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:36:16
+2025-09-18 17:23:02,620 - train.py[line:390] - INFO: Epoch 132/500 Iter 50/50: lr=4.5537e-05 loss=0.1373 total_loss=0.1567
+2025-09-18 17:23:02,621 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:33:17
+2025-09-18 17:23:47,764 - train.py[line:390] - INFO: Epoch 133/500 Iter 50/50: lr=4.5425e-05 loss=0.1351 total_loss=0.1520
+2025-09-18 17:23:47,765 - train.py[line:548] - INFO: Avg train time: 41.83s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:34:27
+2025-09-18 17:24:32,876 - train.py[line:390] - INFO: Epoch 134/500 Iter 50/50: lr=4.5314e-05 loss=0.1309 total_loss=0.1527
+2025-09-18 17:24:32,878 - train.py[line:548] - INFO: Avg train time: 41.94s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:35:08
+2025-09-18 17:25:18,264 - train.py[line:390] - INFO: Epoch 135/500 Iter 50/50: lr=4.5203e-05 loss=0.1294 total_loss=0.1529
+2025-09-18 17:25:18,265 - train.py[line:548] - INFO: Avg train time: 42.08s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:36:05
+2025-09-18 17:26:03,949 - train.py[line:390] - INFO: Epoch 136/500 Iter 50/50: lr=4.5091e-05 loss=0.1388 total_loss=0.1555
+2025-09-18 17:26:03,951 - train.py[line:548] - INFO: Avg train time: 42.40s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:38:04
+2025-09-18 17:26:48,037 - train.py[line:390] - INFO: Epoch 137/500 Iter 50/50: lr=4.4980e-05 loss=0.1999 total_loss=0.1576
+2025-09-18 17:26:48,038 - train.py[line:548] - INFO: Avg train time: 41.95s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:35:22
+2025-09-18 17:27:32,700 - train.py[line:390] - INFO: Epoch 138/500 Iter 50/50: lr=4.4868e-05 loss=0.2075 total_loss=0.1562
+2025-09-18 17:27:32,701 - train.py[line:548] - INFO: Avg train time: 41.86s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:34:53
+2025-09-18 17:28:18,014 - train.py[line:390] - INFO: Epoch 139/500 Iter 50/50: lr=4.4757e-05 loss=0.1493 total_loss=0.1478
+2025-09-18 17:28:18,015 - train.py[line:548] - INFO: Avg train time: 42.11s, avg eval time: 163.15s, left eval count: 307, ETA: 2025-09-19 11:36:26
+2025-09-18 17:29:02,126 - train.py[line:390] - INFO: Epoch 140/500 Iter 50/50: lr=4.4645e-05 loss=0.1430 total_loss=0.1476
+2025-09-18 17:31:45,332 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 60, 'metric': 52.38}
+2025-09-18 17:31:45,333 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-140_miou_55.2.pth
+2025-09-18 17:31:47,390 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-140_miou_55.2.pth, Time usage:
+	prepare checkpoint: 0.017572879791259766, IO: 2.038743734359741
+2025-09-18 17:31:47,390 - train.py[line:535] - INFO: Epoch 140 validation result: mIoU 55.2, best mIoU 55.2
+2025-09-18 17:31:47,391 - train.py[line:548] - INFO: Avg train time: 41.73s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:38:31
+2025-09-18 17:32:32,855 - train.py[line:390] - INFO: Epoch 141/500 Iter 50/50: lr=4.4533e-05 loss=0.1577 total_loss=0.1479
+2025-09-18 17:32:32,857 - train.py[line:548] - INFO: Avg train time: 41.98s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:40:05
+2025-09-18 17:33:18,823 - train.py[line:390] - INFO: Epoch 142/500 Iter 50/50: lr=4.4422e-05 loss=0.1789 total_loss=0.1555
+2025-09-18 17:33:18,825 - train.py[line:548] - INFO: Avg train time: 42.39s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:42:36
+2025-09-18 17:34:04,767 - train.py[line:390] - INFO: Epoch 143/500 Iter 50/50: lr=4.4310e-05 loss=0.1303 total_loss=0.1450
+2025-09-18 17:34:04,769 - train.py[line:548] - INFO: Avg train time: 42.61s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:43:58
+2025-09-18 17:34:49,982 - train.py[line:390] - INFO: Epoch 144/500 Iter 50/50: lr=4.4198e-05 loss=0.2096 total_loss=0.1456
+2025-09-18 17:34:49,983 - train.py[line:548] - INFO: Avg train time: 42.47s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:43:10
+2025-09-18 17:35:34,503 - train.py[line:390] - INFO: Epoch 145/500 Iter 50/50: lr=4.4087e-05 loss=0.1012 total_loss=0.1430
+2025-09-18 17:35:34,504 - train.py[line:548] - INFO: Avg train time: 42.07s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:40:51
+2025-09-18 17:36:19,361 - train.py[line:390] - INFO: Epoch 146/500 Iter 50/50: lr=4.3975e-05 loss=0.1461 total_loss=0.1382
+2025-09-18 17:36:19,363 - train.py[line:548] - INFO: Avg train time: 42.04s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:40:43
+2025-09-18 17:37:04,718 - train.py[line:390] - INFO: Epoch 147/500 Iter 50/50: lr=4.3863e-05 loss=0.1609 total_loss=0.1349
+2025-09-18 17:37:04,720 - train.py[line:548] - INFO: Avg train time: 42.22s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:41:51
+2025-09-18 17:37:49,191 - train.py[line:390] - INFO: Epoch 148/500 Iter 50/50: lr=4.3751e-05 loss=0.1500 total_loss=0.1389
+2025-09-18 17:37:49,193 - train.py[line:548] - INFO: Avg train time: 41.96s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:40:23
+2025-09-18 17:38:34,619 - train.py[line:390] - INFO: Epoch 149/500 Iter 50/50: lr=4.3639e-05 loss=0.1386 total_loss=0.1402
+2025-09-18 17:38:34,620 - train.py[line:548] - INFO: Avg train time: 42.19s, avg eval time: 164.00s, left eval count: 306, ETA: 2025-09-19 11:41:46
+2025-09-18 17:39:18,947 - train.py[line:390] - INFO: Epoch 150/500 Iter 50/50: lr=4.3527e-05 loss=0.1198 total_loss=0.1410
+2025-09-18 17:42:02,751 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 70, 'metric': 53.18}
+2025-09-18 17:42:02,752 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-150_miou_55.4.pth
+2025-09-18 17:42:04,709 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-150_miou_55.4.pth, Time usage:
+	prepare checkpoint: 0.01619553565979004, IO: 1.9408516883850098
+2025-09-18 17:42:04,710 - train.py[line:535] - INFO: Epoch 150 validation result: mIoU 55.4, best mIoU 55.4
+2025-09-18 17:42:04,712 - train.py[line:548] - INFO: Avg train time: 41.86s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:43:30
+2025-09-18 17:42:50,601 - train.py[line:390] - INFO: Epoch 151/500 Iter 50/50: lr=4.3415e-05 loss=0.1399 total_loss=0.1382
+2025-09-18 17:42:50,602 - train.py[line:548] - INFO: Avg train time: 42.34s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:46:19
+2025-09-18 17:43:35,067 - train.py[line:390] - INFO: Epoch 152/500 Iter 50/50: lr=4.3303e-05 loss=0.1503 total_loss=0.1429
+2025-09-18 17:43:35,068 - train.py[line:548] - INFO: Avg train time: 42.00s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:44:23
+2025-09-18 17:44:20,193 - train.py[line:390] - INFO: Epoch 153/500 Iter 50/50: lr=4.3191e-05 loss=0.1080 total_loss=0.1421
+2025-09-18 17:44:20,195 - train.py[line:548] - INFO: Avg train time: 42.10s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:45:03
+2025-09-18 17:45:05,241 - train.py[line:390] - INFO: Epoch 154/500 Iter 50/50: lr=4.3079e-05 loss=0.1281 total_loss=0.1485
+2025-09-18 17:45:05,242 - train.py[line:548] - INFO: Avg train time: 42.10s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:45:05
+2025-09-18 17:45:50,514 - train.py[line:390] - INFO: Epoch 155/500 Iter 50/50: lr=4.2967e-05 loss=0.1692 total_loss=0.1418
+2025-09-18 17:45:50,516 - train.py[line:548] - INFO: Avg train time: 42.14s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:45:24
+2025-09-18 17:46:35,336 - train.py[line:390] - INFO: Epoch 156/500 Iter 50/50: lr=4.2855e-05 loss=0.1355 total_loss=0.1446
+2025-09-18 17:46:35,338 - train.py[line:548] - INFO: Avg train time: 42.05s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:44:55
+2025-09-18 17:47:19,859 - train.py[line:390] - INFO: Epoch 157/500 Iter 50/50: lr=4.2743e-05 loss=0.1124 total_loss=0.1355
+2025-09-18 17:47:19,860 - train.py[line:548] - INFO: Avg train time: 41.86s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:43:53
+2025-09-18 17:48:04,901 - train.py[line:390] - INFO: Epoch 158/500 Iter 50/50: lr=4.2631e-05 loss=0.0948 total_loss=0.1344
+2025-09-18 17:48:04,902 - train.py[line:548] - INFO: Avg train time: 41.98s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:44:37
+2025-09-18 17:48:49,843 - train.py[line:390] - INFO: Epoch 159/500 Iter 50/50: lr=4.2519e-05 loss=0.1157 total_loss=0.1325
+2025-09-18 17:48:49,844 - train.py[line:548] - INFO: Avg train time: 41.94s, avg eval time: 164.70s, left eval count: 305, ETA: 2025-09-19 11:44:26
+2025-09-18 17:49:34,437 - train.py[line:390] - INFO: Epoch 160/500 Iter 50/50: lr=4.2406e-05 loss=0.1200 total_loss=0.1308
+2025-09-18 17:52:16,826 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 80, 'metric': 53.66}
+2025-09-18 17:52:16,827 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-160_miou_55.74.pth
+2025-09-18 17:52:18,748 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-160_miou_55.74.pth, Time usage:
+	prepare checkpoint: 0.01729893684387207, IO: 1.9035615921020508
+2025-09-18 17:52:18,748 - train.py[line:535] - INFO: Epoch 160 validation result: mIoU 55.74, best mIoU 55.74
+2025-09-18 17:52:18,750 - train.py[line:548] - INFO: Avg train time: 41.74s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:42:31
+2025-09-18 17:53:03,737 - train.py[line:390] - INFO: Epoch 161/500 Iter 50/50: lr=4.2294e-05 loss=0.1376 total_loss=0.1253
+2025-09-18 17:53:03,739 - train.py[line:548] - INFO: Avg train time: 41.86s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:43:15
+2025-09-18 17:53:48,120 - train.py[line:390] - INFO: Epoch 162/500 Iter 50/50: lr=4.2182e-05 loss=0.1283 total_loss=0.1292
+2025-09-18 17:53:48,122 - train.py[line:548] - INFO: Avg train time: 41.71s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:42:29
+2025-09-18 17:54:32,143 - train.py[line:390] - INFO: Epoch 163/500 Iter 50/50: lr=4.2070e-05 loss=0.2078 total_loss=0.1373
+2025-09-18 17:54:32,145 - train.py[line:548] - INFO: Avg train time: 41.41s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:40:48
+2025-09-18 17:55:17,277 - train.py[line:390] - INFO: Epoch 164/500 Iter 50/50: lr=4.1957e-05 loss=0.1222 total_loss=0.1399
+2025-09-18 17:55:17,279 - train.py[line:548] - INFO: Avg train time: 41.74s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:42:43
+2025-09-18 17:56:02,608 - train.py[line:390] - INFO: Epoch 165/500 Iter 50/50: lr=4.1845e-05 loss=0.1267 total_loss=0.1311
+2025-09-18 17:56:02,609 - train.py[line:548] - INFO: Avg train time: 41.97s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:44:02
+2025-09-18 17:56:47,554 - train.py[line:390] - INFO: Epoch 166/500 Iter 50/50: lr=4.1732e-05 loss=0.1483 total_loss=0.1323
+2025-09-18 17:56:47,556 - train.py[line:548] - INFO: Avg train time: 41.95s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:44:01
+2025-09-18 17:57:33,432 - train.py[line:390] - INFO: Epoch 167/500 Iter 50/50: lr=4.1620e-05 loss=0.0991 total_loss=0.1275
+2025-09-18 17:57:33,434 - train.py[line:548] - INFO: Avg train time: 42.40s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:46:34
+2025-09-18 17:58:18,212 - train.py[line:390] - INFO: Epoch 168/500 Iter 50/50: lr=4.1507e-05 loss=0.0961 total_loss=0.1260
+2025-09-18 17:58:18,214 - train.py[line:548] - INFO: Avg train time: 42.20s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:45:29
+2025-09-18 17:59:01,976 - train.py[line:390] - INFO: Epoch 169/500 Iter 50/50: lr=4.1395e-05 loss=0.1142 total_loss=0.1252
+2025-09-18 17:59:01,977 - train.py[line:548] - INFO: Avg train time: 41.71s, avg eval time: 164.55s, left eval count: 304, ETA: 2025-09-19 11:42:50
+2025-09-18 17:59:46,579 - train.py[line:390] - INFO: Epoch 170/500 Iter 50/50: lr=4.1282e-05 loss=0.3617 total_loss=0.1307
+2025-09-18 18:02:30,737 - train.py[line:535] - INFO: Epoch 170 validation result: mIoU 55.25, best mIoU 55.74
+2025-09-18 18:02:30,739 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:41:58
+2025-09-18 18:03:15,089 - train.py[line:390] - INFO: Epoch 171/500 Iter 50/50: lr=4.1170e-05 loss=0.1453 total_loss=0.1371
+2025-09-18 18:03:15,091 - train.py[line:548] - INFO: Avg train time: 41.54s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:41:13
+2025-09-18 18:04:00,198 - train.py[line:390] - INFO: Epoch 172/500 Iter 50/50: lr=4.1057e-05 loss=0.1469 total_loss=0.1260
+2025-09-18 18:04:00,199 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:42:56
+2025-09-18 18:04:45,286 - train.py[line:390] - INFO: Epoch 173/500 Iter 50/50: lr=4.0944e-05 loss=0.1420 total_loss=0.1224
+2025-09-18 18:04:45,287 - train.py[line:548] - INFO: Avg train time: 41.99s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:43:45
+2025-09-18 18:05:29,636 - train.py[line:390] - INFO: Epoch 174/500 Iter 50/50: lr=4.0832e-05 loss=0.1100 total_loss=0.1250
+2025-09-18 18:05:29,637 - train.py[line:548] - INFO: Avg train time: 41.73s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:42:23
+2025-09-18 18:06:13,854 - train.py[line:390] - INFO: Epoch 175/500 Iter 50/50: lr=4.0719e-05 loss=0.1329 total_loss=0.1234
+2025-09-18 18:06:13,855 - train.py[line:548] - INFO: Avg train time: 41.55s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:41:29
+2025-09-18 18:06:58,056 - train.py[line:390] - INFO: Epoch 176/500 Iter 50/50: lr=4.0606e-05 loss=0.1500 total_loss=0.1299
+2025-09-18 18:06:58,058 - train.py[line:548] - INFO: Avg train time: 41.46s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:41:00
+2025-09-18 18:07:42,930 - train.py[line:390] - INFO: Epoch 177/500 Iter 50/50: lr=4.0493e-05 loss=0.1171 total_loss=0.1212
+2025-09-18 18:07:42,932 - train.py[line:548] - INFO: Avg train time: 41.68s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:42:15
+2025-09-18 18:08:28,844 - train.py[line:390] - INFO: Epoch 178/500 Iter 50/50: lr=4.0381e-05 loss=0.1406 total_loss=0.1317
+2025-09-18 18:08:28,846 - train.py[line:548] - INFO: Avg train time: 42.21s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:45:12
+2025-09-18 18:09:14,030 - train.py[line:390] - INFO: Epoch 179/500 Iter 50/50: lr=4.0268e-05 loss=0.1048 total_loss=0.1249
+2025-09-18 18:09:14,032 - train.py[line:548] - INFO: Avg train time: 42.16s, avg eval time: 164.39s, left eval count: 303, ETA: 2025-09-19 11:44:59
+2025-09-18 18:09:58,770 - train.py[line:390] - INFO: Epoch 180/500 Iter 50/50: lr=4.0155e-05 loss=0.0960 total_loss=0.1212
+2025-09-18 18:12:41,529 - train.py[line:535] - INFO: Epoch 180 validation result: mIoU 55.06, best mIoU 55.74
+2025-09-18 18:12:41,530 - train.py[line:548] - INFO: Avg train time: 42.01s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:40:54
+2025-09-18 18:13:25,601 - train.py[line:390] - INFO: Epoch 181/500 Iter 50/50: lr=4.0042e-05 loss=0.1199 total_loss=0.1265
+2025-09-18 18:13:25,603 - train.py[line:548] - INFO: Avg train time: 41.67s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:39:06
+2025-09-18 18:14:10,408 - train.py[line:390] - INFO: Epoch 182/500 Iter 50/50: lr=3.9929e-05 loss=0.0982 total_loss=0.1194
+2025-09-18 18:14:10,409 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:39:37
+2025-09-18 18:14:54,409 - train.py[line:390] - INFO: Epoch 183/500 Iter 50/50: lr=3.9816e-05 loss=0.1420 total_loss=0.1196
+2025-09-18 18:14:54,411 - train.py[line:548] - INFO: Avg train time: 41.51s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:38:21
+2025-09-18 18:15:39,389 - train.py[line:390] - INFO: Epoch 184/500 Iter 50/50: lr=3.9703e-05 loss=0.1196 total_loss=0.1185
+2025-09-18 18:15:39,391 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:39:08
+2025-09-18 18:16:24,404 - train.py[line:390] - INFO: Epoch 185/500 Iter 50/50: lr=3.9590e-05 loss=0.1133 total_loss=0.1196
+2025-09-18 18:16:24,406 - train.py[line:548] - INFO: Avg train time: 41.83s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:40:10
+2025-09-18 18:17:09,740 - train.py[line:390] - INFO: Epoch 186/500 Iter 50/50: lr=3.9477e-05 loss=0.1116 total_loss=0.1155
+2025-09-18 18:17:09,741 - train.py[line:548] - INFO: Avg train time: 42.02s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:41:13
+2025-09-18 18:17:54,836 - train.py[line:390] - INFO: Epoch 187/500 Iter 50/50: lr=3.9363e-05 loss=0.1283 total_loss=0.1179
+2025-09-18 18:17:54,838 - train.py[line:548] - INFO: Avg train time: 42.06s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:41:28
+2025-09-18 18:18:39,473 - train.py[line:390] - INFO: Epoch 188/500 Iter 50/50: lr=3.9250e-05 loss=0.0915 total_loss=0.1140
+2025-09-18 18:18:39,474 - train.py[line:548] - INFO: Avg train time: 41.94s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:40:54
+2025-09-18 18:19:24,260 - train.py[line:390] - INFO: Epoch 189/500 Iter 50/50: lr=3.9137e-05 loss=0.1195 total_loss=0.1201
+2025-09-18 18:19:24,261 - train.py[line:548] - INFO: Avg train time: 41.93s, avg eval time: 163.74s, left eval count: 302, ETA: 2025-09-19 11:40:54
+2025-09-18 18:20:09,336 - train.py[line:390] - INFO: Epoch 190/500 Iter 50/50: lr=3.9024e-05 loss=0.0908 total_loss=0.1147
+2025-09-18 18:22:52,381 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 90, 'metric': 53.97}
+2025-09-18 18:22:52,382 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-190_miou_56.28.pth
+2025-09-18 18:22:54,316 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-190_miou_56.28.pth, Time usage:
+	prepare checkpoint: 0.016341447830200195, IO: 1.9180119037628174
+2025-09-18 18:22:54,317 - train.py[line:535] - INFO: Epoch 190 validation result: mIoU 56.28, best mIoU 56.28
+2025-09-18 18:22:54,318 - train.py[line:548] - INFO: Avg train time: 42.01s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:43:53
+2025-09-18 18:23:39,374 - train.py[line:390] - INFO: Epoch 191/500 Iter 50/50: lr=3.8910e-05 loss=0.1241 total_loss=0.1197
+2025-09-18 18:23:39,375 - train.py[line:548] - INFO: Avg train time: 42.08s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:44:15
+2025-09-18 18:24:25,136 - train.py[line:390] - INFO: Epoch 192/500 Iter 50/50: lr=3.8797e-05 loss=0.1115 total_loss=0.1217
+2025-09-18 18:24:25,138 - train.py[line:548] - INFO: Avg train time: 42.40s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:45:59
+2025-09-18 18:25:11,162 - train.py[line:390] - INFO: Epoch 193/500 Iter 50/50: lr=3.8684e-05 loss=0.1490 total_loss=0.1166
+2025-09-18 18:25:11,163 - train.py[line:548] - INFO: Avg train time: 42.59s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:47:02
+2025-09-18 18:25:56,216 - train.py[line:390] - INFO: Epoch 194/500 Iter 50/50: lr=3.8570e-05 loss=0.1314 total_loss=0.1190
+2025-09-18 18:25:56,217 - train.py[line:548] - INFO: Avg train time: 42.41s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:46:09
+2025-09-18 18:26:41,602 - train.py[line:390] - INFO: Epoch 195/500 Iter 50/50: lr=3.8457e-05 loss=0.1144 total_loss=0.1116
+2025-09-18 18:26:41,603 - train.py[line:548] - INFO: Avg train time: 42.45s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:46:22
+2025-09-18 18:27:26,251 - train.py[line:390] - INFO: Epoch 196/500 Iter 50/50: lr=3.8343e-05 loss=0.1185 total_loss=0.1135
+2025-09-18 18:27:26,253 - train.py[line:548] - INFO: Avg train time: 42.10s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:44:38
+2025-09-18 18:28:10,697 - train.py[line:390] - INFO: Epoch 197/500 Iter 50/50: lr=3.8230e-05 loss=0.1017 total_loss=0.1083
+2025-09-18 18:28:10,700 - train.py[line:548] - INFO: Avg train time: 41.91s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:43:43
+2025-09-18 18:28:55,430 - train.py[line:390] - INFO: Epoch 198/500 Iter 50/50: lr=3.8116e-05 loss=0.0987 total_loss=0.1088
+2025-09-18 18:28:55,431 - train.py[line:548] - INFO: Avg train time: 41.93s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:43:53
+2025-09-18 18:29:39,689 - train.py[line:390] - INFO: Epoch 199/500 Iter 50/50: lr=3.8003e-05 loss=0.0979 total_loss=0.1066
+2025-09-18 18:29:39,691 - train.py[line:548] - INFO: Avg train time: 41.64s, avg eval time: 164.24s, left eval count: 301, ETA: 2025-09-19 11:42:26
+2025-09-18 18:30:23,831 - train.py[line:390] - INFO: Epoch 200/500 Iter 50/50: lr=3.7889e-05 loss=0.1229 total_loss=0.1475
+2025-09-18 18:33:07,801 - train.py[line:535] - INFO: Epoch 200 validation result: mIoU 53.77, best mIoU 56.28
+2025-09-18 18:33:07,803 - train.py[line:548] - INFO: Avg train time: 41.45s, avg eval time: 164.13s, left eval count: 300, ETA: 2025-09-19 11:41:01
+2025-09-18 18:33:52,324 - train.py[line:390] - INFO: Epoch 201/500 Iter 50/50: lr=3.7775e-05 loss=0.1271 total_loss=0.1318
+2025-09-18 18:36:35,261 - train.py[line:535] - INFO: Epoch 201 validation result: mIoU 55.39, best mIoU 56.28
+2025-09-18 18:36:35,263 - train.py[line:548] - INFO: Avg train time: 41.50s, avg eval time: 163.65s, left eval count: 299, ETA: 2025-09-19 11:38:55
+2025-09-18 18:37:19,492 - train.py[line:390] - INFO: Epoch 202/500 Iter 50/50: lr=3.7662e-05 loss=0.1296 total_loss=0.1197
+2025-09-18 18:40:03,286 - train.py[line:535] - INFO: Epoch 202 validation result: mIoU 56.05, best mIoU 56.28
+2025-09-18 18:40:03,287 - train.py[line:548] - INFO: Avg train time: 41.44s, avg eval time: 163.71s, left eval count: 298, ETA: 2025-09-19 11:38:59
+2025-09-18 18:40:48,070 - train.py[line:390] - INFO: Epoch 203/500 Iter 50/50: lr=3.7548e-05 loss=0.0869 total_loss=0.1123
+2025-09-18 18:43:30,714 - train.py[line:535] - INFO: Epoch 203 validation result: mIoU 56.16, best mIoU 56.28
+2025-09-18 18:43:30,716 - train.py[line:548] - INFO: Avg train time: 41.61s, avg eval time: 163.28s, left eval count: 297, ETA: 2025-09-19 11:37:44
+2025-09-18 18:44:16,486 - train.py[line:390] - INFO: Epoch 204/500 Iter 50/50: lr=3.7434e-05 loss=0.1048 total_loss=0.1076
+2025-09-18 18:47:00,426 - train.py[line:535] - INFO: Epoch 204 validation result: mIoU 56.0, best mIoU 56.28
+2025-09-18 18:47:00,428 - train.py[line:548] - INFO: Avg train time: 42.12s, avg eval time: 163.55s, left eval count: 296, ETA: 2025-09-19 11:41:36
+2025-09-18 18:47:45,852 - train.py[line:390] - INFO: Epoch 205/500 Iter 50/50: lr=3.7320e-05 loss=0.1303 total_loss=0.1066
+2025-09-18 18:50:29,354 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 100, 'metric': 55.15}
+2025-09-18 18:50:29,354 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-205_miou_56.42.pth
+2025-09-18 18:50:31,271 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-205_miou_56.42.pth, Time usage:
+	prepare checkpoint: 0.01708078384399414, IO: 1.8991355895996094
+2025-09-18 18:50:31,271 - train.py[line:535] - INFO: Epoch 205 validation result: mIoU 56.42, best mIoU 56.42
+2025-09-18 18:50:31,272 - train.py[line:548] - INFO: Avg train time: 42.28s, avg eval time: 164.30s, left eval count: 295, ETA: 2025-09-19 11:46:09
+2025-09-18 18:51:17,094 - train.py[line:390] - INFO: Epoch 206/500 Iter 50/50: lr=3.7206e-05 loss=0.1042 total_loss=0.1059
+2025-09-18 18:54:00,294 - train.py[line:535] - INFO: Epoch 206 validation result: mIoU 55.98, best mIoU 56.42
+2025-09-18 18:54:00,295 - train.py[line:548] - INFO: Avg train time: 42.52s, avg eval time: 163.86s, left eval count: 294, ETA: 2025-09-19 11:45:14
+2025-09-18 18:54:45,011 - train.py[line:390] - INFO: Epoch 207/500 Iter 50/50: lr=3.7092e-05 loss=0.1043 total_loss=0.1057
+2025-09-18 18:57:27,858 - train.py[line:535] - INFO: Epoch 207 validation result: mIoU 56.1, best mIoU 56.42
+2025-09-18 18:57:27,859 - train.py[line:548] - INFO: Avg train time: 42.24s, avg eval time: 163.45s, left eval count: 293, ETA: 2025-09-19 11:41:55
+2025-09-18 18:58:13,381 - train.py[line:390] - INFO: Epoch 208/500 Iter 50/50: lr=3.6979e-05 loss=0.0878 total_loss=0.1026
+2025-09-18 19:00:56,843 - train.py[line:535] - INFO: Epoch 208 validation result: mIoU 56.14, best mIoU 56.42
+2025-09-18 19:00:56,845 - train.py[line:548] - INFO: Avg train time: 42.40s, avg eval time: 163.46s, left eval count: 292, ETA: 2025-09-19 11:42:45
+2025-09-18 19:01:41,313 - train.py[line:390] - INFO: Epoch 209/500 Iter 50/50: lr=3.6865e-05 loss=0.0776 total_loss=0.1057
+2025-09-18 19:04:24,237 - train.py[line:535] - INFO: Epoch 209 validation result: mIoU 56.07, best mIoU 56.42
+2025-09-18 19:04:24,239 - train.py[line:548] - INFO: Avg train time: 42.02s, avg eval time: 163.24s, left eval count: 291, ETA: 2025-09-19 11:39:55
+2025-09-18 19:05:08,471 - train.py[line:390] - INFO: Epoch 210/500 Iter 50/50: lr=3.6751e-05 loss=0.0775 total_loss=0.1032
+2025-09-18 19:07:51,356 - train.py[line:535] - INFO: Epoch 210 validation result: mIoU 56.12, best mIoU 56.42
+2025-09-18 19:07:51,357 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 163.10s, left eval count: 290, ETA: 2025-09-19 11:37:41
+2025-09-18 19:08:35,672 - train.py[line:390] - INFO: Epoch 211/500 Iter 50/50: lr=3.6636e-05 loss=0.1094 total_loss=0.1052
+2025-09-18 19:11:19,786 - train.py[line:535] - INFO: Epoch 211 validation result: mIoU 55.94, best mIoU 56.42
+2025-09-18 19:11:19,787 - train.py[line:548] - INFO: Avg train time: 41.61s, avg eval time: 163.51s, left eval count: 289, ETA: 2025-09-19 11:39:17
+2025-09-18 19:12:04,516 - train.py[line:390] - INFO: Epoch 212/500 Iter 50/50: lr=3.6522e-05 loss=0.0910 total_loss=0.1047
+2025-09-18 19:14:48,321 - train.py[line:535] - INFO: Epoch 212 validation result: mIoU 56.22, best mIoU 56.42
+2025-09-18 19:14:48,323 - train.py[line:548] - INFO: Avg train time: 41.72s, avg eval time: 163.63s, left eval count: 288, ETA: 2025-09-19 11:40:27
+2025-09-18 19:15:32,670 - train.py[line:390] - INFO: Epoch 213/500 Iter 50/50: lr=3.6408e-05 loss=0.1077 total_loss=0.1041
+2025-09-18 19:18:16,347 - train.py[line:535] - INFO: Epoch 213 validation result: mIoU 56.07, best mIoU 56.42
+2025-09-18 19:18:16,348 - train.py[line:548] - INFO: Avg train time: 41.52s, avg eval time: 163.65s, left eval count: 287, ETA: 2025-09-19 11:39:39
+2025-09-18 19:19:01,176 - train.py[line:390] - INFO: Epoch 214/500 Iter 50/50: lr=3.6294e-05 loss=0.1264 total_loss=0.1029
+2025-09-18 19:21:43,983 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 140, 'metric': 55.2}
+2025-09-18 19:21:43,984 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-214_miou_56.57.pth
+2025-09-18 19:21:45,948 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-214_miou_56.57.pth, Time usage:
+	prepare checkpoint: 0.01641535758972168, IO: 1.9476370811462402
+2025-09-18 19:21:45,949 - train.py[line:535] - INFO: Epoch 214 validation result: mIoU 56.57, best mIoU 56.57
+2025-09-18 19:21:45,950 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 164.10s, left eval count: 286, ETA: 2025-09-19 11:42:29
+2025-09-18 19:22:30,419 - train.py[line:390] - INFO: Epoch 215/500 Iter 50/50: lr=3.6180e-05 loss=0.1135 total_loss=0.1080
+2025-09-18 19:25:13,009 - train.py[line:535] - INFO: Epoch 215 validation result: mIoU 55.86, best mIoU 56.57
+2025-09-18 19:25:13,011 - train.py[line:548] - INFO: Avg train time: 41.57s, avg eval time: 163.49s, left eval count: 285, ETA: 2025-09-19 11:39:15
+2025-09-18 19:25:57,267 - train.py[line:390] - INFO: Epoch 216/500 Iter 50/50: lr=3.6066e-05 loss=0.0964 total_loss=0.1118
+2025-09-18 19:28:40,714 - train.py[line:535] - INFO: Epoch 216 validation result: mIoU 55.05, best mIoU 56.57
+2025-09-18 19:28:40,716 - train.py[line:548] - INFO: Avg train time: 41.41s, avg eval time: 163.48s, left eval count: 284, ETA: 2025-09-19 11:38:29
+2025-09-18 19:29:25,380 - train.py[line:390] - INFO: Epoch 217/500 Iter 50/50: lr=3.5951e-05 loss=0.0982 total_loss=0.1155
+2025-09-18 19:32:09,334 - train.py[line:535] - INFO: Epoch 217 validation result: mIoU 55.97, best mIoU 56.57
+2025-09-18 19:32:09,335 - train.py[line:548] - INFO: Avg train time: 41.52s, avg eval time: 163.67s, left eval count: 283, ETA: 2025-09-19 11:39:57
+2025-09-18 19:32:54,296 - train.py[line:390] - INFO: Epoch 218/500 Iter 50/50: lr=3.5837e-05 loss=0.0850 total_loss=0.1081
+2025-09-18 19:35:37,905 - train.py[line:535] - INFO: Epoch 218 validation result: mIoU 56.07, best mIoU 56.57
+2025-09-18 19:35:37,913 - train.py[line:548] - INFO: Avg train time: 41.70s, avg eval time: 163.65s, left eval count: 282, ETA: 2025-09-19 11:40:44
+2025-09-18 19:36:22,483 - train.py[line:390] - INFO: Epoch 219/500 Iter 50/50: lr=3.5722e-05 loss=0.0679 total_loss=0.0992
+2025-09-18 19:39:05,535 - train.py[line:535] - INFO: Epoch 219 validation result: mIoU 56.3, best mIoU 56.57
+2025-09-18 19:39:05,537 - train.py[line:548] - INFO: Avg train time: 41.67s, avg eval time: 163.41s, left eval count: 281, ETA: 2025-09-19 11:39:32
+2025-09-18 19:39:50,807 - train.py[line:390] - INFO: Epoch 220/500 Iter 50/50: lr=3.5608e-05 loss=0.1248 total_loss=0.1051
+2025-09-18 19:42:33,528 - train.py[line:535] - INFO: Epoch 220 validation result: mIoU 56.1, best mIoU 56.57
+2025-09-18 19:42:33,530 - train.py[line:548] - INFO: Avg train time: 41.91s, avg eval time: 163.13s, left eval count: 280, ETA: 2025-09-19 11:39:25
+2025-09-18 19:43:18,440 - train.py[line:390] - INFO: Epoch 221/500 Iter 50/50: lr=3.5494e-05 loss=0.0828 total_loss=0.1054
+2025-09-18 19:46:01,606 - train.py[line:535] - INFO: Epoch 221 validation result: mIoU 56.09, best mIoU 56.57
+2025-09-18 19:46:01,608 - train.py[line:548] - INFO: Avg train time: 41.97s, avg eval time: 163.15s, left eval count: 279, ETA: 2025-09-19 11:39:48
+2025-09-18 19:46:46,693 - train.py[line:390] - INFO: Epoch 222/500 Iter 50/50: lr=3.5379e-05 loss=0.1379 total_loss=0.1064
+2025-09-18 19:49:29,356 - train.py[line:535] - INFO: Epoch 222 validation result: mIoU 53.64, best mIoU 56.57
+2025-09-18 19:49:29,358 - train.py[line:548] - INFO: Avg train time: 42.03s, avg eval time: 162.95s, left eval count: 278, ETA: 2025-09-19 11:39:14
+2025-09-18 19:50:13,923 - train.py[line:390] - INFO: Epoch 223/500 Iter 50/50: lr=3.5265e-05 loss=0.1036 total_loss=0.1190
+2025-09-18 19:52:57,020 - train.py[line:535] - INFO: Epoch 223 validation result: mIoU 56.36, best mIoU 56.57
+2025-09-18 19:52:57,022 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 163.01s, left eval count: 277, ETA: 2025-09-19 11:38:42
+2025-09-18 19:53:42,445 - train.py[line:390] - INFO: Epoch 224/500 Iter 50/50: lr=3.5150e-05 loss=0.1139 total_loss=0.0991
+2025-09-18 19:56:25,749 - train.py[line:535] - INFO: Epoch 224 validation result: mIoU 56.29, best mIoU 56.57
+2025-09-18 19:56:25,750 - train.py[line:548] - INFO: Avg train time: 42.07s, avg eval time: 163.13s, left eval count: 276, ETA: 2025-09-19 11:40:20
+2025-09-18 19:57:10,329 - train.py[line:390] - INFO: Epoch 225/500 Iter 50/50: lr=3.5035e-05 loss=0.0754 total_loss=0.1008
+2025-09-18 19:59:53,676 - train.py[line:535] - INFO: Epoch 225 validation result: mIoU 56.34, best mIoU 56.57
+2025-09-18 19:59:53,677 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 163.22s, left eval count: 275, ETA: 2025-09-19 11:39:58
+2025-09-18 20:00:39,313 - train.py[line:390] - INFO: Epoch 226/500 Iter 50/50: lr=3.4921e-05 loss=0.0880 total_loss=0.1033
+2025-09-18 20:03:22,368 - train.py[line:535] - INFO: Epoch 226 validation result: mIoU 55.84, best mIoU 56.57
+2025-09-18 20:03:22,369 - train.py[line:548] - INFO: Avg train time: 42.22s, avg eval time: 163.15s, left eval count: 274, ETA: 2025-09-19 11:41:13
+2025-09-18 20:04:06,271 - train.py[line:390] - INFO: Epoch 227/500 Iter 50/50: lr=3.4806e-05 loss=0.1011 total_loss=0.1004
+2025-09-18 20:06:49,186 - train.py[line:535] - INFO: Epoch 227 validation result: mIoU 55.88, best mIoU 56.57
+2025-09-18 20:06:49,188 - train.py[line:548] - INFO: Avg train time: 41.74s, avg eval time: 163.06s, left eval count: 273, ETA: 2025-09-19 11:38:37
+2025-09-18 20:07:33,570 - train.py[line:390] - INFO: Epoch 228/500 Iter 50/50: lr=3.4691e-05 loss=0.0948 total_loss=0.1061
+2025-09-18 20:10:15,977 - train.py[line:535] - INFO: Epoch 228 validation result: mIoU 56.18, best mIoU 56.57
+2025-09-18 20:10:15,978 - train.py[line:548] - INFO: Avg train time: 41.61s, avg eval time: 162.80s, left eval count: 272, ETA: 2025-09-19 11:36:55
+2025-09-18 20:11:00,322 - train.py[line:390] - INFO: Epoch 229/500 Iter 50/50: lr=3.4576e-05 loss=0.1095 total_loss=0.1008
+2025-09-18 20:13:44,050 - train.py[line:535] - INFO: Epoch 229 validation result: mIoU 56.22, best mIoU 56.57
+2025-09-18 20:13:44,052 - train.py[line:548] - INFO: Avg train time: 41.51s, avg eval time: 163.17s, left eval count: 271, ETA: 2025-09-19 11:38:11
+2025-09-18 20:14:28,600 - train.py[line:390] - INFO: Epoch 230/500 Iter 50/50: lr=3.4462e-05 loss=0.0790 total_loss=0.0954
+2025-09-18 20:17:12,025 - train.py[line:535] - INFO: Epoch 230 validation result: mIoU 55.87, best mIoU 56.57
+2025-09-18 20:17:12,027 - train.py[line:548] - INFO: Avg train time: 41.53s, avg eval time: 163.27s, left eval count: 270, ETA: 2025-09-19 11:38:49
+2025-09-18 20:17:56,845 - train.py[line:390] - INFO: Epoch 231/500 Iter 50/50: lr=3.4347e-05 loss=0.0870 total_loss=0.0933
+2025-09-18 20:20:40,941 - train.py[line:535] - INFO: Epoch 231 validation result: mIoU 56.08, best mIoU 56.57
+2025-09-18 20:20:40,954 - train.py[line:548] - INFO: Avg train time: 41.68s, avg eval time: 163.61s, left eval count: 269, ETA: 2025-09-19 11:41:03
+2025-09-18 20:21:25,939 - train.py[line:390] - INFO: Epoch 232/500 Iter 50/50: lr=3.4232e-05 loss=0.0936 total_loss=0.0953
+2025-09-18 20:24:08,571 - train.py[line:535] - INFO: Epoch 232 validation result: mIoU 56.09, best mIoU 56.57
+2025-09-18 20:24:08,573 - train.py[line:548] - INFO: Avg train time: 41.84s, avg eval time: 163.22s, left eval count: 268, ETA: 2025-09-19 11:40:04
+2025-09-18 20:24:52,548 - train.py[line:390] - INFO: Epoch 233/500 Iter 50/50: lr=3.4117e-05 loss=0.0922 total_loss=0.0946
+2025-09-18 20:27:35,993 - train.py[line:535] - INFO: Epoch 233 validation result: mIoU 55.96, best mIoU 56.57
+2025-09-18 20:27:35,994 - train.py[line:548] - INFO: Avg train time: 41.48s, avg eval time: 163.31s, left eval count: 267, ETA: 2025-09-19 11:38:54
+2025-09-18 20:28:20,204 - train.py[line:390] - INFO: Epoch 234/500 Iter 50/50: lr=3.4002e-05 loss=0.0813 total_loss=0.0920
+2025-09-18 20:31:02,822 - train.py[line:535] - INFO: Epoch 234 validation result: mIoU 56.15, best mIoU 56.57
+2025-09-18 20:31:02,823 - train.py[line:548] - INFO: Avg train time: 41.43s, avg eval time: 163.03s, left eval count: 266, ETA: 2025-09-19 11:37:29
+2025-09-18 20:31:47,386 - train.py[line:390] - INFO: Epoch 235/500 Iter 50/50: lr=3.3887e-05 loss=0.0677 total_loss=0.0928
+2025-09-18 20:34:30,572 - train.py[line:535] - INFO: Epoch 235 validation result: mIoU 56.36, best mIoU 56.57
+2025-09-18 20:34:30,573 - train.py[line:548] - INFO: Avg train time: 41.53s, avg eval time: 163.09s, left eval count: 265, ETA: 2025-09-19 11:38:14
+2025-09-18 20:35:16,712 - train.py[line:390] - INFO: Epoch 236/500 Iter 50/50: lr=3.3772e-05 loss=0.0787 total_loss=0.0949
+2025-09-18 20:37:59,739 - train.py[line:535] - INFO: Epoch 236 validation result: mIoU 56.19, best mIoU 56.57
+2025-09-18 20:37:59,741 - train.py[line:548] - INFO: Avg train time: 42.16s, avg eval time: 163.07s, left eval count: 264, ETA: 2025-09-19 11:40:58
+2025-09-18 20:38:45,810 - train.py[line:390] - INFO: Epoch 237/500 Iter 50/50: lr=3.3656e-05 loss=0.1070 total_loss=0.0948
+2025-09-18 20:41:29,805 - train.py[line:535] - INFO: Epoch 237 validation result: mIoU 55.83, best mIoU 56.57
+2025-09-18 20:41:29,808 - train.py[line:548] - INFO: Avg train time: 42.54s, avg eval time: 163.44s, left eval count: 263, ETA: 2025-09-19 11:44:22
+2025-09-18 20:42:15,621 - train.py[line:390] - INFO: Epoch 238/500 Iter 50/50: lr=3.3541e-05 loss=0.1004 total_loss=0.0996
+2025-09-18 20:44:58,670 - train.py[line:535] - INFO: Epoch 238 validation result: mIoU 56.06, best mIoU 56.57
+2025-09-18 20:44:58,672 - train.py[line:548] - INFO: Avg train time: 42.66s, avg eval time: 163.28s, left eval count: 262, ETA: 2025-09-19 11:44:15
+2025-09-18 20:45:42,486 - train.py[line:390] - INFO: Epoch 239/500 Iter 50/50: lr=3.3426e-05 loss=0.1073 total_loss=0.0963
+2025-09-18 20:48:25,432 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 150, 'metric': 55.4}
+2025-09-18 20:48:25,433 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-239_miou_56.61.pth
+2025-09-18 20:48:27,392 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-239_miou_56.61.pth, Time usage:
+	prepare checkpoint: 0.016124725341796875, IO: 1.9426066875457764
+2025-09-18 20:48:27,392 - train.py[line:535] - INFO: Epoch 239 validation result: mIoU 56.61, best mIoU 56.61
+2025-09-18 20:48:27,393 - train.py[line:548] - INFO: Avg train time: 41.90s, avg eval time: 163.93s, left eval count: 261, ETA: 2025-09-19 11:43:49
+2025-09-18 20:49:13,104 - train.py[line:390] - INFO: Epoch 240/500 Iter 50/50: lr=3.3311e-05 loss=0.1019 total_loss=0.0927
+2025-09-18 20:51:56,442 - train.py[line:535] - INFO: Epoch 240 validation result: mIoU 56.33, best mIoU 56.61
+2025-09-18 20:51:56,444 - train.py[line:548] - INFO: Avg train time: 42.14s, avg eval time: 163.69s, left eval count: 260, ETA: 2025-09-19 11:43:52
+2025-09-18 20:52:41,260 - train.py[line:390] - INFO: Epoch 241/500 Iter 50/50: lr=3.3195e-05 loss=0.1128 total_loss=0.0947
+2025-09-18 20:55:24,892 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 160, 'metric': 55.74}
+2025-09-18 20:55:24,893 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-241_miou_56.67.pth
+2025-09-18 20:55:27,017 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-241_miou_56.67.pth, Time usage:
+	prepare checkpoint: 0.016959667205810547, IO: 2.106706380844116
+2025-09-18 20:55:27,017 - train.py[line:535] - INFO: Epoch 241 validation result: mIoU 56.67, best mIoU 56.67
+2025-09-18 20:55:27,018 - train.py[line:548] - INFO: Avg train time: 42.03s, avg eval time: 164.52s, left eval count: 259, ETA: 2025-09-19 11:47:04
+2025-09-18 20:56:12,796 - train.py[line:390] - INFO: Epoch 242/500 Iter 50/50: lr=3.3080e-05 loss=0.0882 total_loss=0.0956
+2025-09-18 20:58:57,252 - engine.py[line:151] - INFO: remove inferior checkpoint: {'epoch': 190, 'metric': 56.28}
+2025-09-18 20:58:57,253 - engine.py[line:102] - INFO: Saving checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-242_miou_56.85.pth
+2025-09-18 20:58:59,303 - engine.py[line:125] - INFO: Save checkpoint to file /dss/dssfs05/pn39qo/pn39qo-dss-0001/di97fer/emk/dformerv2_text/checkpoints/NYUDepthv2_S_HierarchicalTextDecoder_JinaCLIPv2_20250918-150554/epoch-242_miou_56.85.pth, Time usage:
+	prepare checkpoint: 0.01614975929260254, IO: 2.0334975719451904
+2025-09-18 20:58:59,303 - train.py[line:535] - INFO: Epoch 242 validation result: mIoU 56.85, best mIoU 56.85
+2025-09-18 20:58:59,305 - train.py[line:548] - INFO: Avg train time: 42.33s, avg eval time: 165.31s, left eval count: 258, ETA: 2025-09-19 11:51:50
+2025-09-18 20:59:44,763 - train.py[line:390] - INFO: Epoch 243/500 Iter 50/50: lr=3.2965e-05 loss=0.1228 total_loss=0.0920
+2025-09-18 21:02:27,519 - train.py[line:535] - INFO: Epoch 243 validation result: mIoU 56.44, best mIoU 56.85
+2025-09-18 21:02:27,521 - train.py[line:548] - INFO: Avg train time: 42.44s, avg eval time: 164.29s, left eval count: 257, ETA: 2025-09-19 11:47:56
+2025-09-18 21:03:12,114 - train.py[line:390] - INFO: Epoch 244/500 Iter 50/50: lr=3.2849e-05 loss=0.0921 total_loss=0.0922
+2025-09-18 21:05:54,745 - train.py[line:535] - INFO: Epoch 244 validation result: mIoU 56.46, best mIoU 56.85
+2025-09-18 21:05:54,747 - train.py[line:548] - INFO: Avg train time: 42.09s, avg eval time: 163.63s, left eval count: 256, ETA: 2025-09-19 11:43:37
+2025-09-18 21:06:39,473 - train.py[line:390] - INFO: Epoch 245/500 Iter 50/50: lr=3.2734e-05 loss=0.0842 total_loss=0.0954
+2025-09-18 21:09:22,122 - train.py[line:535] - INFO: Epoch 245 validation result: mIoU 56.68, best mIoU 56.85
+2025-09-18 21:09:22,123 - train.py[line:548] - INFO: Avg train time: 41.97s, avg eval time: 163.24s, left eval count: 255, ETA: 2025-09-19 11:41:30
+2025-09-18 21:10:07,237 - train.py[line:390] - INFO: Epoch 246/500 Iter 50/50: lr=3.2618e-05 loss=0.0840 total_loss=0.0925
+2025-09-18 21:12:50,386 - train.py[line:535] - INFO: Epoch 246 validation result: mIoU 56.8, best mIoU 56.85
+2025-09-18 21:12:50,388 - train.py[line:548] - INFO: Avg train time: 42.06s, avg eval time: 163.20s, left eval count: 254, ETA: 2025-09-19 11:41:47
+2025-09-18 21:13:34,129 - train.py[line:390] - INFO: Epoch 247/500 Iter 50/50: lr=3.2503e-05 loss=0.1043 total_loss=0.0945
+2025-09-18 21:16:16,878 - train.py[line:535] - INFO: Epoch 247 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-18 21:16:16,879 - train.py[line:548] - INFO: Avg train time: 41.61s, avg eval time: 163.02s, left eval count: 253, ETA: 2025-09-19 11:39:07
+2025-09-18 21:17:02,124 - train.py[line:390] - INFO: Epoch 248/500 Iter 50/50: lr=3.2387e-05 loss=0.0725 total_loss=0.0901
+2025-09-18 21:19:44,834 - train.py[line:535] - INFO: Epoch 248 validation result: mIoU 56.52, best mIoU 56.85
+2025-09-18 21:19:44,836 - train.py[line:548] - INFO: Avg train time: 41.88s, avg eval time: 162.90s, left eval count: 252, ETA: 2025-09-19 11:39:49
+2025-09-18 21:20:30,803 - train.py[line:390] - INFO: Epoch 249/500 Iter 50/50: lr=3.2271e-05 loss=0.1172 total_loss=0.0896
+2025-09-18 21:23:14,049 - train.py[line:535] - INFO: Epoch 249 validation result: mIoU 56.33, best mIoU 56.85
+2025-09-18 21:23:14,050 - train.py[line:548] - INFO: Avg train time: 42.38s, avg eval time: 163.04s, left eval count: 251, ETA: 2025-09-19 11:42:33
+2025-09-18 21:23:59,055 - train.py[line:390] - INFO: Epoch 250/500 Iter 50/50: lr=3.2156e-05 loss=0.0705 total_loss=0.0932
+2025-09-18 21:26:42,884 - train.py[line:535] - INFO: Epoch 250 validation result: mIoU 55.99, best mIoU 56.85
+2025-09-18 21:26:42,885 - train.py[line:548] - INFO: Avg train time: 42.21s, avg eval time: 163.35s, left eval count: 250, ETA: 2025-09-19 11:43:14
+2025-09-18 21:27:28,682 - train.py[line:390] - INFO: Epoch 251/500 Iter 50/50: lr=3.2040e-05 loss=0.0902 total_loss=0.0899
+2025-09-18 21:30:12,479 - train.py[line:535] - INFO: Epoch 251 validation result: mIoU 55.97, best mIoU 56.85
+2025-09-18 21:30:12,480 - train.py[line:548] - INFO: Avg train time: 42.45s, avg eval time: 163.53s, left eval count: 249, ETA: 2025-09-19 11:45:01
+2025-09-18 21:30:57,202 - train.py[line:390] - INFO: Epoch 252/500 Iter 50/50: lr=3.1924e-05 loss=0.1074 total_loss=0.0915
+2025-09-18 21:33:40,780 - train.py[line:535] - INFO: Epoch 252 validation result: mIoU 55.96, best mIoU 56.85
+2025-09-18 21:33:40,781 - train.py[line:548] - INFO: Avg train time: 42.18s, avg eval time: 163.55s, left eval count: 248, ETA: 2025-09-19 11:44:00
+2025-09-18 21:34:26,405 - train.py[line:390] - INFO: Epoch 253/500 Iter 50/50: lr=3.1808e-05 loss=0.0974 total_loss=0.0906
+2025-09-18 21:37:09,216 - train.py[line:535] - INFO: Epoch 253 validation result: mIoU 56.38, best mIoU 56.85
+2025-09-18 21:37:09,218 - train.py[line:548] - INFO: Avg train time: 42.32s, avg eval time: 163.25s, left eval count: 247, ETA: 2025-09-19 11:43:25
+2025-09-18 21:37:53,746 - train.py[line:390] - INFO: Epoch 254/500 Iter 50/50: lr=3.1692e-05 loss=0.0805 total_loss=0.0901
+2025-09-18 21:40:36,482 - train.py[line:535] - INFO: Epoch 254 validation result: mIoU 56.56, best mIoU 56.85
+2025-09-18 21:40:36,484 - train.py[line:548] - INFO: Avg train time: 42.01s, avg eval time: 163.05s, left eval count: 246, ETA: 2025-09-19 11:41:19
+2025-09-18 21:41:20,686 - train.py[line:390] - INFO: Epoch 255/500 Iter 50/50: lr=3.1576e-05 loss=0.0773 total_loss=0.0901
+2025-09-18 21:44:03,074 - train.py[line:535] - INFO: Epoch 255 validation result: mIoU 56.46, best mIoU 56.85
+2025-09-18 21:44:03,075 - train.py[line:548] - INFO: Avg train time: 41.63s, avg eval time: 162.78s, left eval count: 245, ETA: 2025-09-19 11:38:44
+2025-09-18 21:44:48,075 - train.py[line:390] - INFO: Epoch 256/500 Iter 50/50: lr=3.1460e-05 loss=0.0769 total_loss=0.0881
+2025-09-18 21:47:31,856 - train.py[line:535] - INFO: Epoch 256 validation result: mIoU 56.32, best mIoU 56.85
+2025-09-18 21:47:31,857 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 163.18s, left eval count: 244, ETA: 2025-09-19 11:40:58
+2025-09-18 21:48:15,992 - train.py[line:390] - INFO: Epoch 257/500 Iter 50/50: lr=3.1344e-05 loss=0.0929 total_loss=0.0895
+2025-09-18 21:50:59,078 - train.py[line:535] - INFO: Epoch 257 validation result: mIoU 56.36, best mIoU 56.85
+2025-09-18 21:50:59,079 - train.py[line:548] - INFO: Avg train time: 41.55s, avg eval time: 163.14s, left eval count: 243, ETA: 2025-09-19 11:39:59
+2025-09-18 21:51:42,970 - train.py[line:390] - INFO: Epoch 258/500 Iter 50/50: lr=3.1228e-05 loss=0.0890 total_loss=0.0879
+2025-09-18 21:54:25,870 - train.py[line:535] - INFO: Epoch 258 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-18 21:54:25,872 - train.py[line:548] - INFO: Avg train time: 41.36s, avg eval time: 163.05s, left eval count: 242, ETA: 2025-09-19 11:38:52
+2025-09-18 21:55:11,352 - train.py[line:390] - INFO: Epoch 259/500 Iter 50/50: lr=3.1112e-05 loss=0.0842 total_loss=0.0860
+2025-09-18 21:57:54,241 - train.py[line:535] - INFO: Epoch 259 validation result: mIoU 56.2, best mIoU 56.85
+2025-09-18 21:57:54,243 - train.py[line:548] - INFO: Avg train time: 41.87s, avg eval time: 162.98s, left eval count: 241, ETA: 2025-09-19 11:40:44
+2025-09-18 21:58:40,032 - train.py[line:390] - INFO: Epoch 260/500 Iter 50/50: lr=3.0996e-05 loss=0.0876 total_loss=0.0872
+2025-09-18 22:01:23,739 - train.py[line:535] - INFO: Epoch 260 validation result: mIoU 56.1, best mIoU 56.85
+2025-09-18 22:01:23,741 - train.py[line:548] - INFO: Avg train time: 42.25s, avg eval time: 163.27s, left eval count: 240, ETA: 2025-09-19 11:43:29
+2025-09-18 22:02:08,443 - train.py[line:390] - INFO: Epoch 261/500 Iter 50/50: lr=3.0879e-05 loss=0.1046 total_loss=0.0899
+2025-09-18 22:04:52,470 - train.py[line:535] - INFO: Epoch 261 validation result: mIoU 55.96, best mIoU 56.85
+2025-09-18 22:04:52,471 - train.py[line:548] - INFO: Avg train time: 42.01s, avg eval time: 163.57s, left eval count: 239, ETA: 2025-09-19 11:43:47
+2025-09-18 22:05:37,535 - train.py[line:390] - INFO: Epoch 262/500 Iter 50/50: lr=3.0763e-05 loss=0.0856 total_loss=0.0850
+2025-09-18 22:08:20,457 - train.py[line:535] - INFO: Epoch 262 validation result: mIoU 56.19, best mIoU 56.85
+2025-09-18 22:08:20,459 - train.py[line:548] - INFO: Avg train time: 42.03s, avg eval time: 163.31s, left eval count: 238, ETA: 2025-09-19 11:42:51
+2025-09-18 22:09:05,758 - train.py[line:390] - INFO: Epoch 263/500 Iter 50/50: lr=3.0647e-05 loss=0.0903 total_loss=0.0858
+2025-09-18 22:11:48,608 - train.py[line:535] - INFO: Epoch 263 validation result: mIoU 56.17, best mIoU 56.85
+2025-09-18 22:11:48,610 - train.py[line:548] - INFO: Avg train time: 42.11s, avg eval time: 163.13s, left eval count: 237, ETA: 2025-09-19 11:42:30
+2025-09-18 22:12:33,599 - train.py[line:390] - INFO: Epoch 264/500 Iter 50/50: lr=3.0530e-05 loss=0.1016 total_loss=0.0895
+2025-09-18 22:15:15,520 - train.py[line:535] - INFO: Epoch 264 validation result: mIoU 55.96, best mIoU 56.85
+2025-09-18 22:15:15,522 - train.py[line:548] - INFO: Avg train time: 42.06s, avg eval time: 162.65s, left eval count: 236, ETA: 2025-09-19 11:40:26
+2025-09-18 22:16:01,243 - train.py[line:390] - INFO: Epoch 265/500 Iter 50/50: lr=3.0414e-05 loss=0.1180 total_loss=0.0895
+2025-09-18 22:18:44,205 - train.py[line:535] - INFO: Epoch 265 validation result: mIoU 56.17, best mIoU 56.85
+2025-09-18 22:18:44,207 - train.py[line:548] - INFO: Avg train time: 42.34s, avg eval time: 162.77s, left eval count: 235, ETA: 2025-09-19 11:42:05
+2025-09-18 22:19:30,047 - train.py[line:390] - INFO: Epoch 266/500 Iter 50/50: lr=3.0297e-05 loss=0.0885 total_loss=0.0840
+2025-09-18 22:22:12,888 - train.py[line:535] - INFO: Epoch 266 validation result: mIoU 55.63, best mIoU 56.85
+2025-09-18 22:22:12,890 - train.py[line:548] - INFO: Avg train time: 42.57s, avg eval time: 162.80s, left eval count: 234, ETA: 2025-09-19 11:43:08
+2025-09-18 22:22:57,022 - train.py[line:390] - INFO: Epoch 267/500 Iter 50/50: lr=3.0181e-05 loss=0.1141 total_loss=0.0840
+2025-09-18 22:25:40,591 - train.py[line:535] - INFO: Epoch 267 validation result: mIoU 56.09, best mIoU 56.85
+2025-09-18 22:25:40,593 - train.py[line:548] - INFO: Avg train time: 42.02s, avg eval time: 163.11s, left eval count: 233, ETA: 2025-09-19 11:42:15
+2025-09-18 22:26:25,565 - train.py[line:390] - INFO: Epoch 268/500 Iter 50/50: lr=3.0064e-05 loss=0.0965 total_loss=0.0868
+2025-09-18 22:29:08,496 - train.py[line:535] - INFO: Epoch 268 validation result: mIoU 55.34, best mIoU 56.85
+2025-09-18 22:29:08,497 - train.py[line:548] - INFO: Avg train time: 42.01s, avg eval time: 163.04s, left eval count: 232, ETA: 2025-09-19 11:41:59
+2025-09-18 22:29:53,319 - train.py[line:390] - INFO: Epoch 269/500 Iter 50/50: lr=2.9948e-05 loss=0.0798 total_loss=0.0880
+2025-09-18 22:32:35,453 - train.py[line:535] - INFO: Epoch 269 validation result: mIoU 56.01, best mIoU 56.85
+2025-09-18 22:32:35,454 - train.py[line:548] - INFO: Avg train time: 41.96s, avg eval time: 162.68s, left eval count: 231, ETA: 2025-09-19 11:40:25
+2025-09-18 22:33:20,699 - train.py[line:390] - INFO: Epoch 270/500 Iter 50/50: lr=2.9831e-05 loss=0.0985 total_loss=0.0877
+2025-09-18 22:36:03,571 - train.py[line:535] - INFO: Epoch 270 validation result: mIoU 55.97, best mIoU 56.85
+2025-09-18 22:36:03,573 - train.py[line:548] - INFO: Avg train time: 42.11s, avg eval time: 162.75s, left eval count: 230, ETA: 2025-09-19 11:41:21
+2025-09-18 22:36:47,636 - train.py[line:390] - INFO: Epoch 271/500 Iter 50/50: lr=2.9714e-05 loss=0.0646 total_loss=0.0852
+2025-09-18 22:39:31,691 - train.py[line:535] - INFO: Epoch 271 validation result: mIoU 56.06, best mIoU 56.85
+2025-09-18 22:39:31,692 - train.py[line:548] - INFO: Avg train time: 41.75s, avg eval time: 163.27s, left eval count: 229, ETA: 2025-09-19 11:42:02
+2025-09-18 22:40:16,099 - train.py[line:390] - INFO: Epoch 272/500 Iter 50/50: lr=2.9597e-05 loss=0.0758 total_loss=0.0863
+2025-09-18 22:42:59,361 - train.py[line:535] - INFO: Epoch 272 validation result: mIoU 56.01, best mIoU 56.85
+2025-09-18 22:42:59,362 - train.py[line:548] - INFO: Avg train time: 41.67s, avg eval time: 163.27s, left eval count: 228, ETA: 2025-09-19 11:41:46
+2025-09-18 22:43:43,896 - train.py[line:390] - INFO: Epoch 273/500 Iter 50/50: lr=2.9481e-05 loss=0.0767 total_loss=0.0879
+2025-09-18 22:46:26,493 - train.py[line:535] - INFO: Epoch 273 validation result: mIoU 55.99, best mIoU 56.85
+2025-09-18 22:46:26,495 - train.py[line:548] - INFO: Avg train time: 41.66s, avg eval time: 163.00s, left eval count: 227, ETA: 2025-09-19 11:40:43
+2025-09-18 22:47:11,566 - train.py[line:390] - INFO: Epoch 274/500 Iter 50/50: lr=2.9364e-05 loss=0.0852 total_loss=0.0830
+2025-09-18 22:49:55,687 - train.py[line:535] - INFO: Epoch 274 validation result: mIoU 56.37, best mIoU 56.85
+2025-09-18 22:49:55,689 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 163.45s, left eval count: 226, ETA: 2025-09-19 11:42:53
+2025-09-18 22:50:40,402 - train.py[line:390] - INFO: Epoch 275/500 Iter 50/50: lr=2.9247e-05 loss=0.0881 total_loss=0.0839
+2025-09-18 22:53:23,934 - train.py[line:535] - INFO: Epoch 275 validation result: mIoU 56.49, best mIoU 56.85
+2025-09-18 22:53:23,936 - train.py[line:548] - INFO: Avg train time: 41.79s, avg eval time: 163.48s, left eval count: 225, ETA: 2025-09-19 11:43:09
+2025-09-18 22:54:08,422 - train.py[line:390] - INFO: Epoch 276/500 Iter 50/50: lr=2.9130e-05 loss=0.0907 total_loss=0.0818
+2025-09-18 22:56:51,530 - train.py[line:535] - INFO: Epoch 276 validation result: mIoU 56.76, best mIoU 56.85
+2025-09-18 22:56:51,531 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 163.33s, left eval count: 224, ETA: 2025-09-19 11:42:08
+2025-09-18 22:57:36,777 - train.py[line:390] - INFO: Epoch 277/500 Iter 50/50: lr=2.9013e-05 loss=0.0697 total_loss=0.0822
+2025-09-18 23:00:19,714 - train.py[line:535] - INFO: Epoch 277 validation result: mIoU 56.29, best mIoU 56.85
+2025-09-18 23:00:19,715 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 163.17s, left eval count: 223, ETA: 2025-09-19 11:42:29
+2025-09-18 23:01:04,264 - train.py[line:390] - INFO: Epoch 278/500 Iter 50/50: lr=2.8896e-05 loss=0.0810 total_loss=0.0816
+2025-09-18 23:03:47,582 - train.py[line:535] - INFO: Epoch 278 validation result: mIoU 56.49, best mIoU 56.85
+2025-09-18 23:03:47,583 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 163.23s, left eval count: 222, ETA: 2025-09-19 11:42:16
+2025-09-18 23:04:33,039 - train.py[line:390] - INFO: Epoch 279/500 Iter 50/50: lr=2.8778e-05 loss=0.0761 total_loss=0.0811
+2025-09-18 23:07:16,139 - train.py[line:535] - INFO: Epoch 279 validation result: mIoU 55.7, best mIoU 56.85
+2025-09-18 23:07:16,140 - train.py[line:548] - INFO: Avg train time: 42.05s, avg eval time: 163.18s, left eval count: 221, ETA: 2025-09-19 11:43:10
+2025-09-18 23:08:00,768 - train.py[line:390] - INFO: Epoch 280/500 Iter 50/50: lr=2.8661e-05 loss=0.1141 total_loss=0.0802
+2025-09-18 23:10:44,094 - train.py[line:535] - INFO: Epoch 280 validation result: mIoU 56.17, best mIoU 56.85
+2025-09-18 23:10:44,096 - train.py[line:548] - INFO: Avg train time: 41.87s, avg eval time: 163.24s, left eval count: 220, ETA: 2025-09-19 11:42:48
+2025-09-18 23:11:28,527 - train.py[line:390] - INFO: Epoch 281/500 Iter 50/50: lr=2.8544e-05 loss=0.0680 total_loss=0.0832
+2025-09-18 23:14:12,458 - train.py[line:535] - INFO: Epoch 281 validation result: mIoU 55.62, best mIoU 56.85
+2025-09-18 23:14:12,460 - train.py[line:548] - INFO: Avg train time: 41.78s, avg eval time: 163.52s, left eval count: 219, ETA: 2025-09-19 11:43:32
+2025-09-18 23:14:57,719 - train.py[line:390] - INFO: Epoch 282/500 Iter 50/50: lr=2.8427e-05 loss=0.0858 total_loss=0.0825
+2025-09-18 23:17:41,805 - train.py[line:535] - INFO: Epoch 282 validation result: mIoU 55.61, best mIoU 56.85
+2025-09-18 23:17:41,807 - train.py[line:548] - INFO: Avg train time: 41.97s, avg eval time: 163.74s, left eval count: 218, ETA: 2025-09-19 11:45:06
+2025-09-18 23:18:27,366 - train.py[line:390] - INFO: Epoch 283/500 Iter 50/50: lr=2.8309e-05 loss=0.0736 total_loss=0.0804
+2025-09-18 23:21:10,180 - train.py[line:535] - INFO: Epoch 283 validation result: mIoU 55.92, best mIoU 56.85
+2025-09-18 23:21:10,182 - train.py[line:548] - INFO: Avg train time: 42.24s, avg eval time: 163.37s, left eval count: 217, ETA: 2025-09-19 11:44:47
+2025-09-18 23:21:54,088 - train.py[line:390] - INFO: Epoch 284/500 Iter 50/50: lr=2.8192e-05 loss=0.0694 total_loss=0.0802
+2025-09-18 23:24:37,112 - train.py[line:535] - INFO: Epoch 284 validation result: mIoU 55.77, best mIoU 56.85
+2025-09-18 23:24:37,114 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 163.23s, left eval count: 216, ETA: 2025-09-19 11:42:21
+2025-09-18 23:25:21,121 - train.py[line:390] - INFO: Epoch 285/500 Iter 50/50: lr=2.8074e-05 loss=0.0802 total_loss=0.0807
+2025-09-18 23:28:05,569 - train.py[line:535] - INFO: Epoch 285 validation result: mIoU 56.29, best mIoU 56.85
+2025-09-18 23:28:05,570 - train.py[line:548] - INFO: Avg train time: 41.41s, avg eval time: 163.72s, left eval count: 215, ETA: 2025-09-19 11:43:09
+2025-09-18 23:28:50,473 - train.py[line:390] - INFO: Epoch 286/500 Iter 50/50: lr=2.7957e-05 loss=0.0705 total_loss=0.0805
+2025-09-18 23:31:33,604 - train.py[line:535] - INFO: Epoch 286 validation result: mIoU 55.85, best mIoU 56.85
+2025-09-18 23:31:33,606 - train.py[line:548] - INFO: Avg train time: 41.58s, avg eval time: 163.48s, left eval count: 214, ETA: 2025-09-19 11:42:57
+2025-09-18 23:32:18,903 - train.py[line:390] - INFO: Epoch 287/500 Iter 50/50: lr=2.7839e-05 loss=0.0993 total_loss=0.0811
+2025-09-18 23:35:02,617 - train.py[line:535] - INFO: Epoch 287 validation result: mIoU 56.2, best mIoU 56.85
+2025-09-18 23:35:02,618 - train.py[line:548] - INFO: Avg train time: 41.87s, avg eval time: 163.58s, left eval count: 213, ETA: 2025-09-19 11:44:22
+2025-09-18 23:35:46,673 - train.py[line:390] - INFO: Epoch 288/500 Iter 50/50: lr=2.7722e-05 loss=0.0743 total_loss=0.0848
+2025-09-18 23:38:29,245 - train.py[line:535] - INFO: Epoch 288 validation result: mIoU 56.5, best mIoU 56.85
+2025-09-18 23:38:29,246 - train.py[line:548] - INFO: Avg train time: 41.54s, avg eval time: 163.17s, left eval count: 212, ETA: 2025-09-19 11:41:49
+2025-09-18 23:39:14,350 - train.py[line:390] - INFO: Epoch 289/500 Iter 50/50: lr=2.7604e-05 loss=0.1131 total_loss=0.0810
+2025-09-18 23:41:57,593 - train.py[line:535] - INFO: Epoch 289 validation result: mIoU 56.51, best mIoU 56.85
+2025-09-18 23:41:57,595 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 163.20s, left eval count: 211, ETA: 2025-09-19 11:42:44
+2025-09-18 23:42:43,278 - train.py[line:390] - INFO: Epoch 290/500 Iter 50/50: lr=2.7486e-05 loss=0.0641 total_loss=0.0796
+2025-09-18 23:45:25,914 - train.py[line:535] - INFO: Epoch 290 validation result: mIoU 56.4, best mIoU 56.85
+2025-09-18 23:45:25,915 - train.py[line:548] - INFO: Avg train time: 42.14s, avg eval time: 162.98s, left eval count: 210, ETA: 2025-09-19 11:43:21
+2025-09-18 23:46:10,668 - train.py[line:390] - INFO: Epoch 291/500 Iter 50/50: lr=2.7368e-05 loss=0.0796 total_loss=0.0795
+2025-09-18 23:48:54,659 - train.py[line:535] - INFO: Epoch 291 validation result: mIoU 56.49, best mIoU 56.85
+2025-09-18 23:48:54,661 - train.py[line:548] - INFO: Avg train time: 42.00s, avg eval time: 163.38s, left eval count: 209, ETA: 2025-09-19 11:44:19
+2025-09-18 23:49:39,406 - train.py[line:390] - INFO: Epoch 292/500 Iter 50/50: lr=2.7250e-05 loss=0.0824 total_loss=0.0772
+2025-09-18 23:52:21,823 - train.py[line:535] - INFO: Epoch 292 validation result: mIoU 56.32, best mIoU 56.85
+2025-09-18 23:52:21,825 - train.py[line:548] - INFO: Avg train time: 41.86s, avg eval time: 163.00s, left eval count: 208, ETA: 2025-09-19 11:42:32
+2025-09-18 23:53:06,802 - train.py[line:390] - INFO: Epoch 293/500 Iter 50/50: lr=2.7132e-05 loss=0.0868 total_loss=0.0796
+2025-09-18 23:55:49,501 - train.py[line:535] - INFO: Epoch 293 validation result: mIoU 56.15, best mIoU 56.85
+2025-09-18 23:55:49,502 - train.py[line:548] - INFO: Avg train time: 41.90s, avg eval time: 162.88s, left eval count: 207, ETA: 2025-09-19 11:42:18
+2025-09-18 23:56:33,651 - train.py[line:390] - INFO: Epoch 294/500 Iter 50/50: lr=2.7014e-05 loss=0.0787 total_loss=0.0774
+2025-09-18 23:59:16,344 - train.py[line:535] - INFO: Epoch 294 validation result: mIoU 56.28, best mIoU 56.85
+2025-09-18 23:59:16,346 - train.py[line:548] - INFO: Avg train time: 41.62s, avg eval time: 162.80s, left eval count: 206, ETA: 2025-09-19 11:41:06
+2025-09-19 00:00:01,101 - train.py[line:390] - INFO: Epoch 295/500 Iter 50/50: lr=2.6896e-05 loss=0.0580 total_loss=0.0797
+2025-09-19 00:02:44,114 - train.py[line:535] - INFO: Epoch 295 validation result: mIoU 56.47, best mIoU 56.85
+2025-09-19 00:02:44,116 - train.py[line:548] - INFO: Avg train time: 41.60s, avg eval time: 162.89s, left eval count: 205, ETA: 2025-09-19 11:41:24
+2025-09-19 00:03:30,008 - train.py[line:390] - INFO: Epoch 296/500 Iter 50/50: lr=2.6778e-05 loss=0.0823 total_loss=0.0775
+2025-09-19 00:06:12,961 - train.py[line:535] - INFO: Epoch 296 validation result: mIoU 56.03, best mIoU 56.85
+2025-09-19 00:06:12,962 - train.py[line:548] - INFO: Avg train time: 42.16s, avg eval time: 162.91s, left eval count: 204, ETA: 2025-09-19 11:43:27
+2025-09-19 00:06:58,621 - train.py[line:390] - INFO: Epoch 297/500 Iter 50/50: lr=2.6660e-05 loss=0.0754 total_loss=0.0809
+2025-09-19 00:09:41,928 - train.py[line:535] - INFO: Epoch 297 validation result: mIoU 56.15, best mIoU 56.85
+2025-09-19 00:09:41,930 - train.py[line:548] - INFO: Avg train time: 42.42s, avg eval time: 163.07s, left eval count: 203, ETA: 2025-09-19 11:44:55
+2025-09-19 00:10:27,227 - train.py[line:390] - INFO: Epoch 298/500 Iter 50/50: lr=2.6542e-05 loss=0.0680 total_loss=0.0771
+2025-09-19 00:13:11,503 - train.py[line:535] - INFO: Epoch 298 validation result: mIoU 56.46, best mIoU 56.85
+2025-09-19 00:13:11,505 - train.py[line:548] - INFO: Avg train time: 42.33s, avg eval time: 163.55s, left eval count: 202, ETA: 2025-09-19 11:46:18
+2025-09-19 00:13:57,189 - train.py[line:390] - INFO: Epoch 299/500 Iter 50/50: lr=2.6424e-05 loss=0.0863 total_loss=0.0776
+2025-09-19 00:16:41,367 - train.py[line:535] - INFO: Epoch 299 validation result: mIoU 56.23, best mIoU 56.85
+2025-09-19 00:16:41,368 - train.py[line:548] - INFO: Avg train time: 42.54s, avg eval time: 163.80s, left eval count: 201, ETA: 2025-09-19 11:47:56
+2025-09-19 00:17:26,010 - train.py[line:390] - INFO: Epoch 300/500 Iter 50/50: lr=2.6305e-05 loss=0.0799 total_loss=0.0826
+2025-09-19 00:20:08,770 - train.py[line:535] - INFO: Epoch 300 validation result: mIoU 56.33, best mIoU 56.85
+2025-09-19 00:20:08,771 - train.py[line:548] - INFO: Avg train time: 42.11s, avg eval time: 163.39s, left eval count: 200, ETA: 2025-09-19 11:45:08
+2025-09-19 00:20:52,808 - train.py[line:390] - INFO: Epoch 301/500 Iter 50/50: lr=2.6187e-05 loss=0.1045 total_loss=0.0774
+2025-09-19 00:23:36,934 - train.py[line:535] - INFO: Epoch 301 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 00:23:36,937 - train.py[line:548] - INFO: Avg train time: 41.68s, avg eval time: 163.68s, left eval count: 199, ETA: 2025-09-19 11:44:44
+2025-09-19 00:24:21,737 - train.py[line:390] - INFO: Epoch 302/500 Iter 50/50: lr=2.6069e-05 loss=0.0940 total_loss=0.0813
+2025-09-19 00:27:04,571 - train.py[line:535] - INFO: Epoch 302 validation result: mIoU 56.24, best mIoU 56.85
+2025-09-19 00:27:04,573 - train.py[line:548] - INFO: Avg train time: 41.75s, avg eval time: 163.34s, left eval count: 198, ETA: 2025-09-19 11:43:53
+2025-09-19 00:27:48,704 - train.py[line:390] - INFO: Epoch 303/500 Iter 50/50: lr=2.5950e-05 loss=0.0748 total_loss=0.0773
+2025-09-19 00:30:31,075 - train.py[line:535] - INFO: Epoch 303 validation result: mIoU 56.09, best mIoU 56.85
+2025-09-19 00:30:31,076 - train.py[line:548] - INFO: Avg train time: 41.50s, avg eval time: 162.95s, left eval count: 197, ETA: 2025-09-19 11:41:48
+2025-09-19 00:31:16,947 - train.py[line:390] - INFO: Epoch 304/500 Iter 50/50: lr=2.5831e-05 loss=0.0703 total_loss=0.0766
+2025-09-19 00:33:59,546 - train.py[line:535] - INFO: Epoch 304 validation result: mIoU 56.11, best mIoU 56.85
+2025-09-19 00:33:59,547 - train.py[line:548] - INFO: Avg train time: 42.09s, avg eval time: 162.81s, left eval count: 196, ETA: 2025-09-19 11:43:19
+2025-09-19 00:34:45,041 - train.py[line:390] - INFO: Epoch 305/500 Iter 50/50: lr=2.5713e-05 loss=0.0716 total_loss=0.0837
+2025-09-19 00:37:27,635 - train.py[line:535] - INFO: Epoch 305 validation result: mIoU 55.47, best mIoU 56.85
+2025-09-19 00:37:27,637 - train.py[line:548] - INFO: Avg train time: 42.26s, avg eval time: 162.72s, left eval count: 195, ETA: 2025-09-19 11:43:39
+2025-09-19 00:38:12,932 - train.py[line:390] - INFO: Epoch 306/500 Iter 50/50: lr=2.5594e-05 loss=0.1028 total_loss=0.0791
+2025-09-19 00:40:55,635 - train.py[line:535] - INFO: Epoch 306 validation result: mIoU 55.76, best mIoU 56.85
+2025-09-19 00:40:55,637 - train.py[line:548] - INFO: Avg train time: 42.31s, avg eval time: 162.72s, left eval count: 194, ETA: 2025-09-19 11:43:50
+2025-09-19 00:41:40,439 - train.py[line:390] - INFO: Epoch 307/500 Iter 50/50: lr=2.5475e-05 loss=0.0585 total_loss=0.0767
+2025-09-19 00:44:23,394 - train.py[line:535] - INFO: Epoch 307 validation result: mIoU 55.81, best mIoU 56.85
+2025-09-19 00:44:23,396 - train.py[line:548] - INFO: Avg train time: 42.12s, avg eval time: 162.81s, left eval count: 193, ETA: 2025-09-19 11:43:35
+2025-09-19 00:45:07,954 - train.py[line:390] - INFO: Epoch 308/500 Iter 50/50: lr=2.5357e-05 loss=0.0785 total_loss=0.0803
+2025-09-19 00:47:51,911 - train.py[line:535] - INFO: Epoch 308 validation result: mIoU 55.92, best mIoU 56.85
+2025-09-19 00:47:51,913 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 163.27s, left eval count: 192, ETA: 2025-09-19 11:44:22
+2025-09-19 00:48:36,031 - train.py[line:390] - INFO: Epoch 309/500 Iter 50/50: lr=2.5238e-05 loss=0.0810 total_loss=0.0765
+2025-09-19 00:51:19,396 - train.py[line:535] - INFO: Epoch 309 validation result: mIoU 55.99, best mIoU 56.85
+2025-09-19 00:51:19,397 - train.py[line:548] - INFO: Avg train time: 41.63s, avg eval time: 163.31s, left eval count: 191, ETA: 2025-09-19 11:43:43
+2025-09-19 00:52:03,370 - train.py[line:390] - INFO: Epoch 310/500 Iter 50/50: lr=2.5119e-05 loss=0.0702 total_loss=0.0756
+2025-09-19 00:54:47,131 - train.py[line:535] - INFO: Epoch 310 validation result: mIoU 56.04, best mIoU 56.85
+2025-09-19 00:54:47,132 - train.py[line:548] - INFO: Avg train time: 41.40s, avg eval time: 163.49s, left eval count: 190, ETA: 2025-09-19 11:43:36
+2025-09-19 00:55:31,623 - train.py[line:390] - INFO: Epoch 311/500 Iter 50/50: lr=2.5000e-05 loss=0.0691 total_loss=0.0755
+2025-09-19 00:58:14,754 - train.py[line:535] - INFO: Epoch 311 validation result: mIoU 55.63, best mIoU 56.85
+2025-09-19 00:58:14,755 - train.py[line:548] - INFO: Avg train time: 41.40s, avg eval time: 163.35s, left eval count: 189, ETA: 2025-09-19 11:43:10
+2025-09-19 00:58:58,643 - train.py[line:390] - INFO: Epoch 312/500 Iter 50/50: lr=2.4881e-05 loss=0.0876 total_loss=0.0766
+2025-09-19 01:01:42,259 - train.py[line:535] - INFO: Epoch 312 validation result: mIoU 55.6, best mIoU 56.85
+2025-09-19 01:01:42,261 - train.py[line:548] - INFO: Avg train time: 41.24s, avg eval time: 163.45s, left eval count: 188, ETA: 2025-09-19 11:43:04
+2025-09-19 01:02:27,319 - train.py[line:390] - INFO: Epoch 313/500 Iter 50/50: lr=2.4762e-05 loss=0.0875 total_loss=0.0768
+2025-09-19 01:05:09,947 - train.py[line:535] - INFO: Epoch 313 validation result: mIoU 55.75, best mIoU 56.85
+2025-09-19 01:05:09,948 - train.py[line:548] - INFO: Avg train time: 41.52s, avg eval time: 163.12s, left eval count: 187, ETA: 2025-09-19 11:42:58
+2025-09-19 01:05:54,933 - train.py[line:390] - INFO: Epoch 314/500 Iter 50/50: lr=2.4642e-05 loss=0.0863 total_loss=0.0745
+2025-09-19 01:08:38,026 - train.py[line:535] - INFO: Epoch 314 validation result: mIoU 56.06, best mIoU 56.85
+2025-09-19 01:08:38,028 - train.py[line:548] - INFO: Avg train time: 41.73s, avg eval time: 163.11s, left eval count: 186, ETA: 2025-09-19 11:43:37
+2025-09-19 01:09:22,682 - train.py[line:390] - INFO: Epoch 315/500 Iter 50/50: lr=2.4523e-05 loss=0.0821 total_loss=0.0771
+2025-09-19 01:12:05,136 - train.py[line:535] - INFO: Epoch 315 validation result: mIoU 55.93, best mIoU 56.85
+2025-09-19 01:12:05,138 - train.py[line:548] - INFO: Avg train time: 41.73s, avg eval time: 162.85s, left eval count: 185, ETA: 2025-09-19 11:42:51
+2025-09-19 01:12:48,951 - train.py[line:390] - INFO: Epoch 316/500 Iter 50/50: lr=2.4404e-05 loss=0.0746 total_loss=0.0776
+2025-09-19 01:15:33,042 - train.py[line:535] - INFO: Epoch 316 validation result: mIoU 55.61, best mIoU 56.85
+2025-09-19 01:15:33,044 - train.py[line:548] - INFO: Avg train time: 41.37s, avg eval time: 163.35s, left eval count: 184, ETA: 2025-09-19 11:43:19
+2025-09-19 01:16:17,818 - train.py[line:390] - INFO: Epoch 317/500 Iter 50/50: lr=2.4284e-05 loss=0.0636 total_loss=0.0729
+2025-09-19 01:19:01,383 - train.py[line:535] - INFO: Epoch 317 validation result: mIoU 55.83, best mIoU 56.85
+2025-09-19 01:19:01,385 - train.py[line:548] - INFO: Avg train time: 41.57s, avg eval time: 163.43s, left eval count: 183, ETA: 2025-09-19 11:44:17
+2025-09-19 01:19:47,049 - train.py[line:390] - INFO: Epoch 318/500 Iter 50/50: lr=2.4165e-05 loss=0.0712 total_loss=0.0748
+2025-09-19 01:22:29,647 - train.py[line:535] - INFO: Epoch 318 validation result: mIoU 56.04, best mIoU 56.85
+2025-09-19 01:22:29,649 - train.py[line:548] - INFO: Avg train time: 41.97s, avg eval time: 163.10s, left eval count: 182, ETA: 2025-09-19 11:44:32
+2025-09-19 01:23:14,043 - train.py[line:390] - INFO: Epoch 319/500 Iter 50/50: lr=2.4045e-05 loss=0.0878 total_loss=0.0760
+2025-09-19 01:25:57,631 - train.py[line:535] - INFO: Epoch 319 validation result: mIoU 56.22, best mIoU 56.85
+2025-09-19 01:25:57,635 - train.py[line:548] - INFO: Avg train time: 41.63s, avg eval time: 163.30s, left eval count: 181, ETA: 2025-09-19 11:44:09
+2025-09-19 01:26:41,272 - train.py[line:390] - INFO: Epoch 320/500 Iter 50/50: lr=2.3926e-05 loss=0.0714 total_loss=0.0740
+2025-09-19 01:29:25,220 - train.py[line:535] - INFO: Epoch 320 validation result: mIoU 56.05, best mIoU 56.85
+2025-09-19 01:29:25,222 - train.py[line:548] - INFO: Avg train time: 41.21s, avg eval time: 163.56s, left eval count: 180, ETA: 2025-09-19 11:43:42
+2025-09-19 01:30:09,214 - train.py[line:390] - INFO: Epoch 321/500 Iter 50/50: lr=2.3806e-05 loss=0.0909 total_loss=0.0769
+2025-09-19 01:32:52,169 - train.py[line:535] - INFO: Epoch 321 validation result: mIoU 56.06, best mIoU 56.85
+2025-09-19 01:32:52,170 - train.py[line:548] - INFO: Avg train time: 41.14s, avg eval time: 163.32s, left eval count: 179, ETA: 2025-09-19 11:42:50
+2025-09-19 01:33:37,192 - train.py[line:390] - INFO: Epoch 322/500 Iter 50/50: lr=2.3686e-05 loss=0.0769 total_loss=0.0755
+2025-09-19 01:36:19,202 - train.py[line:535] - INFO: Epoch 322 validation result: mIoU 55.84, best mIoU 56.85
+2025-09-19 01:36:19,204 - train.py[line:548] - INFO: Avg train time: 41.47s, avg eval time: 162.79s, left eval count: 178, ETA: 2025-09-19 11:42:17
+2025-09-19 01:37:04,002 - train.py[line:390] - INFO: Epoch 323/500 Iter 50/50: lr=2.3567e-05 loss=0.0703 total_loss=0.0734
+2025-09-19 01:39:46,859 - train.py[line:535] - INFO: Epoch 323 validation result: mIoU 55.87, best mIoU 56.85
+2025-09-19 01:39:46,861 - train.py[line:548] - INFO: Avg train time: 41.64s, avg eval time: 162.82s, left eval count: 177, ETA: 2025-09-19 11:42:55
+2025-09-19 01:40:32,327 - train.py[line:390] - INFO: Epoch 324/500 Iter 50/50: lr=2.3447e-05 loss=0.0617 total_loss=0.0728
+2025-09-19 01:43:15,704 - train.py[line:535] - INFO: Epoch 324 validation result: mIoU 55.73, best mIoU 56.85
+2025-09-19 01:43:15,705 - train.py[line:548] - INFO: Avg train time: 41.99s, avg eval time: 163.04s, left eval count: 176, ETA: 2025-09-19 11:44:41
+2025-09-19 01:44:01,042 - train.py[line:390] - INFO: Epoch 325/500 Iter 50/50: lr=2.3327e-05 loss=0.0767 total_loss=0.0740
+2025-09-19 01:46:43,778 - train.py[line:535] - INFO: Epoch 325 validation result: mIoU 56.03, best mIoU 56.85
+2025-09-19 01:46:43,780 - train.py[line:548] - INFO: Avg train time: 42.21s, avg eval time: 162.92s, left eval count: 175, ETA: 2025-09-19 11:45:02
+2025-09-19 01:47:27,877 - train.py[line:390] - INFO: Epoch 326/500 Iter 50/50: lr=2.3207e-05 loss=0.0643 total_loss=0.0739
+2025-09-19 01:50:11,923 - train.py[line:535] - INFO: Epoch 326 validation result: mIoU 55.85, best mIoU 56.85
+2025-09-19 01:50:11,925 - train.py[line:548] - INFO: Avg train time: 41.82s, avg eval time: 163.37s, left eval count: 174, ETA: 2025-09-19 11:45:14
+2025-09-19 01:50:56,597 - train.py[line:390] - INFO: Epoch 327/500 Iter 50/50: lr=2.3087e-05 loss=0.0667 total_loss=0.0736
+2025-09-19 01:53:39,878 - train.py[line:535] - INFO: Epoch 327 validation result: mIoU 55.79, best mIoU 56.85
+2025-09-19 01:53:39,880 - train.py[line:548] - INFO: Avg train time: 41.77s, avg eval time: 163.33s, left eval count: 173, ETA: 2025-09-19 11:45:03
+2025-09-19 01:54:24,684 - train.py[line:390] - INFO: Epoch 328/500 Iter 50/50: lr=2.2967e-05 loss=0.0620 total_loss=0.0714
+2025-09-19 01:57:07,794 - train.py[line:535] - INFO: Epoch 328 validation result: mIoU 55.88, best mIoU 56.85
+2025-09-19 01:57:07,795 - train.py[line:548] - INFO: Avg train time: 41.78s, avg eval time: 163.25s, left eval count: 172, ETA: 2025-09-19 11:44:51
+2025-09-19 01:57:51,859 - train.py[line:390] - INFO: Epoch 329/500 Iter 50/50: lr=2.2847e-05 loss=0.0627 total_loss=0.0726
+2025-09-19 02:00:34,882 - train.py[line:535] - INFO: Epoch 329 validation result: mIoU 56.03, best mIoU 56.85
+2025-09-19 02:00:34,884 - train.py[line:548] - INFO: Avg train time: 41.56s, avg eval time: 163.16s, left eval count: 171, ETA: 2025-09-19 11:44:00
+2025-09-19 02:01:19,162 - train.py[line:390] - INFO: Epoch 330/500 Iter 50/50: lr=2.2726e-05 loss=0.0579 total_loss=0.0731
+2025-09-19 02:04:02,860 - train.py[line:535] - INFO: Epoch 330 validation result: mIoU 55.41, best mIoU 56.85
+2025-09-19 02:04:02,861 - train.py[line:548] - INFO: Avg train time: 41.49s, avg eval time: 163.37s, left eval count: 170, ETA: 2025-09-19 11:44:30
+2025-09-19 02:04:47,155 - train.py[line:390] - INFO: Epoch 331/500 Iter 50/50: lr=2.2606e-05 loss=0.0829 total_loss=0.0751
+2025-09-19 02:07:30,885 - train.py[line:535] - INFO: Epoch 331 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 02:07:30,887 - train.py[line:548] - INFO: Avg train time: 41.44s, avg eval time: 163.52s, left eval count: 169, ETA: 2025-09-19 11:44:49
+2025-09-19 02:08:15,945 - train.py[line:390] - INFO: Epoch 332/500 Iter 50/50: lr=2.2486e-05 loss=0.0751 total_loss=0.0741
+2025-09-19 02:10:58,948 - train.py[line:535] - INFO: Epoch 332 validation result: mIoU 55.61, best mIoU 56.85
+2025-09-19 02:10:58,949 - train.py[line:548] - INFO: Avg train time: 41.68s, avg eval time: 163.31s, left eval count: 168, ETA: 2025-09-19 11:44:57
+2025-09-19 02:11:44,148 - train.py[line:390] - INFO: Epoch 333/500 Iter 50/50: lr=2.2365e-05 loss=0.0580 total_loss=0.0727
+2025-09-19 02:14:27,435 - train.py[line:535] - INFO: Epoch 333 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 02:14:27,437 - train.py[line:548] - INFO: Avg train time: 41.92s, avg eval time: 163.30s, left eval count: 167, ETA: 2025-09-19 11:45:39
+2025-09-19 02:15:12,446 - train.py[line:390] - INFO: Epoch 334/500 Iter 50/50: lr=2.2244e-05 loss=0.0738 total_loss=0.0709
+2025-09-19 02:17:56,519 - train.py[line:535] - INFO: Epoch 334 validation result: mIoU 55.98, best mIoU 56.85
+2025-09-19 02:17:56,521 - train.py[line:548] - INFO: Avg train time: 41.95s, avg eval time: 163.61s, left eval count: 166, ETA: 2025-09-19 11:46:39
+2025-09-19 02:18:40,503 - train.py[line:390] - INFO: Epoch 335/500 Iter 50/50: lr=2.2124e-05 loss=0.0751 total_loss=0.0720
+2025-09-19 02:21:24,253 - train.py[line:535] - INFO: Epoch 335 validation result: mIoU 56.0, best mIoU 56.85
+2025-09-19 02:21:24,255 - train.py[line:548] - INFO: Avg train time: 41.58s, avg eval time: 163.67s, left eval count: 165, ETA: 2025-09-19 11:45:50
+2025-09-19 02:22:08,358 - train.py[line:390] - INFO: Epoch 336/500 Iter 50/50: lr=2.2003e-05 loss=0.0564 total_loss=0.0698
+2025-09-19 02:24:52,404 - train.py[line:535] - INFO: Epoch 336 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 02:24:52,405 - train.py[line:548] - INFO: Avg train time: 41.30s, avg eval time: 163.82s, left eval count: 164, ETA: 2025-09-19 11:45:31
+2025-09-19 02:25:38,159 - train.py[line:390] - INFO: Epoch 337/500 Iter 50/50: lr=2.1882e-05 loss=0.0780 total_loss=0.0704
+2025-09-19 02:28:20,915 - train.py[line:535] - INFO: Epoch 337 validation result: mIoU 56.14, best mIoU 56.85
+2025-09-19 02:28:20,917 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 163.39s, left eval count: 163, ETA: 2025-09-19 11:45:55
+2025-09-19 02:29:05,365 - train.py[line:390] - INFO: Epoch 338/500 Iter 50/50: lr=2.1762e-05 loss=0.0600 total_loss=0.0722
+2025-09-19 02:31:48,469 - train.py[line:535] - INFO: Epoch 338 validation result: mIoU 56.03, best mIoU 56.85
+2025-09-19 02:31:48,471 - train.py[line:548] - INFO: Avg train time: 41.73s, avg eval time: 163.28s, left eval count: 162, ETA: 2025-09-19 11:45:19
+2025-09-19 02:32:33,150 - train.py[line:390] - INFO: Epoch 339/500 Iter 50/50: lr=2.1641e-05 loss=0.0658 total_loss=0.0710
+2025-09-19 02:35:16,966 - train.py[line:535] - INFO: Epoch 339 validation result: mIoU 56.05, best mIoU 56.85
+2025-09-19 02:35:16,967 - train.py[line:548] - INFO: Avg train time: 41.68s, avg eval time: 163.49s, left eval count: 161, ETA: 2025-09-19 11:45:50
+2025-09-19 02:36:01,109 - train.py[line:390] - INFO: Epoch 340/500 Iter 50/50: lr=2.1520e-05 loss=0.0953 total_loss=0.0696
+2025-09-19 02:38:44,438 - train.py[line:535] - INFO: Epoch 340 validation result: mIoU 55.94, best mIoU 56.85
+2025-09-19 02:38:44,440 - train.py[line:548] - INFO: Avg train time: 41.46s, avg eval time: 163.43s, left eval count: 160, ETA: 2025-09-19 11:45:05
+2025-09-19 02:39:30,022 - train.py[line:390] - INFO: Epoch 341/500 Iter 50/50: lr=2.1399e-05 loss=0.0633 total_loss=0.0703
+2025-09-19 02:42:12,820 - train.py[line:535] - INFO: Epoch 341 validation result: mIoU 56.26, best mIoU 56.85
+2025-09-19 02:42:12,822 - train.py[line:548] - INFO: Avg train time: 41.92s, avg eval time: 163.18s, left eval count: 159, ETA: 2025-09-19 11:45:42
+2025-09-19 02:42:57,705 - train.py[line:390] - INFO: Epoch 342/500 Iter 50/50: lr=2.1277e-05 loss=0.0768 total_loss=0.0706
+2025-09-19 02:45:41,152 - train.py[line:535] - INFO: Epoch 342 validation result: mIoU 56.06, best mIoU 56.85
+2025-09-19 02:45:41,153 - train.py[line:548] - INFO: Avg train time: 41.95s, avg eval time: 163.28s, left eval count: 158, ETA: 2025-09-19 11:46:07
+2025-09-19 02:46:26,675 - train.py[line:390] - INFO: Epoch 343/500 Iter 50/50: lr=2.1156e-05 loss=0.0721 total_loss=0.0704
+2025-09-19 02:49:10,331 - train.py[line:535] - INFO: Epoch 343 validation result: mIoU 56.38, best mIoU 56.85
+2025-09-19 02:49:10,332 - train.py[line:548] - INFO: Avg train time: 42.22s, avg eval time: 163.43s, left eval count: 157, ETA: 2025-09-19 11:47:17
+2025-09-19 02:49:55,627 - train.py[line:390] - INFO: Epoch 344/500 Iter 50/50: lr=2.1035e-05 loss=0.0687 total_loss=0.0670
+2025-09-19 02:52:39,179 - train.py[line:535] - INFO: Epoch 344 validation result: mIoU 56.2, best mIoU 56.85
+2025-09-19 02:52:39,181 - train.py[line:548] - INFO: Avg train time: 42.31s, avg eval time: 163.48s, left eval count: 156, ETA: 2025-09-19 11:47:42
+2025-09-19 02:53:24,805 - train.py[line:390] - INFO: Epoch 345/500 Iter 50/50: lr=2.0914e-05 loss=0.0605 total_loss=0.0677
+2025-09-19 02:56:08,624 - train.py[line:535] - INFO: Epoch 345 validation result: mIoU 55.77, best mIoU 56.85
+2025-09-19 02:56:08,625 - train.py[line:548] - INFO: Avg train time: 42.48s, avg eval time: 163.62s, left eval count: 155, ETA: 2025-09-19 11:48:33
+2025-09-19 02:56:54,133 - train.py[line:390] - INFO: Epoch 346/500 Iter 50/50: lr=2.0792e-05 loss=0.0658 total_loss=0.0678
+2025-09-19 02:59:37,558 - train.py[line:535] - INFO: Epoch 346 validation result: mIoU 56.15, best mIoU 56.85
+2025-09-19 02:59:37,560 - train.py[line:548] - INFO: Avg train time: 42.40s, avg eval time: 163.54s, left eval count: 154, ETA: 2025-09-19 11:48:12
+2025-09-19 03:00:23,045 - train.py[line:390] - INFO: Epoch 347/500 Iter 50/50: lr=2.0671e-05 loss=0.0867 total_loss=0.0684
+2025-09-19 03:03:06,869 - train.py[line:535] - INFO: Epoch 347 validation result: mIoU 56.16, best mIoU 56.85
+2025-09-19 03:03:06,871 - train.py[line:548] - INFO: Avg train time: 42.45s, avg eval time: 163.65s, left eval count: 153, ETA: 2025-09-19 11:48:40
+2025-09-19 03:03:51,705 - train.py[line:390] - INFO: Epoch 348/500 Iter 50/50: lr=2.0549e-05 loss=0.0689 total_loss=0.0683
+2025-09-19 03:06:34,054 - train.py[line:535] - INFO: Epoch 348 validation result: mIoU 56.33, best mIoU 56.85
+2025-09-19 03:06:34,055 - train.py[line:548] - INFO: Avg train time: 42.22s, avg eval time: 163.13s, left eval count: 152, ETA: 2025-09-19 11:46:47
+2025-09-19 03:07:18,121 - train.py[line:390] - INFO: Epoch 349/500 Iter 50/50: lr=2.0427e-05 loss=0.0676 total_loss=0.0693
+2025-09-19 03:10:01,487 - train.py[line:535] - INFO: Epoch 349 validation result: mIoU 56.36, best mIoU 56.85
+2025-09-19 03:10:01,489 - train.py[line:548] - INFO: Avg train time: 41.79s, avg eval time: 163.23s, left eval count: 151, ETA: 2025-09-19 11:45:59
+2025-09-19 03:10:46,489 - train.py[line:390] - INFO: Epoch 350/500 Iter 50/50: lr=2.0305e-05 loss=0.0576 total_loss=0.0697
+2025-09-19 03:13:29,713 - train.py[line:535] - INFO: Epoch 350 validation result: mIoU 56.36, best mIoU 56.85
+2025-09-19 03:13:29,715 - train.py[line:548] - INFO: Avg train time: 41.92s, avg eval time: 163.23s, left eval count: 150, ETA: 2025-09-19 11:46:21
+2025-09-19 03:14:14,464 - train.py[line:390] - INFO: Epoch 351/500 Iter 50/50: lr=2.0184e-05 loss=0.0544 total_loss=0.0672
+2025-09-19 03:16:57,452 - train.py[line:535] - INFO: Epoch 351 validation result: mIoU 56.48, best mIoU 56.85
+2025-09-19 03:16:57,454 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 163.13s, left eval count: 149, ETA: 2025-09-19 11:46:06
+2025-09-19 03:17:42,417 - train.py[line:390] - INFO: Epoch 352/500 Iter 50/50: lr=2.0062e-05 loss=0.1186 total_loss=0.0692
+2025-09-19 03:20:25,540 - train.py[line:535] - INFO: Epoch 352 validation result: mIoU 56.65, best mIoU 56.85
+2025-09-19 03:20:25,542 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 163.13s, left eval count: 148, ETA: 2025-09-19 11:46:08
+2025-09-19 03:21:09,933 - train.py[line:390] - INFO: Epoch 353/500 Iter 50/50: lr=1.9940e-05 loss=0.0944 total_loss=0.0715
+2025-09-19 03:23:54,149 - train.py[line:535] - INFO: Epoch 353 validation result: mIoU 56.3, best mIoU 56.85
+2025-09-19 03:23:54,150 - train.py[line:548] - INFO: Avg train time: 41.70s, avg eval time: 163.56s, left eval count: 147, ETA: 2025-09-19 11:46:47
+2025-09-19 03:24:39,891 - train.py[line:390] - INFO: Epoch 354/500 Iter 50/50: lr=1.9818e-05 loss=0.0801 total_loss=0.0695
+2025-09-19 03:27:23,564 - train.py[line:535] - INFO: Epoch 354 validation result: mIoU 56.39, best mIoU 56.85
+2025-09-19 03:27:23,565 - train.py[line:548] - INFO: Avg train time: 42.12s, avg eval time: 163.61s, left eval count: 146, ETA: 2025-09-19 11:47:58
+2025-09-19 03:28:07,967 - train.py[line:390] - INFO: Epoch 355/500 Iter 50/50: lr=1.9695e-05 loss=0.0849 total_loss=0.0679
+2025-09-19 03:30:51,497 - train.py[line:535] - INFO: Epoch 355 validation result: mIoU 56.51, best mIoU 56.85
+2025-09-19 03:30:51,499 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 163.58s, left eval count: 145, ETA: 2025-09-19 11:47:18
+2025-09-19 03:31:36,946 - train.py[line:390] - INFO: Epoch 356/500 Iter 50/50: lr=1.9573e-05 loss=0.0464 total_loss=0.0681
+2025-09-19 03:34:20,986 - train.py[line:535] - INFO: Epoch 356 validation result: mIoU 56.55, best mIoU 56.85
+2025-09-19 03:34:20,987 - train.py[line:548] - INFO: Avg train time: 42.10s, avg eval time: 163.76s, left eval count: 144, ETA: 2025-09-19 11:48:25
+2025-09-19 03:35:06,405 - train.py[line:390] - INFO: Epoch 357/500 Iter 50/50: lr=1.9451e-05 loss=0.0697 total_loss=0.0668
+2025-09-19 03:37:49,254 - train.py[line:535] - INFO: Epoch 357 validation result: mIoU 56.6, best mIoU 56.85
+2025-09-19 03:37:49,256 - train.py[line:548] - INFO: Avg train time: 42.19s, avg eval time: 163.40s, left eval count: 143, ETA: 2025-09-19 11:47:47
+2025-09-19 03:38:33,901 - train.py[line:390] - INFO: Epoch 358/500 Iter 50/50: lr=1.9328e-05 loss=0.0507 total_loss=0.0658
+2025-09-19 03:41:17,558 - train.py[line:535] - INFO: Epoch 358 validation result: mIoU 56.76, best mIoU 56.85
+2025-09-19 03:41:17,559 - train.py[line:548] - INFO: Avg train time: 41.97s, avg eval time: 163.50s, left eval count: 142, ETA: 2025-09-19 11:47:34
+2025-09-19 03:42:02,306 - train.py[line:390] - INFO: Epoch 359/500 Iter 50/50: lr=1.9206e-05 loss=0.0845 total_loss=0.0667
+2025-09-19 03:44:45,375 - train.py[line:535] - INFO: Epoch 359 validation result: mIoU 56.59, best mIoU 56.85
+2025-09-19 03:44:45,376 - train.py[line:548] - INFO: Avg train time: 41.91s, avg eval time: 163.33s, left eval count: 141, ETA: 2025-09-19 11:47:03
+2025-09-19 03:45:30,729 - train.py[line:390] - INFO: Epoch 360/500 Iter 50/50: lr=1.9083e-05 loss=0.0768 total_loss=0.0671
+2025-09-19 03:48:13,576 - train.py[line:535] - INFO: Epoch 360 validation result: mIoU 56.82, best mIoU 56.85
+2025-09-19 03:48:13,578 - train.py[line:548] - INFO: Avg train time: 42.07s, avg eval time: 163.14s, left eval count: 140, ETA: 2025-09-19 11:47:02
+2025-09-19 03:48:59,549 - train.py[line:390] - INFO: Epoch 361/500 Iter 50/50: lr=1.8960e-05 loss=0.0738 total_loss=0.0663
+2025-09-19 03:51:42,431 - train.py[line:535] - INFO: Epoch 361 validation result: mIoU 56.75, best mIoU 56.85
+2025-09-19 03:51:42,433 - train.py[line:548] - INFO: Avg train time: 42.37s, avg eval time: 163.03s, left eval count: 139, ETA: 2025-09-19 11:47:34
+2025-09-19 03:52:26,417 - train.py[line:390] - INFO: Epoch 362/500 Iter 50/50: lr=1.8838e-05 loss=0.0654 total_loss=0.0687
+2025-09-19 03:55:09,027 - train.py[line:535] - INFO: Epoch 362 validation result: mIoU 56.47, best mIoU 56.85
+2025-09-19 03:55:09,028 - train.py[line:548] - INFO: Avg train time: 41.83s, avg eval time: 162.86s, left eval count: 138, ETA: 2025-09-19 11:45:57
+2025-09-19 03:55:53,601 - train.py[line:390] - INFO: Epoch 363/500 Iter 50/50: lr=1.8715e-05 loss=0.0566 total_loss=0.0674
+2025-09-19 03:58:35,862 - train.py[line:535] - INFO: Epoch 363 validation result: mIoU 56.57, best mIoU 56.85
+2025-09-19 03:58:35,864 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 162.62s, left eval count: 137, ETA: 2025-09-19 11:45:07
+2025-09-19 03:59:20,134 - train.py[line:390] - INFO: Epoch 364/500 Iter 50/50: lr=1.8592e-05 loss=0.0586 total_loss=0.0645
+2025-09-19 04:02:02,529 - train.py[line:535] - INFO: Epoch 364 validation result: mIoU 56.72, best mIoU 56.85
+2025-09-19 04:02:02,531 - train.py[line:548] - INFO: Avg train time: 41.56s, avg eval time: 162.53s, left eval count: 136, ETA: 2025-09-19 11:44:39
+2025-09-19 04:02:47,698 - train.py[line:390] - INFO: Epoch 365/500 Iter 50/50: lr=1.8469e-05 loss=0.0588 total_loss=0.0669
+2025-09-19 04:05:31,604 - train.py[line:535] - INFO: Epoch 365 validation result: mIoU 56.51, best mIoU 56.85
+2025-09-19 04:05:31,606 - train.py[line:548] - INFO: Avg train time: 41.79s, avg eval time: 163.08s, left eval count: 135, ETA: 2025-09-19 11:46:29
+2025-09-19 04:06:17,260 - train.py[line:390] - INFO: Epoch 366/500 Iter 50/50: lr=1.8346e-05 loss=0.0721 total_loss=0.0682
+2025-09-19 04:08:59,965 - train.py[line:535] - INFO: Epoch 366 validation result: mIoU 56.51, best mIoU 56.85
+2025-09-19 04:08:59,966 - train.py[line:548] - INFO: Avg train time: 42.12s, avg eval time: 162.93s, left eval count: 134, ETA: 2025-09-19 11:46:56
+2025-09-19 04:09:45,689 - train.py[line:390] - INFO: Epoch 367/500 Iter 50/50: lr=1.8222e-05 loss=0.0701 total_loss=0.0669
+2025-09-19 04:12:28,772 - train.py[line:535] - INFO: Epoch 367 validation result: mIoU 56.34, best mIoU 56.85
+2025-09-19 04:12:28,773 - train.py[line:548] - INFO: Avg train time: 42.40s, avg eval time: 162.99s, left eval count: 133, ETA: 2025-09-19 11:47:45
+2025-09-19 04:13:14,008 - train.py[line:390] - INFO: Epoch 368/500 Iter 50/50: lr=1.8099e-05 loss=0.0566 total_loss=0.0656
+2025-09-19 04:15:57,440 - train.py[line:535] - INFO: Epoch 368 validation result: mIoU 56.34, best mIoU 56.85
+2025-09-19 04:15:57,441 - train.py[line:548] - INFO: Avg train time: 42.35s, avg eval time: 163.17s, left eval count: 132, ETA: 2025-09-19 11:48:05
+2025-09-19 04:16:42,665 - train.py[line:390] - INFO: Epoch 369/500 Iter 50/50: lr=1.7976e-05 loss=0.0648 total_loss=0.0667
+2025-09-19 04:19:25,178 - train.py[line:535] - INFO: Epoch 369 validation result: mIoU 56.38, best mIoU 56.85
+2025-09-19 04:19:25,179 - train.py[line:548] - INFO: Avg train time: 42.29s, avg eval time: 162.91s, left eval count: 131, ETA: 2025-09-19 11:47:25
+2025-09-19 04:20:09,848 - train.py[line:390] - INFO: Epoch 370/500 Iter 50/50: lr=1.7852e-05 loss=0.0672 total_loss=0.0668
+2025-09-19 04:22:53,881 - train.py[line:535] - INFO: Epoch 370 validation result: mIoU 56.43, best mIoU 56.85
+2025-09-19 04:22:53,882 - train.py[line:548] - INFO: Avg train time: 42.00s, avg eval time: 163.36s, left eval count: 130, ETA: 2025-09-19 11:47:49
+2025-09-19 04:23:39,630 - train.py[line:390] - INFO: Epoch 371/500 Iter 50/50: lr=1.7728e-05 loss=0.0518 total_loss=0.0639
+2025-09-19 04:26:23,236 - train.py[line:535] - INFO: Epoch 371 validation result: mIoU 56.49, best mIoU 56.85
+2025-09-19 04:26:23,238 - train.py[line:548] - INFO: Avg train time: 42.26s, avg eval time: 163.46s, left eval count: 129, ETA: 2025-09-19 11:48:40
+2025-09-19 04:27:07,320 - train.py[line:390] - INFO: Epoch 372/500 Iter 50/50: lr=1.7605e-05 loss=0.0704 total_loss=0.0650
+2025-09-19 04:29:50,778 - train.py[line:535] - INFO: Epoch 372 validation result: mIoU 56.43, best mIoU 56.85
+2025-09-19 04:29:50,780 - train.py[line:548] - INFO: Avg train time: 41.71s, avg eval time: 163.46s, left eval count: 128, ETA: 2025-09-19 11:47:32
+2025-09-19 04:30:35,673 - train.py[line:390] - INFO: Epoch 373/500 Iter 50/50: lr=1.7481e-05 loss=0.0469 total_loss=0.0665
+2025-09-19 04:33:19,179 - train.py[line:535] - INFO: Epoch 373 validation result: mIoU 56.53, best mIoU 56.85
+2025-09-19 04:33:19,181 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 163.48s, left eval count: 127, ETA: 2025-09-19 11:47:55
+2025-09-19 04:34:04,983 - train.py[line:390] - INFO: Epoch 374/500 Iter 50/50: lr=1.7357e-05 loss=0.0887 total_loss=0.0635
+2025-09-19 04:36:48,627 - train.py[line:535] - INFO: Epoch 374 validation result: mIoU 56.4, best mIoU 56.85
+2025-09-19 04:36:48,628 - train.py[line:548] - INFO: Avg train time: 42.14s, avg eval time: 163.54s, left eval count: 126, ETA: 2025-09-19 11:48:45
+2025-09-19 04:37:33,076 - train.py[line:390] - INFO: Epoch 375/500 Iter 50/50: lr=1.7233e-05 loss=0.0591 total_loss=0.0649
+2025-09-19 04:40:17,749 - train.py[line:535] - INFO: Epoch 375 validation result: mIoU 56.62, best mIoU 56.85
+2025-09-19 04:40:17,750 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 164.00s, left eval count: 125, ETA: 2025-09-19 11:49:08
+2025-09-19 04:41:02,374 - train.py[line:390] - INFO: Epoch 376/500 Iter 50/50: lr=1.7109e-05 loss=0.0567 total_loss=0.0645
+2025-09-19 04:43:45,661 - train.py[line:535] - INFO: Epoch 376 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 04:43:45,662 - train.py[line:548] - INFO: Avg train time: 41.74s, avg eval time: 163.71s, left eval count: 124, ETA: 2025-09-19 11:48:21
+2025-09-19 04:44:30,607 - train.py[line:390] - INFO: Epoch 377/500 Iter 50/50: lr=1.6985e-05 loss=0.0567 total_loss=0.0652
+2025-09-19 04:47:13,972 - train.py[line:535] - INFO: Epoch 377 validation result: mIoU 55.48, best mIoU 56.85
+2025-09-19 04:47:13,974 - train.py[line:548] - INFO: Avg train time: 41.87s, avg eval time: 163.57s, left eval count: 123, ETA: 2025-09-19 11:48:23
+2025-09-19 04:47:59,439 - train.py[line:390] - INFO: Epoch 378/500 Iter 50/50: lr=1.6860e-05 loss=0.0570 total_loss=0.0655
+2025-09-19 04:50:44,076 - train.py[line:535] - INFO: Epoch 378 validation result: mIoU 56.05, best mIoU 56.85
+2025-09-19 04:50:44,078 - train.py[line:548] - INFO: Avg train time: 42.13s, avg eval time: 164.00s, left eval count: 122, ETA: 2025-09-19 11:49:51
+2025-09-19 04:51:29,326 - train.py[line:390] - INFO: Epoch 379/500 Iter 50/50: lr=1.6736e-05 loss=0.0651 total_loss=0.0652
+2025-09-19 04:54:13,091 - train.py[line:535] - INFO: Epoch 379 validation result: mIoU 56.23, best mIoU 56.85
+2025-09-19 04:54:13,092 - train.py[line:548] - INFO: Avg train time: 42.16s, avg eval time: 163.91s, left eval count: 121, ETA: 2025-09-19 11:49:47
+2025-09-19 04:54:57,496 - train.py[line:390] - INFO: Epoch 380/500 Iter 50/50: lr=1.6611e-05 loss=0.0714 total_loss=0.0633
+2025-09-19 04:57:41,334 - train.py[line:535] - INFO: Epoch 380 validation result: mIoU 56.07, best mIoU 56.85
+2025-09-19 04:57:41,335 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 163.88s, left eval count: 120, ETA: 2025-09-19 11:49:13
+2025-09-19 04:58:26,978 - train.py[line:390] - INFO: Epoch 381/500 Iter 50/50: lr=1.6487e-05 loss=0.0693 total_loss=0.0631
+2025-09-19 05:01:11,844 - train.py[line:535] - INFO: Epoch 381 validation result: mIoU 55.9, best mIoU 56.85
+2025-09-19 05:01:11,845 - train.py[line:548] - INFO: Avg train time: 42.19s, avg eval time: 164.27s, left eval count: 119, ETA: 2025-09-19 11:50:41
+2025-09-19 05:01:56,595 - train.py[line:390] - INFO: Epoch 382/500 Iter 50/50: lr=1.6362e-05 loss=0.0763 total_loss=0.0693
+2025-09-19 05:04:40,030 - train.py[line:535] - INFO: Epoch 382 validation result: mIoU 56.05, best mIoU 56.85
+2025-09-19 05:04:40,032 - train.py[line:548] - INFO: Avg train time: 42.01s, avg eval time: 163.94s, left eval count: 118, ETA: 2025-09-19 11:49:41
+2025-09-19 05:05:25,891 - train.py[line:390] - INFO: Epoch 383/500 Iter 50/50: lr=1.6237e-05 loss=0.0698 total_loss=0.0690
+2025-09-19 05:08:09,595 - train.py[line:535] - INFO: Epoch 383 validation result: mIoU 54.77, best mIoU 56.85
+2025-09-19 05:08:09,597 - train.py[line:548] - INFO: Avg train time: 42.35s, avg eval time: 163.84s, left eval count: 117, ETA: 2025-09-19 11:50:14
+2025-09-19 05:08:55,328 - train.py[line:390] - INFO: Epoch 384/500 Iter 50/50: lr=1.6112e-05 loss=0.0583 total_loss=0.0681
+2025-09-19 05:11:38,249 - train.py[line:535] - INFO: Epoch 384 validation result: mIoU 55.57, best mIoU 56.85
+2025-09-19 05:11:38,250 - train.py[line:548] - INFO: Avg train time: 42.49s, avg eval time: 163.48s, left eval count: 116, ETA: 2025-09-19 11:49:49
+2025-09-19 05:12:23,039 - train.py[line:390] - INFO: Epoch 385/500 Iter 50/50: lr=1.5987e-05 loss=0.0552 total_loss=0.0649
+2025-09-19 05:15:06,238 - train.py[line:535] - INFO: Epoch 385 validation result: mIoU 55.75, best mIoU 56.85
+2025-09-19 05:15:06,239 - train.py[line:548] - INFO: Avg train time: 42.22s, avg eval time: 163.36s, left eval count: 115, ETA: 2025-09-19 11:49:08
+2025-09-19 05:15:51,420 - train.py[line:390] - INFO: Epoch 386/500 Iter 50/50: lr=1.5862e-05 loss=0.0847 total_loss=0.0637
+2025-09-19 05:18:35,178 - train.py[line:535] - INFO: Epoch 386 validation result: mIoU 56.08, best mIoU 56.85
+2025-09-19 05:18:35,179 - train.py[line:548] - INFO: Avg train time: 42.21s, avg eval time: 163.52s, left eval count: 114, ETA: 2025-09-19 11:49:28
+2025-09-19 05:19:20,304 - train.py[line:390] - INFO: Epoch 387/500 Iter 50/50: lr=1.5737e-05 loss=0.0617 total_loss=0.0648
+2025-09-19 05:22:03,975 - train.py[line:535] - INFO: Epoch 387 validation result: mIoU 56.07, best mIoU 56.85
+2025-09-19 05:22:03,977 - train.py[line:548] - INFO: Avg train time: 42.23s, avg eval time: 163.58s, left eval count: 113, ETA: 2025-09-19 11:49:40
+2025-09-19 05:22:49,046 - train.py[line:390] - INFO: Epoch 388/500 Iter 50/50: lr=1.5611e-05 loss=0.0731 total_loss=0.0638
+2025-09-19 05:25:32,933 - train.py[line:535] - INFO: Epoch 388 validation result: mIoU 55.91, best mIoU 56.85
+2025-09-19 05:25:32,934 - train.py[line:548] - INFO: Avg train time: 42.17s, avg eval time: 163.70s, left eval count: 112, ETA: 2025-09-19 11:49:50
+2025-09-19 05:26:18,343 - train.py[line:390] - INFO: Epoch 389/500 Iter 50/50: lr=1.5486e-05 loss=0.0573 total_loss=0.0639
+2025-09-19 05:29:02,133 - train.py[line:535] - INFO: Epoch 389 validation result: mIoU 55.86, best mIoU 56.85
+2025-09-19 05:29:02,134 - train.py[line:548] - INFO: Avg train time: 42.25s, avg eval time: 163.74s, left eval count: 111, ETA: 2025-09-19 11:50:06
+2025-09-19 05:29:46,831 - train.py[line:390] - INFO: Epoch 390/500 Iter 50/50: lr=1.5360e-05 loss=0.0729 total_loss=0.0634
+2025-09-19 05:32:31,011 - train.py[line:535] - INFO: Epoch 390 validation result: mIoU 55.89, best mIoU 56.85
+2025-09-19 05:32:31,013 - train.py[line:548] - INFO: Avg train time: 42.08s, avg eval time: 163.92s, left eval count: 110, ETA: 2025-09-19 11:50:09
+2025-09-19 05:33:15,114 - train.py[line:390] - INFO: Epoch 391/500 Iter 50/50: lr=1.5235e-05 loss=0.0634 total_loss=0.0645
+2025-09-19 05:35:59,086 - train.py[line:535] - INFO: Epoch 391 validation result: mIoU 56.01, best mIoU 56.85
+2025-09-19 05:35:59,088 - train.py[line:548] - INFO: Avg train time: 41.59s, avg eval time: 163.94s, left eval count: 109, ETA: 2025-09-19 11:49:21
+2025-09-19 05:36:43,069 - train.py[line:390] - INFO: Epoch 392/500 Iter 50/50: lr=1.5109e-05 loss=0.0728 total_loss=0.0646
+2025-09-19 05:39:27,695 - train.py[line:535] - INFO: Epoch 392 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 05:39:27,696 - train.py[line:548] - INFO: Avg train time: 41.39s, avg eval time: 164.21s, left eval count: 108, ETA: 2025-09-19 11:49:33
+2025-09-19 05:40:13,616 - train.py[line:390] - INFO: Epoch 393/500 Iter 50/50: lr=1.4983e-05 loss=0.0739 total_loss=0.0639
+2025-09-19 05:42:57,199 - train.py[line:535] - INFO: Epoch 393 validation result: mIoU 56.24, best mIoU 56.85
+2025-09-19 05:42:57,201 - train.py[line:548] - INFO: Avg train time: 42.03s, avg eval time: 163.96s, left eval count: 107, ETA: 2025-09-19 11:50:18
+2025-09-19 05:43:41,875 - train.py[line:390] - INFO: Epoch 394/500 Iter 50/50: lr=1.4857e-05 loss=0.0640 total_loss=0.0618
+2025-09-19 05:46:25,433 - train.py[line:535] - INFO: Epoch 394 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 05:46:25,434 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 163.80s, left eval count: 106, ETA: 2025-09-19 11:49:44
+2025-09-19 05:47:10,698 - train.py[line:390] - INFO: Epoch 395/500 Iter 50/50: lr=1.4731e-05 loss=0.0629 total_loss=0.0626
+2025-09-19 05:49:54,482 - train.py[line:535] - INFO: Epoch 395 validation result: mIoU 56.27, best mIoU 56.85
+2025-09-19 05:49:54,483 - train.py[line:548] - INFO: Avg train time: 42.02s, avg eval time: 163.79s, left eval count: 105, ETA: 2025-09-19 11:50:05
+2025-09-19 05:50:38,986 - train.py[line:390] - INFO: Epoch 396/500 Iter 50/50: lr=1.4604e-05 loss=0.0589 total_loss=0.0623
+2025-09-19 05:53:23,205 - train.py[line:535] - INFO: Epoch 396 validation result: mIoU 56.28, best mIoU 56.85
+2025-09-19 05:53:23,207 - train.py[line:548] - INFO: Avg train time: 41.77s, avg eval time: 163.96s, left eval count: 104, ETA: 2025-09-19 11:49:59
+2025-09-19 05:54:08,621 - train.py[line:390] - INFO: Epoch 397/500 Iter 50/50: lr=1.4478e-05 loss=0.0594 total_loss=0.0630
+2025-09-19 05:56:52,397 - train.py[line:535] - INFO: Epoch 397 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 05:56:52,398 - train.py[line:548] - INFO: Avg train time: 41.96s, avg eval time: 163.89s, left eval count: 103, ETA: 2025-09-19 11:50:14
+2025-09-19 05:57:36,387 - train.py[line:390] - INFO: Epoch 398/500 Iter 50/50: lr=1.4351e-05 loss=0.0763 total_loss=0.0626
+2025-09-19 06:00:20,560 - train.py[line:535] - INFO: Epoch 398 validation result: mIoU 56.29, best mIoU 56.85
+2025-09-19 06:00:20,562 - train.py[line:548] - INFO: Avg train time: 41.62s, avg eval time: 164.00s, left eval count: 102, ETA: 2025-09-19 11:49:53
+2025-09-19 06:01:06,552 - train.py[line:390] - INFO: Epoch 399/500 Iter 50/50: lr=1.4225e-05 loss=0.0642 total_loss=0.0677
+2025-09-19 06:03:51,644 - train.py[line:535] - INFO: Epoch 399 validation result: mIoU 56.27, best mIoU 56.85
+2025-09-19 06:03:51,645 - train.py[line:548] - INFO: Avg train time: 42.17s, avg eval time: 164.44s, left eval count: 101, ETA: 2025-09-19 11:51:39
+2025-09-19 06:04:37,536 - train.py[line:390] - INFO: Epoch 400/500 Iter 50/50: lr=1.4098e-05 loss=0.0576 total_loss=0.0630
+2025-09-19 06:07:21,172 - train.py[line:535] - INFO: Epoch 400 validation result: mIoU 56.4, best mIoU 56.85
+2025-09-19 06:07:21,174 - train.py[line:548] - INFO: Avg train time: 42.44s, avg eval time: 164.12s, left eval count: 100, ETA: 2025-09-19 11:51:37
+2025-09-19 06:08:05,645 - train.py[line:390] - INFO: Epoch 401/500 Iter 50/50: lr=1.3971e-05 loss=0.0680 total_loss=0.0617
+2025-09-19 06:10:48,612 - train.py[line:535] - INFO: Epoch 401 validation result: mIoU 56.28, best mIoU 56.85
+2025-09-19 06:10:48,613 - train.py[line:548] - INFO: Avg train time: 42.03s, avg eval time: 163.66s, left eval count: 99, ETA: 2025-09-19 11:50:11
+2025-09-19 06:11:34,612 - train.py[line:390] - INFO: Epoch 402/500 Iter 50/50: lr=1.3844e-05 loss=0.0606 total_loss=0.0632
+2025-09-19 06:14:18,206 - train.py[line:535] - INFO: Epoch 402 validation result: mIoU 56.1, best mIoU 56.85
+2025-09-19 06:14:18,207 - train.py[line:548] - INFO: Avg train time: 42.43s, avg eval time: 163.63s, left eval count: 98, ETA: 2025-09-19 11:50:51
+2025-09-19 06:15:02,392 - train.py[line:390] - INFO: Epoch 403/500 Iter 50/50: lr=1.3717e-05 loss=0.0536 total_loss=0.0616
+2025-09-19 06:17:46,804 - train.py[line:535] - INFO: Epoch 403 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 06:17:46,805 - train.py[line:548] - INFO: Avg train time: 41.94s, avg eval time: 163.94s, left eval count: 97, ETA: 2025-09-19 11:50:37
+2025-09-19 06:18:32,661 - train.py[line:390] - INFO: Epoch 404/500 Iter 50/50: lr=1.3590e-05 loss=0.0618 total_loss=0.0622
+2025-09-19 06:21:15,280 - train.py[line:535] - INFO: Epoch 404 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 06:21:15,282 - train.py[line:548] - INFO: Avg train time: 42.24s, avg eval time: 163.41s, left eval count: 96, ETA: 2025-09-19 11:50:18
+2025-09-19 06:21:59,044 - train.py[line:390] - INFO: Epoch 405/500 Iter 50/50: lr=1.3462e-05 loss=0.0619 total_loss=0.0640
+2025-09-19 06:24:42,364 - train.py[line:535] - INFO: Epoch 405 validation result: mIoU 55.81, best mIoU 56.85
+2025-09-19 06:24:42,366 - train.py[line:548] - INFO: Avg train time: 41.64s, avg eval time: 163.38s, left eval count: 95, ETA: 2025-09-19 11:49:19
+2025-09-19 06:25:27,305 - train.py[line:390] - INFO: Epoch 406/500 Iter 50/50: lr=1.3334e-05 loss=0.0554 total_loss=0.0611
+2025-09-19 06:28:11,025 - train.py[line:535] - INFO: Epoch 406 validation result: mIoU 55.87, best mIoU 56.85
+2025-09-19 06:28:11,027 - train.py[line:548] - INFO: Avg train time: 41.80s, avg eval time: 163.51s, left eval count: 94, ETA: 2025-09-19 11:49:50
+2025-09-19 06:28:55,458 - train.py[line:390] - INFO: Epoch 407/500 Iter 50/50: lr=1.3207e-05 loss=0.0651 total_loss=0.0631
+2025-09-19 06:31:39,215 - train.py[line:535] - INFO: Epoch 407 validation result: mIoU 55.9, best mIoU 56.85
+2025-09-19 06:31:39,216 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 163.61s, left eval count: 93, ETA: 2025-09-19 11:49:48
+2025-09-19 06:32:24,652 - train.py[line:390] - INFO: Epoch 408/500 Iter 50/50: lr=1.3079e-05 loss=0.0579 total_loss=0.0632
+2025-09-19 06:35:09,191 - train.py[line:535] - INFO: Epoch 408 validation result: mIoU 55.88, best mIoU 56.85
+2025-09-19 06:35:09,192 - train.py[line:548] - INFO: Avg train time: 41.93s, avg eval time: 163.98s, left eval count: 92, ETA: 2025-09-19 11:50:53
+2025-09-19 06:35:54,880 - train.py[line:390] - INFO: Epoch 409/500 Iter 50/50: lr=1.2951e-05 loss=0.0469 total_loss=0.0617
+2025-09-19 06:38:38,357 - train.py[line:535] - INFO: Epoch 409 validation result: mIoU 56.07, best mIoU 56.85
+2025-09-19 06:38:38,359 - train.py[line:548] - INFO: Avg train time: 42.26s, avg eval time: 163.78s, left eval count: 91, ETA: 2025-09-19 11:51:07
+2025-09-19 06:39:23,646 - train.py[line:390] - INFO: Epoch 410/500 Iter 50/50: lr=1.2823e-05 loss=0.0508 total_loss=0.0625
+2025-09-19 06:42:07,153 - train.py[line:535] - INFO: Epoch 410 validation result: mIoU 56.03, best mIoU 56.85
+2025-09-19 06:42:07,154 - train.py[line:548] - INFO: Avg train time: 42.27s, avg eval time: 163.67s, left eval count: 90, ETA: 2025-09-19 11:51:01
+2025-09-19 06:42:51,438 - train.py[line:390] - INFO: Epoch 411/500 Iter 50/50: lr=1.2695e-05 loss=0.0495 total_loss=0.0628
+2025-09-19 06:45:35,277 - train.py[line:535] - INFO: Epoch 411 validation result: mIoU 56.1, best mIoU 56.85
+2025-09-19 06:45:35,278 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 163.74s, left eval count: 89, ETA: 2025-09-19 11:50:32
+2025-09-19 06:46:20,507 - train.py[line:390] - INFO: Epoch 412/500 Iter 50/50: lr=1.2566e-05 loss=0.0620 total_loss=0.0607
+2025-09-19 06:49:03,870 - train.py[line:535] - INFO: Epoch 412 validation result: mIoU 56.27, best mIoU 56.85
+2025-09-19 06:49:03,871 - train.py[line:548] - INFO: Avg train time: 41.96s, avg eval time: 163.59s, left eval count: 88, ETA: 2025-09-19 11:50:32
+2025-09-19 06:49:48,262 - train.py[line:390] - INFO: Epoch 413/500 Iter 50/50: lr=1.2438e-05 loss=0.0737 total_loss=0.0617
+2025-09-19 06:52:31,408 - train.py[line:535] - INFO: Epoch 413 validation result: mIoU 56.17, best mIoU 56.85
+2025-09-19 06:52:31,409 - train.py[line:548] - INFO: Avg train time: 41.71s, avg eval time: 163.41s, left eval count: 87, ETA: 2025-09-19 11:49:56
+2025-09-19 06:53:16,087 - train.py[line:390] - INFO: Epoch 414/500 Iter 50/50: lr=1.2309e-05 loss=0.0511 total_loss=0.0595
+2025-09-19 06:55:59,243 - train.py[line:535] - INFO: Epoch 414 validation result: mIoU 56.17, best mIoU 56.85
+2025-09-19 06:55:59,245 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 163.31s, left eval count: 86, ETA: 2025-09-19 11:49:46
+2025-09-19 06:56:44,040 - train.py[line:390] - INFO: Epoch 415/500 Iter 50/50: lr=1.2180e-05 loss=0.0546 total_loss=0.0613
+2025-09-19 06:59:27,818 - train.py[line:535] - INFO: Epoch 415 validation result: mIoU 56.31, best mIoU 56.85
+2025-09-19 06:59:27,820 - train.py[line:548] - INFO: Avg train time: 41.72s, avg eval time: 163.49s, left eval count: 85, ETA: 2025-09-19 11:50:11
+2025-09-19 07:00:13,115 - train.py[line:390] - INFO: Epoch 416/500 Iter 50/50: lr=1.2051e-05 loss=0.0556 total_loss=0.0602
+2025-09-19 07:02:57,060 - train.py[line:535] - INFO: Epoch 416 validation result: mIoU 56.34, best mIoU 56.85
+2025-09-19 07:02:57,061 - train.py[line:548] - INFO: Avg train time: 42.02s, avg eval time: 163.67s, left eval count: 84, ETA: 2025-09-19 11:50:54
+2025-09-19 07:03:43,064 - train.py[line:390] - INFO: Epoch 417/500 Iter 50/50: lr=1.1922e-05 loss=0.0634 total_loss=0.0605
+2025-09-19 07:06:26,803 - train.py[line:535] - INFO: Epoch 417 validation result: mIoU 56.08, best mIoU 56.85
+2025-09-19 07:06:26,805 - train.py[line:548] - INFO: Avg train time: 42.44s, avg eval time: 163.70s, left eval count: 83, ETA: 2025-09-19 11:51:36
+2025-09-19 07:07:12,623 - train.py[line:390] - INFO: Epoch 418/500 Iter 50/50: lr=1.1793e-05 loss=0.0566 total_loss=0.0608
+2025-09-19 07:09:56,082 - train.py[line:535] - INFO: Epoch 418 validation result: mIoU 56.21, best mIoU 56.85
+2025-09-19 07:09:56,083 - train.py[line:548] - INFO: Avg train time: 42.59s, avg eval time: 163.60s, left eval count: 82, ETA: 2025-09-19 11:51:43
+2025-09-19 07:10:41,769 - train.py[line:390] - INFO: Epoch 419/500 Iter 50/50: lr=1.1663e-05 loss=0.0537 total_loss=0.0598
+2025-09-19 07:13:26,002 - train.py[line:535] - INFO: Epoch 419 validation result: mIoU 56.29, best mIoU 56.85
+2025-09-19 07:13:26,003 - train.py[line:548] - INFO: Avg train time: 42.68s, avg eval time: 163.86s, left eval count: 81, ETA: 2025-09-19 11:52:15
+2025-09-19 07:14:12,231 - train.py[line:390] - INFO: Epoch 420/500 Iter 50/50: lr=1.1533e-05 loss=0.0618 total_loss=0.0604
+2025-09-19 07:16:56,536 - train.py[line:535] - INFO: Epoch 420 validation result: mIoU 56.25, best mIoU 56.85
+2025-09-19 07:16:56,537 - train.py[line:548] - INFO: Avg train time: 42.92s, avg eval time: 164.03s, left eval count: 80, ETA: 2025-09-19 11:52:52
+2025-09-19 07:17:41,071 - train.py[line:390] - INFO: Epoch 421/500 Iter 50/50: lr=1.1404e-05 loss=0.0447 total_loss=0.0599
+2025-09-19 07:20:22,733 - train.py[line:535] - INFO: Epoch 421 validation result: mIoU 56.15, best mIoU 56.85
+2025-09-19 07:20:22,734 - train.py[line:548] - INFO: Avg train time: 42.41s, avg eval time: 163.09s, left eval count: 79, ETA: 2025-09-19 11:50:56
+2025-09-19 07:21:07,625 - train.py[line:390] - INFO: Epoch 422/500 Iter 50/50: lr=1.1274e-05 loss=0.0549 total_loss=0.0591
+2025-09-19 07:23:52,921 - train.py[line:535] - INFO: Epoch 422 validation result: mIoU 56.21, best mIoU 56.85
+2025-09-19 07:23:52,923 - train.py[line:548] - INFO: Avg train time: 42.28s, avg eval time: 163.97s, left eval count: 78, ETA: 2025-09-19 11:52:00
+2025-09-19 07:24:38,821 - train.py[line:390] - INFO: Epoch 423/500 Iter 50/50: lr=1.1143e-05 loss=0.0793 total_loss=0.0609
+2025-09-19 07:27:22,652 - train.py[line:535] - INFO: Epoch 423 validation result: mIoU 56.19, best mIoU 56.85
+2025-09-19 07:27:22,654 - train.py[line:548] - INFO: Avg train time: 42.47s, avg eval time: 163.91s, left eval count: 77, ETA: 2025-09-19 11:52:13
+2025-09-19 07:28:06,929 - train.py[line:390] - INFO: Epoch 424/500 Iter 50/50: lr=1.1013e-05 loss=0.0512 total_loss=0.0607
+2025-09-19 07:30:51,222 - train.py[line:535] - INFO: Epoch 424 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 07:30:51,223 - train.py[line:548] - INFO: Avg train time: 42.06s, avg eval time: 164.07s, left eval count: 76, ETA: 2025-09-19 11:51:57
+2025-09-19 07:31:35,367 - train.py[line:390] - INFO: Epoch 425/500 Iter 50/50: lr=1.0883e-05 loss=0.0468 total_loss=0.0590
+2025-09-19 07:34:19,520 - train.py[line:535] - INFO: Epoch 425 validation result: mIoU 56.27, best mIoU 56.85
+2025-09-19 07:34:19,522 - train.py[line:548] - INFO: Avg train time: 41.66s, avg eval time: 164.10s, left eval count: 75, ETA: 2025-09-19 11:51:31
+2025-09-19 07:35:04,701 - train.py[line:390] - INFO: Epoch 426/500 Iter 50/50: lr=1.0752e-05 loss=0.0518 total_loss=0.0607
+2025-09-19 07:37:48,297 - train.py[line:535] - INFO: Epoch 426 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 07:37:48,299 - train.py[line:548] - INFO: Avg train time: 41.79s, avg eval time: 163.90s, left eval count: 74, ETA: 2025-09-19 11:51:29
+2025-09-19 07:38:33,192 - train.py[line:390] - INFO: Epoch 427/500 Iter 50/50: lr=1.0621e-05 loss=0.0439 total_loss=0.0595
+2025-09-19 07:41:17,380 - train.py[line:535] - INFO: Epoch 427 validation result: mIoU 56.08, best mIoU 56.85
+2025-09-19 07:41:17,381 - train.py[line:548] - INFO: Avg train time: 41.79s, avg eval time: 164.01s, left eval count: 73, ETA: 2025-09-19 11:51:41
+2025-09-19 07:42:01,765 - train.py[line:390] - INFO: Epoch 428/500 Iter 50/50: lr=1.0490e-05 loss=0.0735 total_loss=0.0610
+2025-09-19 07:44:45,446 - train.py[line:535] - INFO: Epoch 428 validation result: mIoU 56.07, best mIoU 56.85
+2025-09-19 07:44:45,447 - train.py[line:548] - INFO: Avg train time: 41.67s, avg eval time: 163.88s, left eval count: 72, ETA: 2025-09-19 11:51:25
+2025-09-19 07:45:30,202 - train.py[line:390] - INFO: Epoch 429/500 Iter 50/50: lr=1.0359e-05 loss=0.0604 total_loss=0.0590
+2025-09-19 07:48:14,863 - train.py[line:535] - INFO: Epoch 429 validation result: mIoU 56.09, best mIoU 56.85
+2025-09-19 07:48:14,865 - train.py[line:548] - INFO: Avg train time: 41.73s, avg eval time: 164.19s, left eval count: 71, ETA: 2025-09-19 11:51:55
+2025-09-19 07:48:59,709 - train.py[line:390] - INFO: Epoch 430/500 Iter 50/50: lr=1.0228e-05 loss=0.0577 total_loss=0.0598
+2025-09-19 07:51:43,500 - train.py[line:535] - INFO: Epoch 430 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 07:51:43,501 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 164.03s, left eval count: 70, ETA: 2025-09-19 11:51:49
+2025-09-19 07:52:29,156 - train.py[line:390] - INFO: Epoch 431/500 Iter 50/50: lr=1.0096e-05 loss=0.0709 total_loss=0.0611
+2025-09-19 07:55:13,293 - train.py[line:535] - INFO: Epoch 431 validation result: mIoU 55.98, best mIoU 56.85
+2025-09-19 07:55:13,295 - train.py[line:548] - INFO: Avg train time: 42.12s, avg eval time: 164.07s, left eval count: 69, ETA: 2025-09-19 11:52:20
+2025-09-19 07:55:58,503 - train.py[line:390] - INFO: Epoch 432/500 Iter 50/50: lr=9.9644e-06 loss=0.0623 total_loss=0.0610
+2025-09-19 07:58:43,875 - train.py[line:535] - INFO: Epoch 432 validation result: mIoU 56.01, best mIoU 56.85
+2025-09-19 07:58:43,877 - train.py[line:548] - INFO: Avg train time: 42.19s, avg eval time: 164.59s, left eval count: 68, ETA: 2025-09-19 11:53:05
+2025-09-19 07:59:29,240 - train.py[line:390] - INFO: Epoch 433/500 Iter 50/50: lr=9.8325e-06 loss=0.0679 total_loss=0.0593
+2025-09-19 08:02:13,290 - train.py[line:535] - INFO: Epoch 433 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 08:02:13,291 - train.py[line:548] - INFO: Avg train time: 42.23s, avg eval time: 164.38s, left eval count: 67, ETA: 2025-09-19 11:52:56
+2025-09-19 08:02:58,147 - train.py[line:390] - INFO: Epoch 434/500 Iter 50/50: lr=9.7003e-06 loss=0.0447 total_loss=0.0583
+2025-09-19 08:05:42,270 - train.py[line:535] - INFO: Epoch 434 validation result: mIoU 56.32, best mIoU 56.85
+2025-09-19 08:05:42,271 - train.py[line:548] - INFO: Avg train time: 42.10s, avg eval time: 164.27s, left eval count: 66, ETA: 2025-09-19 11:52:43
+2025-09-19 08:06:26,844 - train.py[line:390] - INFO: Epoch 435/500 Iter 50/50: lr=9.5680e-06 loss=0.0599 total_loss=0.0577
+2025-09-19 08:09:10,699 - train.py[line:535] - INFO: Epoch 435 validation result: mIoU 56.2, best mIoU 56.85
+2025-09-19 08:09:10,700 - train.py[line:548] - INFO: Avg train time: 41.94s, avg eval time: 164.11s, left eval count: 65, ETA: 2025-09-19 11:52:23
+2025-09-19 08:09:55,798 - train.py[line:390] - INFO: Epoch 436/500 Iter 50/50: lr=9.4354e-06 loss=0.0586 total_loss=0.0585
+2025-09-19 08:12:40,273 - train.py[line:535] - INFO: Epoch 436 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 08:12:40,275 - train.py[line:548] - INFO: Avg train time: 42.02s, avg eval time: 164.25s, left eval count: 64, ETA: 2025-09-19 11:52:41
+2025-09-19 08:13:24,523 - train.py[line:390] - INFO: Epoch 437/500 Iter 50/50: lr=9.3027e-06 loss=0.0605 total_loss=0.0593
+2025-09-19 08:16:09,357 - train.py[line:535] - INFO: Epoch 437 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 08:16:09,359 - train.py[line:548] - INFO: Avg train time: 41.79s, avg eval time: 164.49s, left eval count: 63, ETA: 2025-09-19 11:52:44
+2025-09-19 08:16:53,748 - train.py[line:390] - INFO: Epoch 438/500 Iter 50/50: lr=9.1697e-06 loss=0.0612 total_loss=0.0585
+2025-09-19 08:19:37,189 - train.py[line:535] - INFO: Epoch 438 validation result: mIoU 56.14, best mIoU 56.85
+2025-09-19 08:19:37,190 - train.py[line:548] - INFO: Avg train time: 41.59s, avg eval time: 164.07s, left eval count: 62, ETA: 2025-09-19 11:52:07
+2025-09-19 08:20:21,563 - train.py[line:390] - INFO: Epoch 439/500 Iter 50/50: lr=9.0366e-06 loss=0.0685 total_loss=0.0568
+2025-09-19 08:23:05,324 - train.py[line:535] - INFO: Epoch 439 validation result: mIoU 56.03, best mIoU 56.85
+2025-09-19 08:23:05,325 - train.py[line:548] - INFO: Avg train time: 41.49s, avg eval time: 163.94s, left eval count: 61, ETA: 2025-09-19 11:51:56
+2025-09-19 08:23:50,577 - train.py[line:390] - INFO: Epoch 440/500 Iter 50/50: lr=8.9032e-06 loss=0.0566 total_loss=0.0593
+2025-09-19 08:26:33,875 - train.py[line:535] - INFO: Epoch 440 validation result: mIoU 56.11, best mIoU 56.85
+2025-09-19 08:26:33,877 - train.py[line:548] - INFO: Avg train time: 41.74s, avg eval time: 163.69s, left eval count: 60, ETA: 2025-09-19 11:51:59
+2025-09-19 08:27:19,340 - train.py[line:390] - INFO: Epoch 441/500 Iter 50/50: lr=8.7696e-06 loss=0.0453 total_loss=0.0602
+2025-09-19 08:30:03,745 - train.py[line:535] - INFO: Epoch 441 validation result: mIoU 56.2, best mIoU 56.85
+2025-09-19 08:30:03,747 - train.py[line:548] - INFO: Avg train time: 42.01s, avg eval time: 163.97s, left eval count: 59, ETA: 2025-09-19 11:52:36
+2025-09-19 08:30:48,931 - train.py[line:390] - INFO: Epoch 442/500 Iter 50/50: lr=8.6357e-06 loss=0.0577 total_loss=0.0588
+2025-09-19 08:33:33,554 - train.py[line:535] - INFO: Epoch 442 validation result: mIoU 56.22, best mIoU 56.85
+2025-09-19 08:33:33,556 - train.py[line:548] - INFO: Avg train time: 42.10s, avg eval time: 164.23s, left eval count: 58, ETA: 2025-09-19 11:53:00
+2025-09-19 08:34:18,209 - train.py[line:390] - INFO: Epoch 443/500 Iter 50/50: lr=8.5016e-06 loss=0.0665 total_loss=0.0600
+2025-09-19 08:37:01,863 - train.py[line:535] - INFO: Epoch 443 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 08:37:01,865 - train.py[line:548] - INFO: Avg train time: 41.90s, avg eval time: 164.00s, left eval count: 57, ETA: 2025-09-19 11:52:38
+2025-09-19 08:37:46,255 - train.py[line:390] - INFO: Epoch 444/500 Iter 50/50: lr=8.3673e-06 loss=0.0479 total_loss=0.0577
+2025-09-19 08:40:31,358 - train.py[line:535] - INFO: Epoch 444 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 08:40:31,359 - train.py[line:548] - INFO: Avg train time: 41.64s, avg eval time: 164.44s, left eval count: 56, ETA: 2025-09-19 11:52:52
+2025-09-19 08:41:15,921 - train.py[line:390] - INFO: Epoch 445/500 Iter 50/50: lr=8.2328e-06 loss=0.0703 total_loss=0.0563
+2025-09-19 08:43:59,728 - train.py[line:535] - INFO: Epoch 445 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 08:43:59,729 - train.py[line:548] - INFO: Avg train time: 41.62s, avg eval time: 164.19s, left eval count: 55, ETA: 2025-09-19 11:52:39
+2025-09-19 08:44:44,897 - train.py[line:390] - INFO: Epoch 446/500 Iter 50/50: lr=8.0980e-06 loss=0.0585 total_loss=0.0574
+2025-09-19 08:47:27,989 - train.py[line:535] - INFO: Epoch 446 validation result: mIoU 56.15, best mIoU 56.85
+2025-09-19 08:47:27,990 - train.py[line:548] - INFO: Avg train time: 41.76s, avg eval time: 163.75s, left eval count: 54, ETA: 2025-09-19 11:52:25
+2025-09-19 08:48:13,678 - train.py[line:390] - INFO: Epoch 447/500 Iter 50/50: lr=7.9630e-06 loss=0.0514 total_loss=0.0580
+2025-09-19 08:50:57,539 - train.py[line:535] - INFO: Epoch 447 validation result: mIoU 56.19, best mIoU 56.85
+2025-09-19 08:50:57,541 - train.py[line:548] - INFO: Avg train time: 42.18s, avg eval time: 163.79s, left eval count: 53, ETA: 2025-09-19 11:52:54
+2025-09-19 08:51:42,716 - train.py[line:390] - INFO: Epoch 448/500 Iter 50/50: lr=7.8277e-06 loss=0.0641 total_loss=0.0594
+2025-09-19 08:54:26,947 - train.py[line:535] - INFO: Epoch 448 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 08:54:26,948 - train.py[line:548] - INFO: Avg train time: 42.12s, avg eval time: 163.97s, left eval count: 52, ETA: 2025-09-19 11:53:03
+2025-09-19 08:55:12,932 - train.py[line:390] - INFO: Epoch 449/500 Iter 50/50: lr=7.6921e-06 loss=0.0631 total_loss=0.0585
+2025-09-19 08:57:56,393 - train.py[line:535] - INFO: Epoch 449 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 08:57:56,395 - train.py[line:548] - INFO: Avg train time: 42.55s, avg eval time: 163.77s, left eval count: 51, ETA: 2025-09-19 11:53:18
+2025-09-19 08:58:40,770 - train.py[line:390] - INFO: Epoch 450/500 Iter 50/50: lr=7.5563e-06 loss=0.0657 total_loss=0.0556
+2025-09-19 09:01:24,147 - train.py[line:535] - INFO: Epoch 450 validation result: mIoU 56.21, best mIoU 56.85
+2025-09-19 09:01:24,148 - train.py[line:548] - INFO: Avg train time: 42.10s, avg eval time: 163.61s, left eval count: 50, ETA: 2025-09-19 11:52:49
+2025-09-19 09:02:08,732 - train.py[line:390] - INFO: Epoch 451/500 Iter 50/50: lr=7.4202e-06 loss=0.0551 total_loss=0.0579
+2025-09-19 09:04:51,889 - train.py[line:535] - INFO: Epoch 451 validation result: mIoU 56.14, best mIoU 56.85
+2025-09-19 09:04:51,890 - train.py[line:548] - INFO: Avg train time: 41.85s, avg eval time: 163.43s, left eval count: 49, ETA: 2025-09-19 11:52:30
+2025-09-19 09:05:36,315 - train.py[line:390] - INFO: Epoch 452/500 Iter 50/50: lr=7.2838e-06 loss=0.0564 total_loss=0.0579
+2025-09-19 09:08:20,034 - train.py[line:535] - INFO: Epoch 452 validation result: mIoU 56.08, best mIoU 56.85
+2025-09-19 09:08:20,036 - train.py[line:548] - INFO: Avg train time: 41.56s, avg eval time: 163.55s, left eval count: 48, ETA: 2025-09-19 11:52:25
+2025-09-19 09:09:05,907 - train.py[line:390] - INFO: Epoch 453/500 Iter 50/50: lr=7.1471e-06 loss=0.0502 total_loss=0.0580
+2025-09-19 09:11:50,008 - train.py[line:535] - INFO: Epoch 453 validation result: mIoU 56.25, best mIoU 56.85
+2025-09-19 09:11:50,009 - train.py[line:548] - INFO: Avg train time: 42.11s, avg eval time: 163.77s, left eval count: 47, ETA: 2025-09-19 11:53:06
+2025-09-19 09:12:35,186 - train.py[line:390] - INFO: Epoch 454/500 Iter 50/50: lr=7.0102e-06 loss=0.0587 total_loss=0.0562
+2025-09-19 09:15:18,743 - train.py[line:535] - INFO: Epoch 454 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 09:15:18,744 - train.py[line:548] - INFO: Avg train time: 42.15s, avg eval time: 163.68s, left eval count: 46, ETA: 2025-09-19 11:53:07
+2025-09-19 09:16:04,210 - train.py[line:390] - INFO: Epoch 455/500 Iter 50/50: lr=6.8730e-06 loss=0.0715 total_loss=0.0578
+2025-09-19 09:18:44,758 - train.py[line:535] - INFO: Epoch 455 validation result: mIoU 56.02, best mIoU 56.85
+2025-09-19 09:18:44,759 - train.py[line:548] - INFO: Avg train time: 42.35s, avg eval time: 162.43s, left eval count: 45, ETA: 2025-09-19 11:52:19
+2025-09-19 09:19:29,942 - train.py[line:390] - INFO: Epoch 456/500 Iter 50/50: lr=6.7354e-06 loss=0.0594 total_loss=0.0576
+2025-09-19 09:22:10,131 - train.py[line:535] - INFO: Epoch 456 validation result: mIoU 56.16, best mIoU 56.85
+2025-09-19 09:22:10,132 - train.py[line:548] - INFO: Avg train time: 42.32s, avg eval time: 161.53s, left eval count: 44, ETA: 2025-09-19 11:51:39
+2025-09-19 09:22:54,153 - train.py[line:390] - INFO: Epoch 457/500 Iter 50/50: lr=6.5975e-06 loss=0.0475 total_loss=0.0570
+2025-09-19 09:25:36,063 - train.py[line:535] - INFO: Epoch 457 validation result: mIoU 56.0, best mIoU 56.85
+2025-09-19 09:25:36,065 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 161.68s, left eval count: 43, ETA: 2025-09-19 11:51:29
+2025-09-19 09:26:21,135 - train.py[line:390] - INFO: Epoch 458/500 Iter 50/50: lr=6.4593e-06 loss=0.0491 total_loss=0.0570
+2025-09-19 09:29:01,386 - train.py[line:535] - INFO: Epoch 458 validation result: mIoU 56.17, best mIoU 56.85
+2025-09-19 09:29:01,387 - train.py[line:548] - INFO: Avg train time: 42.07s, avg eval time: 161.11s, left eval count: 42, ETA: 2025-09-19 11:51:14
+2025-09-19 09:29:45,755 - train.py[line:390] - INFO: Epoch 459/500 Iter 50/50: lr=6.3208e-06 loss=0.0797 total_loss=0.0559
+2025-09-19 09:32:26,493 - train.py[line:535] - INFO: Epoch 459 validation result: mIoU 56.0, best mIoU 56.85
+2025-09-19 09:32:26,494 - train.py[line:548] - INFO: Avg train time: 41.89s, avg eval time: 160.96s, left eval count: 41, ETA: 2025-09-19 11:51:03
+2025-09-19 09:33:11,094 - train.py[line:390] - INFO: Epoch 460/500 Iter 50/50: lr=6.1820e-06 loss=0.0673 total_loss=0.0570
+2025-09-19 09:35:52,517 - train.py[line:535] - INFO: Epoch 460 validation result: mIoU 56.11, best mIoU 56.85
+2025-09-19 09:35:52,518 - train.py[line:548] - INFO: Avg train time: 41.81s, avg eval time: 161.15s, left eval count: 40, ETA: 2025-09-19 11:51:10
+2025-09-19 09:36:36,818 - train.py[line:390] - INFO: Epoch 461/500 Iter 50/50: lr=6.0428e-06 loss=0.0457 total_loss=0.0578
+2025-09-19 09:39:18,100 - train.py[line:535] - INFO: Epoch 461 validation result: mIoU 56.25, best mIoU 56.85
+2025-09-19 09:39:18,101 - train.py[line:548] - INFO: Avg train time: 41.57s, avg eval time: 161.20s, left eval count: 39, ETA: 2025-09-19 11:51:06
+2025-09-19 09:40:02,785 - train.py[line:390] - INFO: Epoch 462/500 Iter 50/50: lr=5.9032e-06 loss=0.0659 total_loss=0.0569
+2025-09-19 09:42:43,591 - train.py[line:535] - INFO: Epoch 462 validation result: mIoU 56.16, best mIoU 56.85
+2025-09-19 09:42:43,592 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 161.04s, left eval count: 38, ETA: 2025-09-19 11:51:05
+2025-09-19 09:43:28,267 - train.py[line:390] - INFO: Epoch 463/500 Iter 50/50: lr=5.7633e-06 loss=0.0633 total_loss=0.0577
+2025-09-19 09:46:08,775 - train.py[line:535] - INFO: Epoch 463 validation result: mIoU 56.08, best mIoU 56.85
+2025-09-19 09:46:08,776 - train.py[line:548] - INFO: Avg train time: 41.60s, avg eval time: 160.83s, left eval count: 37, ETA: 2025-09-19 11:50:58
+2025-09-19 09:46:53,362 - train.py[line:390] - INFO: Epoch 464/500 Iter 50/50: lr=5.6230e-06 loss=0.0617 total_loss=0.0567
+2025-09-19 09:49:34,640 - train.py[line:535] - INFO: Epoch 464 validation result: mIoU 56.17, best mIoU 56.85
+2025-09-19 09:49:34,641 - train.py[line:548] - INFO: Avg train time: 41.65s, avg eval time: 161.01s, left eval count: 36, ETA: 2025-09-19 11:51:10
+2025-09-19 09:50:19,369 - train.py[line:390] - INFO: Epoch 465/500 Iter 50/50: lr=5.4823e-06 loss=0.0561 total_loss=0.0570
+2025-09-19 09:52:59,400 - train.py[line:535] - INFO: Epoch 465 validation result: mIoU 56.2, best mIoU 56.85
+2025-09-19 09:52:59,401 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 160.62s, left eval count: 35, ETA: 2025-09-19 11:51:00
+2025-09-19 09:53:43,983 - train.py[line:390] - INFO: Epoch 466/500 Iter 50/50: lr=5.3412e-06 loss=0.0731 total_loss=0.0574
+2025-09-19 09:56:25,692 - train.py[line:535] - INFO: Epoch 466 validation result: mIoU 56.22, best mIoU 56.85
+2025-09-19 09:56:25,693 - train.py[line:548] - INFO: Avg train time: 41.74s, avg eval time: 161.05s, left eval count: 34, ETA: 2025-09-19 11:51:20
+2025-09-19 09:57:10,145 - train.py[line:390] - INFO: Epoch 467/500 Iter 50/50: lr=5.1997e-06 loss=0.0480 total_loss=0.0572
+2025-09-19 09:59:51,584 - train.py[line:535] - INFO: Epoch 467 validation result: mIoU 56.33, best mIoU 56.85
+2025-09-19 09:59:51,585 - train.py[line:548] - INFO: Avg train time: 41.66s, avg eval time: 161.21s, left eval count: 33, ETA: 2025-09-19 11:51:26
+2025-09-19 10:00:37,171 - train.py[line:390] - INFO: Epoch 468/500 Iter 50/50: lr=5.0578e-06 loss=0.0580 total_loss=0.0577
+2025-09-19 10:03:17,300 - train.py[line:535] - INFO: Epoch 468 validation result: mIoU 56.13, best mIoU 56.85
+2025-09-19 10:03:17,301 - train.py[line:548] - INFO: Avg train time: 42.09s, avg eval time: 160.78s, left eval count: 32, ETA: 2025-09-19 11:51:28
+2025-09-19 10:04:02,588 - train.py[line:390] - INFO: Epoch 469/500 Iter 50/50: lr=4.9154e-06 loss=0.0635 total_loss=0.0581
+2025-09-19 10:06:43,512 - train.py[line:535] - INFO: Epoch 469 validation result: mIoU 56.04, best mIoU 56.85
+2025-09-19 10:06:43,514 - train.py[line:548] - INFO: Avg train time: 42.22s, avg eval time: 160.84s, left eval count: 31, ETA: 2025-09-19 11:51:38
+2025-09-19 10:07:27,166 - train.py[line:390] - INFO: Epoch 470/500 Iter 50/50: lr=4.7725e-06 loss=0.0444 total_loss=0.0578
+2025-09-19 10:10:07,197 - train.py[line:535] - INFO: Epoch 470 validation result: mIoU 56.12, best mIoU 56.85
+2025-09-19 10:10:07,198 - train.py[line:548] - INFO: Avg train time: 41.64s, avg eval time: 160.51s, left eval count: 30, ETA: 2025-09-19 11:51:11
+2025-09-19 10:10:51,744 - train.py[line:390] - INFO: Epoch 471/500 Iter 50/50: lr=4.6292e-06 loss=0.0568 total_loss=0.0575
+2025-09-19 10:13:32,677 - train.py[line:535] - INFO: Epoch 471 validation result: mIoU 56.2, best mIoU 56.85
+2025-09-19 10:13:32,678 - train.py[line:548] - INFO: Avg train time: 41.69s, avg eval time: 160.68s, left eval count: 29, ETA: 2025-09-19 11:51:21
+2025-09-19 10:14:16,426 - train.py[line:390] - INFO: Epoch 472/500 Iter 50/50: lr=4.4854e-06 loss=0.0616 total_loss=0.0565
+2025-09-19 10:16:56,498 - train.py[line:535] - INFO: Epoch 472 validation result: mIoU 56.14, best mIoU 56.85
+2025-09-19 10:16:56,500 - train.py[line:548] - INFO: Avg train time: 41.35s, avg eval time: 160.44s, left eval count: 28, ETA: 2025-09-19 11:51:06
+2025-09-19 10:17:40,855 - train.py[line:390] - INFO: Epoch 473/500 Iter 50/50: lr=4.3411e-06 loss=0.0632 total_loss=0.0548
+2025-09-19 10:20:21,266 - train.py[line:535] - INFO: Epoch 473 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 10:20:21,267 - train.py[line:548] - INFO: Avg train time: 41.42s, avg eval time: 160.43s, left eval count: 27, ETA: 2025-09-19 11:51:11
+2025-09-19 10:21:04,771 - train.py[line:390] - INFO: Epoch 474/500 Iter 50/50: lr=4.1962e-06 loss=0.0592 total_loss=0.0559
+2025-09-19 10:23:46,122 - train.py[line:535] - INFO: Epoch 474 validation result: mIoU 56.11, best mIoU 56.85
+2025-09-19 10:23:46,123 - train.py[line:548] - INFO: Avg train time: 41.09s, avg eval time: 160.80s, left eval count: 26, ETA: 2025-09-19 11:51:15
+2025-09-19 10:24:29,994 - train.py[line:390] - INFO: Epoch 475/500 Iter 50/50: lr=4.0508e-06 loss=0.0789 total_loss=0.0556
+2025-09-19 10:27:10,222 - train.py[line:535] - INFO: Epoch 475 validation result: mIoU 56.18, best mIoU 56.85
+2025-09-19 10:27:10,223 - train.py[line:548] - INFO: Avg train time: 41.06s, avg eval time: 160.57s, left eval count: 25, ETA: 2025-09-19 11:51:11
+2025-09-19 10:27:55,722 - train.py[line:390] - INFO: Epoch 476/500 Iter 50/50: lr=3.9048e-06 loss=0.0668 total_loss=0.0576
+2025-09-19 10:30:35,727 - train.py[line:535] - INFO: Epoch 476 validation result: mIoU 56.21, best mIoU 56.85
+2025-09-19 10:30:35,728 - train.py[line:548] - INFO: Avg train time: 41.74s, avg eval time: 160.34s, left eval count: 24, ETA: 2025-09-19 11:51:25
+2025-09-19 10:31:20,519 - train.py[line:390] - INFO: Epoch 477/500 Iter 50/50: lr=3.7581e-06 loss=0.0454 total_loss=0.0561
+2025-09-19 10:34:00,874 - train.py[line:535] - INFO: Epoch 477 validation result: mIoU 56.34, best mIoU 56.85
+2025-09-19 10:34:00,875 - train.py[line:548] - INFO: Avg train time: 41.87s, avg eval time: 160.35s, left eval count: 23, ETA: 2025-09-19 11:51:31
+2025-09-19 10:34:45,702 - train.py[line:390] - INFO: Epoch 478/500 Iter 50/50: lr=3.6109e-06 loss=0.0690 total_loss=0.0555
+2025-09-19 10:37:25,591 - train.py[line:535] - INFO: Epoch 478 validation result: mIoU 56.28, best mIoU 56.85
+2025-09-19 10:37:25,592 - train.py[line:548] - INFO: Avg train time: 41.91s, avg eval time: 160.16s, left eval count: 22, ETA: 2025-09-19 11:51:31
+2025-09-19 10:38:10,971 - train.py[line:390] - INFO: Epoch 479/500 Iter 50/50: lr=3.4630e-06 loss=0.0544 total_loss=0.0571
+2025-09-19 10:40:50,737 - train.py[line:535] - INFO: Epoch 479 validation result: mIoU 56.24, best mIoU 56.85
+2025-09-19 10:40:50,738 - train.py[line:548] - INFO: Avg train time: 42.09s, avg eval time: 160.00s, left eval count: 21, ETA: 2025-09-19 11:51:34
+2025-09-19 10:41:36,080 - train.py[line:390] - INFO: Epoch 480/500 Iter 50/50: lr=3.3143e-06 loss=0.0600 total_loss=0.0563
+2025-09-19 10:44:17,237 - train.py[line:535] - INFO: Epoch 480 validation result: mIoU 56.26, best mIoU 56.85
+2025-09-19 10:44:17,238 - train.py[line:548] - INFO: Avg train time: 42.27s, avg eval time: 160.47s, left eval count: 20, ETA: 2025-09-19 11:51:51
+2025-09-19 10:45:02,781 - train.py[line:390] - INFO: Epoch 481/500 Iter 50/50: lr=3.1650e-06 loss=0.0627 total_loss=0.0565
+2025-09-19 10:47:43,187 - train.py[line:535] - INFO: Epoch 481 validation result: mIoU 56.36, best mIoU 56.85
+2025-09-19 10:47:43,189 - train.py[line:548] - INFO: Avg train time: 42.40s, avg eval time: 160.44s, left eval count: 19, ETA: 2025-09-19 11:51:57
+2025-09-19 10:48:28,560 - train.py[line:390] - INFO: Epoch 482/500 Iter 50/50: lr=3.0148e-06 loss=0.0442 total_loss=0.0564
+2025-09-19 10:51:08,703 - train.py[line:535] - INFO: Epoch 482 validation result: mIoU 56.24, best mIoU 56.85
+2025-09-19 10:51:08,704 - train.py[line:548] - INFO: Avg train time: 42.43s, avg eval time: 160.32s, left eval count: 18, ETA: 2025-09-19 11:51:58
+2025-09-19 10:51:53,458 - train.py[line:390] - INFO: Epoch 483/500 Iter 50/50: lr=2.8638e-06 loss=0.0477 total_loss=0.0565
+2025-09-19 10:54:34,279 - train.py[line:535] - INFO: Epoch 483 validation result: mIoU 56.36, best mIoU 56.85
+2025-09-19 10:54:34,280 - train.py[line:548] - INFO: Avg train time: 42.23s, avg eval time: 160.52s, left eval count: 17, ETA: 2025-09-19 11:52:00
+2025-09-19 10:55:17,868 - train.py[line:390] - INFO: Epoch 484/500 Iter 50/50: lr=2.7119e-06 loss=0.0705 total_loss=0.0546
+2025-09-19 10:57:58,885 - train.py[line:535] - INFO: Epoch 484 validation result: mIoU 56.28, best mIoU 56.85
+2025-09-19 10:57:58,887 - train.py[line:548] - INFO: Avg train time: 41.61s, avg eval time: 160.72s, left eval count: 16, ETA: 2025-09-19 11:51:56
+2025-09-19 10:58:42,677 - train.py[line:390] - INFO: Epoch 485/500 Iter 50/50: lr=2.5591e-06 loss=0.0684 total_loss=0.0566
+2025-09-19 11:01:23,348 - train.py[line:535] - INFO: Epoch 485 validation result: mIoU 56.23, best mIoU 56.85
+2025-09-19 11:01:23,349 - train.py[line:548] - INFO: Avg train time: 41.34s, avg eval time: 160.70s, left eval count: 15, ETA: 2025-09-19 11:51:53
+2025-09-19 11:02:08,048 - train.py[line:390] - INFO: Epoch 486/500 Iter 50/50: lr=2.4052e-06 loss=0.0413 total_loss=0.0565
+2025-09-19 11:04:48,112 - train.py[line:535] - INFO: Epoch 486 validation result: mIoU 56.31, best mIoU 56.85
+2025-09-19 11:04:48,114 - train.py[line:548] - INFO: Avg train time: 41.53s, avg eval time: 160.45s, left eval count: 14, ETA: 2025-09-19 11:51:55
+2025-09-19 11:05:33,713 - train.py[line:390] - INFO: Epoch 487/500 Iter 50/50: lr=2.2502e-06 loss=0.0445 total_loss=0.0563
+2025-09-19 11:08:13,788 - train.py[line:535] - INFO: Epoch 487 validation result: mIoU 56.31, best mIoU 56.85
+2025-09-19 11:08:13,790 - train.py[line:548] - INFO: Avg train time: 42.02s, avg eval time: 160.30s, left eval count: 13, ETA: 2025-09-19 11:52:03
+2025-09-19 11:08:58,947 - train.py[line:390] - INFO: Epoch 488/500 Iter 50/50: lr=2.0941e-06 loss=0.0540 total_loss=0.0551
+2025-09-19 11:11:39,133 - train.py[line:535] - INFO: Epoch 488 validation result: mIoU 56.35, best mIoU 56.85
+2025-09-19 11:11:39,134 - train.py[line:548] - INFO: Avg train time: 42.16s, avg eval time: 160.25s, left eval count: 12, ETA: 2025-09-19 11:52:08
+2025-09-19 11:12:23,786 - train.py[line:390] - INFO: Epoch 489/500 Iter 50/50: lr=1.9366e-06 loss=0.0627 total_loss=0.0561
+2025-09-19 11:15:05,509 - train.py[line:535] - INFO: Epoch 489 validation result: mIoU 56.26, best mIoU 56.85
+2025-09-19 11:15:05,510 - train.py[line:548] - INFO: Avg train time: 42.08s, avg eval time: 160.84s, left eval count: 11, ETA: 2025-09-19 11:52:17
+2025-09-19 11:15:50,060 - train.py[line:390] - INFO: Epoch 490/500 Iter 50/50: lr=1.7777e-06 loss=0.0517 total_loss=0.0558
+2025-09-19 11:18:29,804 - train.py[line:535] - INFO: Epoch 490 validation result: mIoU 56.33, best mIoU 56.85
+2025-09-19 11:18:29,806 - train.py[line:548] - INFO: Avg train time: 41.90s, avg eval time: 160.40s, left eval count: 10, ETA: 2025-09-19 11:52:12
+2025-09-19 11:19:14,045 - train.py[line:390] - INFO: Epoch 491/500 Iter 50/50: lr=1.6172e-06 loss=0.0654 total_loss=0.0554
+2025-09-19 11:21:54,665 - train.py[line:535] - INFO: Epoch 491 validation result: mIoU 56.29, best mIoU 56.85
+2025-09-19 11:21:54,666 - train.py[line:548] - INFO: Avg train time: 41.59s, avg eval time: 160.49s, left eval count: 9, ETA: 2025-09-19 11:52:13
+2025-09-19 11:22:38,587 - train.py[line:390] - INFO: Epoch 492/500 Iter 50/50: lr=1.4549e-06 loss=0.0515 total_loss=0.0544
+2025-09-19 11:25:19,629 - train.py[line:535] - INFO: Epoch 492 validation result: mIoU 56.34, best mIoU 56.85
+2025-09-19 11:25:19,631 - train.py[line:548] - INFO: Avg train time: 41.41s, avg eval time: 160.71s, left eval count: 8, ETA: 2025-09-19 11:52:16
+2025-09-19 11:26:03,674 - train.py[line:390] - INFO: Epoch 493/500 Iter 50/50: lr=1.2906e-06 loss=0.0568 total_loss=0.0565
+2025-09-19 11:28:43,681 - train.py[line:535] - INFO: Epoch 493 validation result: mIoU 56.29, best mIoU 56.85
+2025-09-19 11:28:43,683 - train.py[line:548] - INFO: Avg train time: 41.37s, avg eval time: 160.43s, left eval count: 7, ETA: 2025-09-19 11:52:16
+2025-09-19 11:29:27,653 - train.py[line:390] - INFO: Epoch 494/500 Iter 50/50: lr=1.1239e-06 loss=0.0495 total_loss=0.0556
+2025-09-19 11:32:08,819 - train.py[line:535] - INFO: Epoch 494 validation result: mIoU 56.26, best mIoU 56.85
+2025-09-19 11:32:08,820 - train.py[line:548] - INFO: Avg train time: 41.29s, avg eval time: 160.72s, left eval count: 6, ETA: 2025-09-19 11:52:20
+2025-09-19 11:32:52,456 - train.py[line:390] - INFO: Epoch 495/500 Iter 50/50: lr=9.5436e-07 loss=0.0482 total_loss=0.0551
+2025-09-19 11:35:34,304 - train.py[line:535] - INFO: Epoch 495 validation result: mIoU 56.34, best mIoU 56.85
+2025-09-19 11:35:34,306 - train.py[line:548] - INFO: Avg train time: 41.12s, avg eval time: 161.17s, left eval count: 5, ETA: 2025-09-19 11:52:25
+2025-09-19 11:36:18,081 - train.py[line:390] - INFO: Epoch 496/500 Iter 50/50: lr=7.8141e-07 loss=0.0584 total_loss=0.0553
+2025-09-19 11:38:58,448 - train.py[line:535] - INFO: Epoch 496 validation result: mIoU 56.25, best mIoU 56.85
+2025-09-19 11:38:58,449 - train.py[line:548] - INFO: Avg train time: 41.08s, avg eval time: 160.85s, left eval count: 4, ETA: 2025-09-19 11:52:26
+2025-09-19 11:39:43,657 - train.py[line:390] - INFO: Epoch 497/500 Iter 50/50: lr=6.0407e-07 loss=0.0570 total_loss=0.0551
+2025-09-19 11:42:24,787 - train.py[line:535] - INFO: Epoch 497 validation result: mIoU 56.33, best mIoU 56.85
+2025-09-19 11:42:24,788 - train.py[line:548] - INFO: Avg train time: 41.59s, avg eval time: 160.96s, left eval count: 3, ETA: 2025-09-19 11:52:32
+2025-09-19 11:43:09,865 - train.py[line:390] - INFO: Epoch 498/500 Iter 50/50: lr=4.2062e-07 loss=0.0617 total_loss=0.0562
+2025-09-19 11:45:50,007 - train.py[line:535] - INFO: Epoch 498 validation result: mIoU 56.35, best mIoU 56.85
+2025-09-19 11:45:50,008 - train.py[line:548] - INFO: Avg train time: 41.84s, avg eval time: 160.63s, left eval count: 2, ETA: 2025-09-19 11:52:34
+2025-09-19 11:46:34,715 - train.py[line:390] - INFO: Epoch 499/500 Iter 50/50: lr=2.2741e-07 loss=0.0574 total_loss=0.0548
+2025-09-19 11:49:14,907 - train.py[line:535] - INFO: Epoch 499 validation result: mIoU 56.3, best mIoU 56.85
+2025-09-19 11:49:14,908 - train.py[line:548] - INFO: Avg train time: 41.81s, avg eval time: 160.46s, left eval count: 1, ETA: 2025-09-19 11:52:37
+2025-09-19 11:50:00,444 - train.py[line:390] - INFO: Epoch 500/500 Iter 50/50: lr=6.6070e-09 loss=0.0510 total_loss=0.0560
+2025-09-19 11:52:41,598 - train.py[line:535] - INFO: Epoch 500 validation result: mIoU 56.35, best mIoU 56.85
+2025-09-19 11:52:41,599 - train.py[line:548] - INFO: Avg train time: 42.05s, avg eval time: 160.74s, left eval count: 0, ETA: 2025-09-19 11:52:41
